@@ -533,15 +533,16 @@ def _apply_variable_mask(model, instance, scenario, mask, y, x, q, audit):
     variables = {"y": y, "q": q,
                  "x": {(*key, machine): var for key, options in x.items()
                        for machine, var in options.items()}}
-    groups = (("fixed_y", "y", True), ("fixed_other_q", "q", True),
+    groups = (("fixed_y", "y", True), ("released_y", "y", False), ("fixed_other_q", "q", True),
               ("fixed_other_x", "x", True), ("released_q", "q", False),
               ("allowed_x", "x", False))
     seen = {kind: set() for kind in variables}
     entries = []
     for field, kind, fixed in groups:
-        if not isinstance(mask.get(field), list):
+        records = mask.get(field, []) if field == "released_y" else mask.get(field)
+        if not isinstance(records, list):
             raise ValueError(f"mask missing list {field}")
-        for record in mask[field]:
+        for record in records:
             key = tuple(record["model_key"])
             if key not in variables[kind] or key in seen[kind]:
                 raise ValueError(f"missing or duplicate model variable: {kind} {key}")
@@ -571,7 +572,7 @@ def _apply_variable_mask(model, instance, scenario, mask, y, x, q, audit):
         if seen[kind] != set(mapping):
             raise ValueError(f"mask has uncovered {kind} model variables: {set(mapping)-seen[kind]}")
     result = {"status": "APPLIED", "timing_mode": "global_resequence",
-              "counts": {field: len(mask[field]) for field, _, _ in groups},
+              "counts": {field: len(mask[field]) for field, _, _ in groups if field in mask},
               "variables": [], "coverage_exact": True, "closure_bypassed": True}
     for field, kind, key, var, values, current in entries:
         constraint = model.AddLinearConstraint(var, min(values), max(values))
