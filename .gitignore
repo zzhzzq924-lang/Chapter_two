@@ -1,0 +1,65 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments and editor caches
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+~$*
+
+# Credentials and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials.json
+token.json
+.netrc
+_netrc
+
+# Generated solver logs and raw campaigns. Historical files remain on disk.
+*.log
+*.err
+*.out
+/work/phase5_formal_experiments/raw/
+/work/phase5_formal_experiments_v3/raw/
+/work/phase5_search_efficiency_diagnosis/raw/
+/work/phase5_search_efficiency_diagnosis/phase5k_chatgpt_audit_package/
+/work/phase5_search_efficiency_diagnosis/timing_breakdown.csv
+/work/phase5_search_efficiency_diagnosis/time_budget_raw.csv
+/work/phase5_search_efficiency_diagnosis/time_budget_raw.jsonl
+/work/phase5_search_efficiency_diagnosis/iteration_budget_raw.csv
+/work/phase5_search_efficiency_diagnosis/iteration_budget_raw.jsonl
+
+# Unreviewed office material and archived mirrors
+*.zip
+*.7z
+*.rar
+*.doc
+*.docx
+*.xlsx
+*.pptx
+
+# Important reports under outputs and work remain visible.
+# JSON/CSV instances, graph snapshots, states and masks require explicit review.
+# First staging uses an external audited whitelist, not directory-wide inclusion.

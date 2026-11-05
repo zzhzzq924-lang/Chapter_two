@@ -1,0 +1,9 @@
+# Direct dependencies confirmed from imports in the first-staging candidates.
+# Pins record the existing Python 3.12 research environment, not minimum versions.
+# Solver and core tests
+ortools==9.15.6755
+# Independent MILP baseline and numerical/statistical analysis
+numpy==2.5.1
+scipy==1.18.0
+# Phase-5E and experiment plots
+matplotlib==3.11.1
