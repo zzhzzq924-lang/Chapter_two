@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 
+from .decision_associations import analyze_decision_associations
 from .joint_actions import _query_routes
 from .recovery_validation import validate_recovery_solution
 
@@ -73,6 +74,44 @@ def _actual_users(solution, operations):
     return {pair: sorted(keys) for pair, keys in users.items()}
 
 
+def _validate_action_state(instance, solution, action, operations):
+    """Reject a proposal whose dynamic evidence no longer describes ``solution``."""
+    try:
+        state = action["state_evidence"]
+        related = [tuple(key) for key in action["related_operations"]]
+        related_jobs = sorted(action["related_jobs"])
+        recovered = set(solution.recovered)
+        qout = tuple(action["q_out_key"]) if action.get("q_out_key") is not None else None
+        users = _actual_users(solution, operations)
+        expected_budget = {
+            "B": instance.recovery_limit,
+            "used": len(recovered),
+            "remaining": instance.recovery_limit - len(recovered),
+        }
+        expected_routes = {str(job): solution.route_of_job[job] for job in related_jobs}
+        expected_assignments = sorted(
+            ({"operation_key": list(key), "machine_id": solution.assignment[key]} for key in related),
+            key=lambda row: tuple(row["operation_key"]),
+        )
+        recorded_assignments = sorted(
+            state["assignments"], key=lambda row: tuple(row["operation_key"])
+        )
+        associations = analyze_decision_associations(instance, solution).to_dict()
+        current = (
+            action["current_routes"] == expected_routes
+            and {tuple(pair) for pair in state["current_recovered"]} == recovered
+            and recorded_assignments == expected_assignments
+            and sorted(tuple(key) for key in state["q_out_actual_users"])
+            == users.get(qout, [])
+            and action["budget_state"] == expected_budget
+            and state["critical"] == associations["critical"]
+            and state["machine_loads"] == associations["machines"]
+        )
+    except (KeyError, TypeError, ValueError, IndexError):
+        current = False
+    _require(current, "STALE_JOINT_ACTION")
+
+
 def _release_plan(instance, solution, action, route_change, operations):
     """Apply only the supplied release rules, reused by the static validator."""
     _require(not validate_recovery_solution(instance, solution), "Invalid current solution")
@@ -81,8 +120,10 @@ def _release_plan(instance, solution, action, route_change, operations):
                 "candidate_machines", "alternative_routes", "graph_evidence", "data_origin"}
     _require(isinstance(action, dict) and required <= action.keys(), "Missing required action fields")
     _require(isinstance(action["state_evidence"], dict) and {
-        "current_recovered", "q_out_actual_users", "exchange_reassignments"
+        "current_recovered", "q_out_actual_users", "exchange_reassignments",
+        "assignments", "critical", "machine_loads"
     } <= action["state_evidence"].keys(), "Missing q_out actual user/state evidence")
+    _validate_action_state(instance, solution, action, operations)
     qin = tuple(action["q_in_key"])
     qout = tuple(action["q_out_key"]) if action.get("q_out_key") is not None else None
     recovered = set(solution.recovered)

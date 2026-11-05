@@ -100,6 +100,7 @@ def _candidate_mask_violations(mask, solution):
 
 def _solve_once(inst, current, action, mask):
     audit = {}
+    before = recompute_recovery_metrics(inst, current)[0]
     started = perf_counter()
     result = generate_neighborhood_candidate(
         inst, current, action["related_jobs"], CONFIG, local_timing_mode="global_resequence",
@@ -107,24 +108,34 @@ def _solve_once(inst, current, action, mask):
     )
     outcome = asdict(result.outcome)
     outcome.pop("solution")
+    counts = mask["static_validation"]["counts"]
     row = {"mask_valid": mask["static_validation"]["valid"], "mask": mask, "outcome": outcome,
            "mask_audit": audit, "call_elapsed_s": perf_counter() - started,
            "candidate_returned": result.candidate is not None, "candidate_valid": False,
-           "route_actually_changed": None, "cmax_actually_improved": None}
+           "candidate_mask_valid": False, "validation_status": "NO_CANDIDATE",
+           "route_actually_changed": None, "recovery_set_changed": None,
+           "cmax_actually_improved": None, "before_cmax": before, "candidate_cmax": None,
+           "cmax_improvement": None, "solver_status": outcome["status"],
+           "solver_wall_time_s": outcome["wall_time_s"],
+           "released_counts": {"y": counts["released_y"], "x": counts["allowed_x"],
+                               "q": counts["released_q"]}}
     if result.candidate is not None:
         candidate = result.candidate
         issues = validate_recovery_solution(inst, candidate)
         mask_issues = _candidate_mask_violations(mask, candidate)
-        if issues or mask_issues or not result.feasible:
-            raise AssertionError(f"Candidate rejected: {issues} {mask_issues}")
-        before = recompute_recovery_metrics(inst, current)[0]
         after = recompute_recovery_metrics(inst, candidate)[0]
-        row.update(candidate_valid=True, independent_validation=[], fixed_mask_violations=[],
+        valid = not issues and not mask_issues and result.feasible
+        row.update(candidate_valid=not issues, candidate_mask_valid=not mask_issues,
+                   validation_status="VALIDATED" if valid else "VALIDATION_FAILED",
+                   independent_validation=[asdict(issue) for issue in issues],
+                   fixed_mask_violations=mask_issues,
                    candidate_solution=solution_to_dict(candidate),
                    route_actually_changed=dict(candidate.route_of_job) != dict(current.route_of_job),
                    changed_route_jobs=[j for j in current.route_of_job if current.route_of_job[j] != candidate.route_of_job[j]],
                    before_cmax=before, candidate_cmax=after, cmax_improvement=before-after,
-                   recovery_count=candidate.recovery_count, cmax_actually_improved=after < before)
+                   recovery_count=candidate.recovery_count,
+                   recovery_set_changed=set(candidate.recovered) != set(current.recovered),
+                   cmax_actually_improved=after < before)
     return row
 
 
@@ -289,6 +300,50 @@ class JointActionMaskTests(unittest.TestCase):
         self.assertEqual(row["mask_audit"]["counts"]["released_y"], 2)
         self.assertTrue(row["mask_audit"]["proto_constraints_verified"])
 
+    def test_action_state_snapshot_accepts_current_rejects_stale_and_accepts_regenerated(self):
+        self.assertTrue(self.build()["static_validation"]["valid"])
+        shifted = RecoverySolution(
+            dict(self.current.route_of_job), self.current.recovered, dict(self.current.assignment),
+            {key: start + 1 for key, start in self.current.starts.items()},
+            recompute_recovery_metrics(self.inst, self.current)[0] + 1,
+            self.current.recovery_count, "legal_shifted_schedule",
+        )
+        self.assertEqual(validate_recovery_solution(self.inst, shifted), ())
+        with self.assertRaisesRegex(ValueError, "^STALE_JOINT_ACTION$"):
+            build_joint_action_mask(self.graph, self.inst, shifted, self.action)
+        regenerated = propose_joint_actions(self.graph, self.inst, shifted)
+        fresh = next(action for action in regenerated if action["q_in_key"] == self.action["q_in_key"]
+                     and action["q_out_key"] == self.action["q_out_key"])
+        self.assertTrue(build_joint_action_mask(self.graph, self.inst, shifted, fresh)["static_validation"]["valid"])
+
+    def test_solver_closes_recovery_after_last_user_switches_route(self):
+        mask = self.build((1, "R02"))
+        self.assertIn(("extra", 1), _released(mask, "released_q"))
+        row = _solve_once(self.inst, self.current, self.action, mask)
+        self.assertEqual(row["solver_status"], "OPTIMAL")
+        self.assertEqual(row["validation_status"], "VALIDATED")
+        candidate = solution_from_dict(row["candidate_solution"])
+        self.assertNotIn(("extra", 1), candidate.recovered)
+        self.assertEqual(candidate.route_of_job[1], "R02")
+        self.assertEqual(_candidate_mask_violations(mask, candidate), [])
+        self.assertEqual(validate_recovery_solution(self.inst, candidate), ())
+
+    def test_solver_keeps_recovery_with_guaranteed_fixed_user(self):
+        inst, graph, current, action = _fixture(closure=True, guaranteed=True)
+        mask = build_joint_action_mask(graph, inst, current, action, (1, "R02"))
+        self.assertNotIn(("extra", 1), _released(mask, "released_q"))
+        fixed = next(row for row in mask["fixed_other_q"] if row["model_key"] == ["extra", 1])
+        self.assertEqual(fixed["fixed_value"], 1)
+        row = _solve_once(inst, current, action, mask)
+        self.assertIn(row["solver_status"], ("OPTIMAL", "FEASIBLE"))
+        self.assertEqual(row["validation_status"], "VALIDATED")
+        candidate = solution_from_dict(row["candidate_solution"])
+        self.assertIn(("extra", 1), candidate.recovered)
+        self.assertEqual(candidate.assignment[(2, "R01", 2)], 1)
+        self.assertLessEqual(candidate.recovery_count, inst.recovery_limit)
+        self.assertEqual(_candidate_mask_violations(mask, candidate), [])
+        self.assertEqual(validate_recovery_solution(inst, candidate), ())
+
     def test_solver_rejects_invalid_released_y_before_solve(self):
         original = self.build((1, "R02"))
         for change in ("missing", "duplicate", "domain", "current", "symbol", "type"):
@@ -379,16 +434,37 @@ def run_kim02_smoke(output_directory):
         json.dump(proof, stream, ensure_ascii=False, indent=2)
     if json.dumps(graph.to_dict(), sort_keys=True) != graph_before:
         raise AssertionError("Graph changed during smoke")
-    summary = {"configuration": {"workers": 1, "random_seed": 101, "time_limit_s": 3},
-               "graph_sha256": sha(graph_path), "states": [
-                   {"state_id": r["state_id"], "q_in": r.get("q_in"), "q_out": r.get("q_out"),
-                    "modes": {mode: {k: r[mode].get(k) for k in (
-                        "mask_valid", "candidate_valid", "route_actually_changed", "cmax_improvement", "status", "reason")}
-                        | {"counts": r[mode].get("mask", {}).get("static_validation", {}).get("counts"),
-                           "solver_status": r[mode].get("outcome", {}).get("status"),
-                           "route_change": r[mode].get("mask", {}).get("route_change")}
-                        for mode in ("mode_A", "mode_B") if r.get(mode) is not None}} for r in records]}
-    with (output / "summary.json").open("x", encoding="utf-8") as stream:
+    experiments = []
+    raw_files = {}
+    for record in records:
+        raw_path = output / f"{record['state_id']}.json"
+        raw_files[record["state_id"]] = {"path": str(raw_path.resolve()), "sha256": sha(raw_path)}
+        for mode_name, mode_label in (("mode_A", "A"), ("mode_B", "B")):
+            run = record.get(mode_name) or {}
+            experiments.append({
+                "state_id": record["state_id"], "mode": mode_label,
+                "current_cmax": run.get("before_cmax"),
+                "solver_status": run.get("solver_status", run.get("status", "SKIPPED")),
+                "candidate_found": run.get("candidate_returned", False),
+                "independent_validation_passed": run.get("candidate_valid", False),
+                "exact_mask_validation_passed": run.get("candidate_mask_valid", False),
+                "validation_status": run.get("validation_status", run.get("status", "SKIPPED")),
+                "route_changed": run.get("route_actually_changed"),
+                "recovery_set_changed": run.get("recovery_set_changed"),
+                "candidate_cmax": run.get("candidate_cmax"),
+                "cmax_improvement": run.get("cmax_improvement"),
+                "solver_wall_time_s": run.get("solver_wall_time_s"),
+                "call_elapsed_s": run.get("call_elapsed_s"),
+                "released_variables": run.get("released_counts"),
+                "q_in": record.get("q_in"), "q_out": record.get("q_out"),
+                "raw_record_path": str(raw_path.resolve()), "raw_record_sha256": sha(raw_path),
+                "failure_reason": run.get("reason"),
+            })
+    summary = {"configuration": {"workers": 1, "random_seed": 101, "time_limit_s": 3,
+                                  "scope": "restricted_neighborhood_not_global_KIM02_optimum"},
+               "graph_sha256": sha(graph_path), "raw_record_files": raw_files,
+               "experiment_count": len(experiments), "experiments": experiments}
+    with (output / "validation_summary.json").open("x", encoding="utf-8") as stream:
         json.dump(summary, stream, ensure_ascii=False, indent=2)
     return summary
 
