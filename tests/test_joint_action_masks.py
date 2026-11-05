@@ -300,8 +300,10 @@ class JointActionMaskTests(unittest.TestCase):
         self.assertEqual(row["mask_audit"]["counts"]["released_y"], 2)
         self.assertTrue(row["mask_audit"]["proto_constraints_verified"])
 
-    def test_action_state_snapshot_accepts_current_rejects_stale_and_accepts_regenerated(self):
+    def test_action_state_snapshot_accepts_current_action(self):
         self.assertTrue(self.build()["static_validation"]["valid"])
+
+    def test_action_state_snapshot_rejects_stale_and_accepts_regenerated(self):
         shifted = RecoverySolution(
             dict(self.current.route_of_job), self.current.recovered, dict(self.current.assignment),
             {key: start + 1 for key, start in self.current.starts.items()},
