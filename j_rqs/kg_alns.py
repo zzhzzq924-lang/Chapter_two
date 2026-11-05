@@ -20,6 +20,11 @@ from .alns_acceptance import (
 from .alns_logging import write_json, write_trace_csv, write_weight_history_csv
 from .alns_operator_selection import AdaptiveOperatorSelector
 from .decision_associations import analyze_decision_associations
+from .joint_actions import propose_joint_actions
+from .joint_action_masks import (
+    build_joint_action_mask,
+    validate_joint_action_mask,
+)
 from .knowledge_neighborhoods import (
     NEIGHBORHOOD_TYPES,
     FusionWeights,
@@ -85,6 +90,7 @@ class KGALNSConfig:
     compute_associations: bool = True
     reward_recovery_only: float = 2.0
     reward_diversity: float = 0.25
+    kg_joint_route_policy: str = "alternate"
 
     def __post_init__(self) -> None:
         if self.total_time_limit_s <= 0:
@@ -95,7 +101,7 @@ class KGALNSConfig:
             raise ValueError("initial/repair time limits must be positive")
         if not self.enabled_operators:
             raise ValueError("at least one operator must be enabled")
-        unknown = set(self.enabled_operators) - set(NEIGHBORHOOD_TYPES)
+        unknown = set(self.enabled_operators) - (set(NEIGHBORHOOD_TYPES) | {"kg_joint"})
         if unknown:
             raise ValueError(f"unknown operators: {sorted(unknown)}")
         if self.weight_update_period <= 0:
@@ -123,6 +129,10 @@ class KGALNSConfig:
             )
         if self.reward_recovery_only < 0 or self.reward_diversity < 0:
             raise ValueError("informative rewards must be non-negative")
+        if self.kg_joint_route_policy not in ("fixed", "single_route", "alternate"):
+            raise ValueError(
+                "kg_joint_route_policy must be 'fixed', 'single_route' or 'alternate'"
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -356,6 +366,96 @@ def _classify_reward(
     return reward_type, float(reward), same_structure, structure_changed
 
 
+def _joint_action_sort_key(action: Mapping) -> tuple:
+    q_out = action.get("q_out_key")
+    return (
+        tuple(action["q_in_key"]),
+        (0,) if q_out is None else (1, *tuple(q_out)),
+        tuple(action["related_jobs"]),
+    )
+
+
+def _mask_candidate_violations(mask: Mapping, solution: RecoverySolution) -> tuple[str, ...]:
+    """Check an extracted candidate against every explicit mask domain."""
+    violations = []
+    groups = (
+        "fixed_y", "released_y", "fixed_other_x", "allowed_x",
+        "fixed_other_q", "released_q",
+    )
+    for group in groups:
+        for row in mask.get(group, []):
+            key = tuple(row["model_key"])
+            kind = row["variable_type"]
+            if kind == "y":
+                value = int(solution.route_of_job.get(key[0]) == key[1])
+            elif kind == "q":
+                value = int(key in solution.recovered)
+            else:
+                value = int(solution.assignment.get(key[:3]) == key[3])
+            allowed = (
+                [row["fixed_value"]]
+                if group.startswith("fixed") else row["allowed_values"]
+            )
+            if value not in allowed:
+                violations.append(f"{group}:{key}={value} not in {allowed}")
+    return tuple(violations)
+
+
+def _requested_joint_mode(policy: str, attempt: int) -> str:
+    if policy == "fixed":
+        return "A"
+    if policy == "single_route":
+        return "B"
+    return "A" if attempt % 2 == 0 else "B"
+
+
+def _select_joint_action_mask(
+    graph: ProcessKnowledgeGraph,
+    instance: RecoveryInstance,
+    current: RecoverySolution,
+    actions: list[dict],
+    *,
+    attempt: int,
+    requested_mode: str,
+) -> tuple[dict | None, dict | None, tuple[int, str] | None, str]:
+    """Deterministically rotate actions and return the first supported mask."""
+    if not actions:
+        return None, None, None, "NO_JOINT_ACTION"
+    ordered = sorted(actions, key=_joint_action_sort_key)
+    start = attempt % len(ordered)
+    rotated = ordered[start:] + ordered[:start]
+    saw_route_candidate = False
+    for action in rotated:
+        if requested_mode == "A":
+            mask = build_joint_action_mask(graph, instance, current, action)
+            validate_joint_action_mask(instance, current, mask)
+            return action, mask, None, "MASK_READY"
+        alternatives = []
+        for raw_job, routes in action["alternative_routes"].items():
+            job_id = int(raw_job)
+            alternatives.extend(
+                (job_id, route["route_id"])
+                for route in routes
+            )
+        for route_change in sorted(alternatives):
+            saw_route_candidate = True
+            try:
+                mask = build_joint_action_mask(
+                    graph, instance, current, action,
+                    route_change=route_change,
+                )
+            except ValueError as error:
+                if str(error).startswith(("NO_ROUTE_CANDIDATE", "UNSUPPORTED_ROUTE")):
+                    continue
+                raise
+            validate_joint_action_mask(instance, current, mask)
+            return action, mask, route_change, "MASK_READY"
+    return (
+        None, None, None,
+        "NO_SUPPORTED_ACTION" if saw_route_candidate else "NO_ROUTE_CANDIDATE",
+    )
+
+
 def run_kg_alns(
     instance: RecoveryInstance,
     config: KGALNSConfig | None = None,
@@ -364,6 +464,11 @@ def run_kg_alns(
     graph: ProcessKnowledgeGraph | None = None,
 ) -> KGALNSResult:
     config = config or KGALNSConfig()
+    if "kg_joint" in config.enabled_operators:
+        if graph is None:
+            raise ValueError("kg_joint requires a ProcessKnowledgeGraph")
+        if graph.metadata.get("instance_id") != instance.instance_id:
+            raise ValueError("kg_joint graph instance_id mismatch")
     total_started = time.perf_counter()
     initial, initial_status, initial_time, initial_optimal = _initial_solution(
         instance, config, initial_solution
@@ -400,6 +505,7 @@ def run_kg_alns(
     weight_history: list[dict] = []
     termination = "max_iterations"
     iteration = 0
+    kg_joint_attempts = 0
 
     while iteration < config.max_iterations:
         elapsed = time.perf_counter() - total_started
@@ -424,41 +530,143 @@ def run_kg_alns(
             operator, 0.0
         )
         selection_started = time.perf_counter()
-        selection = select_neighborhood(
-            operator, instance, current, associations,
-            size=size, seed=rng.randrange(2**31),
-            weights=config.fusion_weights,
-        )
-        selection_time = time.perf_counter() - selection_started
-        if not selection.selected_jobs:
-            termination = "empty_neighbourhood"
-            break
+        generated = None
+        mask = None
+        mask_audit: dict = {}
+        selected_jobs: tuple[int, ...] = ()
+        selection_reasons: list[str] = []
+        kg_action_count = None
+        kg_action_status = None
+        kg_action_q_in = None
+        kg_action_q_out = None
+        kg_requested_mode = None
+        kg_actual_mode = None
+        kg_route_change = None
+        kg_related_jobs = None
+        kg_released_y = None
+        kg_released_x = None
+        kg_released_q = None
+        kg_mask_valid = None
+        kg_mask_audit_status = None
+        kg_action_generation_time = 0.0
+        kg_mask_generation_time = 0.0
+        repair_time = 0.0
 
-        used_since_start = time.perf_counter() - total_started
-        remaining = config.total_time_limit_s - used_since_start
-        if remaining <= 0.01:
-            termination = "time_limit"
-            break
-        repair_limit = min(config.repair_time_limit_s, remaining)
-        generated = generate_neighborhood_candidate(
-            instance, current, selection.selected_jobs,
-            RecoverySolverConfig(
-                workers=1, random_seed=rng.randrange(2**31),
-                time_limit_s=repair_limit,
-            ),
-            local_timing_mode=config.local_timing_mode,
-            repair_scope_mode=config.repair_scope_mode,
-        )
-        candidate = generated.candidate
-        repair_time = generated.outcome.wall_time_s
+        if operator == "kg_joint":
+            attempt = kg_joint_attempts
+            kg_joint_attempts += 1
+            kg_requested_mode = _requested_joint_mode(
+                config.kg_joint_route_policy, attempt
+            )
+            action_started = time.perf_counter()
+            actions = propose_joint_actions(graph, instance, current)
+            kg_action_generation_time = time.perf_counter() - action_started
+            kg_action_count = len(actions)
+            mask_started = time.perf_counter()
+            action, mask, route_change, kg_action_status = (
+                _select_joint_action_mask(
+                    graph, instance, current, actions,
+                    attempt=attempt, requested_mode=kg_requested_mode,
+                )
+            )
+            kg_mask_generation_time = time.perf_counter() - mask_started
+            if action is not None:
+                selected_jobs = tuple(action["related_jobs"])
+                kg_related_jobs = list(selected_jobs)
+                kg_action_q_in = action["q_in"]
+                kg_action_q_out = action["q_out"]
+                kg_actual_mode = "B" if route_change is not None else "A"
+                kg_route_change = (
+                    list(route_change) if route_change is not None else None
+                )
+                counts = mask["static_validation"]["counts"]
+                kg_released_y = counts["released_y"]
+                kg_released_x = counts["allowed_x"]
+                kg_released_q = counts["released_q"]
+                kg_mask_valid = mask["static_validation"]["valid"]
+                selection_reasons = [
+                    f"dynamic joint action {kg_action_q_in} / {kg_action_q_out}"
+                ]
+                remaining = config.total_time_limit_s - (
+                    time.perf_counter() - total_started
+                )
+                if remaining <= 0.01:
+                    kg_action_status = "TIME_LIMIT_BEFORE_REPAIR"
+                else:
+                    generated = generate_neighborhood_candidate(
+                        instance, current, selected_jobs,
+                        RecoverySolverConfig(
+                            workers=1, random_seed=rng.randrange(2**31),
+                            time_limit_s=min(
+                                config.repair_time_limit_s, remaining
+                            ),
+                        ),
+                        local_timing_mode="global_resequence",
+                        repair_scope_mode="knowledge_scoped_repair",
+                        mask=mask,
+                        mask_audit=mask_audit,
+                    )
+                    repair_time = generated.outcome.wall_time_s
+                    kg_mask_audit_status = mask_audit.get("status")
+        else:
+            selection = select_neighborhood(
+                operator, instance, current, associations,
+                size=size, seed=rng.randrange(2**31),
+                weights=config.fusion_weights,
+            )
+            if not selection.selected_jobs:
+                termination = "empty_neighbourhood"
+                break
+            selected_jobs = tuple(selection.selected_jobs)
+            selection_reasons = list(selection.reasons)
+            remaining = config.total_time_limit_s - (
+                time.perf_counter() - total_started
+            )
+            if remaining <= 0.01:
+                termination = "time_limit"
+                break
+            generated = generate_neighborhood_candidate(
+                instance, current, selected_jobs,
+                RecoverySolverConfig(
+                    workers=1, random_seed=rng.randrange(2**31),
+                    time_limit_s=min(config.repair_time_limit_s, remaining),
+                ),
+                local_timing_mode=config.local_timing_mode,
+                repair_scope_mode=config.repair_scope_mode,
+            )
+            repair_time = generated.outcome.wall_time_s
+        selection_time = time.perf_counter() - selection_started
+        candidate = generated.candidate if generated is not None else None
         validation_started = time.perf_counter()
-        candidate_issues = (
+        candidate_issues = list(
             validate_recovery_solution(instance, candidate)
             if candidate is not None else ()
         )
+        mask_issues = (
+            _mask_candidate_violations(mask, candidate)
+            if mask is not None and candidate is not None else ()
+        )
+        validation_errors = list(
+            generated.validation_issues if generated is not None else ()
+        )
+        validation_errors.extend(
+            f"{issue.code}: {issue.detail}" for issue in candidate_issues
+        )
+        validation_errors.extend(mask_issues)
         validation_time = time.perf_counter() - validation_started
-        feasible = (candidate is not None and not candidate_issues
-                    and generated.pinned_decisions_ok)
+        feasible = (
+            candidate is not None and not candidate_issues and not mask_issues
+            and generated is not None and generated.pinned_decisions_ok
+        )
+        if operator == "kg_joint":
+            if generated is None:
+                pass
+            elif candidate is None:
+                kg_action_status = "NO_FEASIBLE_CANDIDATE"
+            elif not feasible:
+                kg_action_status = "VALIDATION_FAILED"
+            else:
+                kg_action_status = "CANDIDATE_VALID"
         acceptance_started = time.perf_counter()
         if feasible:
             decision = accept_candidate(
@@ -576,7 +784,7 @@ def run_kg_alns(
             config.minimum_temperature,
         )
         cumulative = time.perf_counter() - total_started
-        trace.append({
+        trace_entry = {
             "iteration": iteration,
             "operator": operator,
             "operator_weight": round(operator_weight, 6),
@@ -593,28 +801,56 @@ def run_kg_alns(
                 decision.temperature_recovery, 6
             ),
             "neighborhood_size": size,
-            "local_timing_mode": config.local_timing_mode,
-            "repair_scope_mode": generated.repair_scope_mode,
+            "local_timing_mode": (
+                "global_resequence" if operator == "kg_joint"
+                else config.local_timing_mode
+            ),
+            "repair_scope_mode": (
+                generated.repair_scope_mode if generated is not None
+                else ("knowledge_scoped_repair" if operator == "kg_joint"
+                      else config.repair_scope_mode)
+            ),
             "knowledge_analysis_enabled": config.compute_associations,
-            "selection_reasons": list(selection.reasons),
-            "scope_fallback": generated.scope_fallback,
-            "scope_fallback_reason": generated.scope_fallback_reason,
-            "selected_jobs": list(selection.selected_jobs),
-            "released_decision_counts": released_decision_counts(
-                instance,
-                selection.selected_jobs,
-                generated.released_qualification_pairs
-                if generated.repair_scope_mode == "knowledge_scoped_repair"
-                and not generated.scope_fallback else None,
+            "selection_reasons": selection_reasons,
+            "scope_fallback": (
+                generated.scope_fallback if generated is not None else False
+            ),
+            "scope_fallback_reason": (
+                generated.scope_fallback_reason if generated is not None else ""
+            ),
+            "selected_jobs": list(selected_jobs),
+            "released_decision_counts": (
+                {
+                    "jobs": len(selected_jobs),
+                    "route_choice_variables": kg_released_y or 0,
+                    "assignment_variables": kg_released_x or 0,
+                    "released_qualification_variables": kg_released_q or 0,
+                }
+                if operator == "kg_joint" else
+                released_decision_counts(
+                    instance,
+                    selected_jobs,
+                    generated.released_qualification_pairs
+                    if generated is not None
+                    and generated.repair_scope_mode == "knowledge_scoped_repair"
+                    and not generated.scope_fallback else None,
+                )
             ),
             "released_qualification_pairs": [
-                list(pair) for pair in generated.released_qualification_pairs
+                list(pair) for pair in (
+                    generated.released_qualification_pairs
+                    if generated is not None else ()
+                )
             ],
             "fixed_qualification_pairs": [
-                list(pair) for pair in generated.fixed_qualification_pairs
+                list(pair) for pair in (
+                    generated.fixed_qualification_pairs
+                    if generated is not None else ()
+                )
             ],
             "actual_decision_changes": dict(
                 generated.actual_decision_changes or {}
+                if generated is not None else {}
             ),
             "current_cmax_before": current_before.reported_makespan,
             "current_recovery_before": (
@@ -622,7 +858,10 @@ def run_kg_alns(
             ),
             "best_cmax_before": best_before.reported_makespan,
             "best_recovery_before": best_before.reported_recovery_count,
-            "repair_status": generated.outcome.status,
+            "repair_status": (
+                generated.outcome.status if generated is not None
+                else kg_action_status
+            ),
             "candidate_cmax": (
                 candidate.reported_makespan if candidate else None
             ),
@@ -654,7 +893,31 @@ def run_kg_alns(
             "weight_updated": bool(weight_updates),
             "stagnation_triggered": stagnation_triggered,
             "stagnation_actions": stagnation_actions,
-        })
+        }
+        if operator == "kg_joint":
+            trace_entry.update({
+                "kg_action_count": kg_action_count,
+                "kg_action_status": kg_action_status,
+                "kg_action_q_in": kg_action_q_in,
+                "kg_action_q_out": kg_action_q_out,
+                "kg_requested_mode": kg_requested_mode,
+                "kg_actual_mode": kg_actual_mode,
+                "kg_route_change": kg_route_change,
+                "kg_related_jobs": kg_related_jobs,
+                "kg_released_y": kg_released_y,
+                "kg_released_x": kg_released_x,
+                "kg_released_q": kg_released_q,
+                "kg_mask_valid": kg_mask_valid,
+                "kg_mask_audit_status": kg_mask_audit_status,
+                "kg_validation_errors": validation_errors,
+                "kg_action_generation_time_s": round(
+                    kg_action_generation_time, 6
+                ),
+                "kg_mask_generation_time_s": round(
+                    kg_mask_generation_time, 6
+                ),
+            })
+        trace.append(trace_entry)
         if cumulative >= config.total_time_limit_s:
             termination = "time_limit"
             break
