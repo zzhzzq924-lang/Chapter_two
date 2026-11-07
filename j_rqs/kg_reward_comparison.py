@@ -112,10 +112,20 @@ def reward_configs(seed: int):
 
 
 def compare_config_fields(r1_config: Mapping[str, Any], r2_config: Mapping[str, Any]) -> bool:
+    """Check the permitted legacy/informative one-field difference."""
     left, right = dict(r1_config), dict(r2_config)
     left.pop("adaptive_reward_mode", None)
     right.pop("adaptive_reward_mode", None)
     return left == right and r1_config.get("adaptive_reward_mode") == "legacy" and r2_config.get("adaptive_reward_mode") == "informative_reward"
+
+
+def legacy_config_matches(expected: Mapping[str, Any], actual: Mapping[str, Any]) -> bool:
+    """Require an R1 source configuration to equal the executed legacy one."""
+    return (
+        dict(expected) == dict(actual)
+        and expected.get("adaptive_reward_mode") == "legacy"
+        and actual.get("adaptive_reward_mode") == "legacy"
+    )
 
 
 def _config_payload(config) -> dict[str, Any]:
@@ -282,7 +292,7 @@ def run_comparison(output: str | Path, *, resume=False):
             legacy, informative = reward_configs(seed)
             legacy_payload = _config_payload(legacy)
             informative_payload = _config_payload(informative)
-            if not compare_config_fields(expected_config, legacy_payload):
+            if not legacy_config_matches(expected_config, legacy_payload):
                 raise ValueError(f"{instance_id}/seed{seed}: R1 config mismatch")
             if not compare_config_fields(legacy_payload, informative_payload):
                 raise ValueError(f"{instance_id}/seed{seed}: R1/R2 config mismatch")

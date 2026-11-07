@@ -12,6 +12,7 @@ from j_rqs.kg_reward_comparison import (
     _trace_operator_stats,
     build_pair_row,
     compare_config_fields,
+    legacy_config_matches,
     reward_configs,
     validate_unique_run_ids,
 )
@@ -51,6 +52,20 @@ class KGRewardComparisonTests(unittest.TestCase):
         altered = dict(right)
         altered["repair_time_limit_s"] = 9.0
         self.assertFalse(compare_config_fields(left, altered))
+
+    def test_legacy_source_configuration_is_checked_strictly(self):
+        legacy, informative = reward_configs(101)
+        legacy_payload = {
+            field: getattr(legacy, field) for field in legacy.__dataclass_fields__
+        }
+        legacy_payload["enabled_operators"] = list(legacy.enabled_operators)
+        self.assertTrue(legacy_config_matches(legacy_payload, legacy_payload))
+        self.assertFalse(legacy_config_matches(legacy_payload, {
+            **legacy_payload, "adaptive_reward_mode": "informative_reward",
+        }))
+        self.assertFalse(legacy_config_matches(legacy_payload, {
+            **legacy_payload, "repair_time_limit_s": 9.0,
+        }))
 
     def test_same_initial_solution_hash_is_used_for_pair(self):
         inst, graph, initial, _ = _fixture()
