@@ -2,13 +2,22 @@ from __future__ import annotations
 
 import unittest
 
+from j_rqs.joint_action_masks import (
+    alternative_route_machine_domains,
+    build_joint_action_mask,
+)
 from j_rqs.joint_actions import propose_joint_actions
 from j_rqs.kg_alns import (
     _is_joint_exploration,
     _requested_joint_mode,
     _select_joint_action_mask,
 )
-from j_rqs.kg_joint_scoring import rank_joint_candidates, score_joint_action
+from j_rqs.kg_joint_scoring import (
+    _route_lower_bound,
+    rank_joint_candidates,
+    score_joint_action,
+)
+from tests.test_kg_alns import partial_case
 from tests.test_joint_action_masks import _fixture
 
 
@@ -75,6 +84,50 @@ class KGJointScoringTests(unittest.TestCase):
             [_requested_joint_mode("alternate", attempt) for attempt in explored],
             ["A", "B", "A", "B"],
         )
+
+    def test_budget_exchange_new_route_domains_match_exact_mask(self):
+        instance, graph, current, action = _fixture()
+        route_change = (1, "R02")
+        qin = tuple(action["q_in_key"])
+        qout = tuple(action["q_out_key"])
+        self.assertIsNotNone(qout)
+        domains = alternative_route_machine_domains(
+            instance, current, qin, qout, route_change
+        )
+        mask = build_joint_action_mask(
+            graph, instance, current, action, route_change=route_change
+        )
+        mask_domains = {}
+        for row in mask["allowed_x"]:
+            key = tuple(row["operation_key"])
+            if key[:2] == route_change:
+                mask_domains[key] = tuple(row["allowed_machines"])
+        self.assertEqual(domains, mask_domains)
+
+    def test_route_lower_bound_respects_partial_order_dag(self):
+        instance, current = partial_case()
+        domains = {
+            (1, "R", 1): (1,),
+            (1, "R", 2): (2,),
+            (1, "R", 3): (3,),
+        }
+        self.assertEqual(_route_lower_bound(instance, 1, "R", domains), 5.0)
+
+    def test_scored_b_route_domains_match_exact_mask(self):
+        instance, graph, current, action = _fixture()
+        route_change = (1, "R02")
+        scored = score_joint_action(
+            graph, instance, current, action, route_change=route_change
+        )
+        mask = build_joint_action_mask(
+            graph, instance, current, action, route_change=route_change
+        )
+        expected = {
+            ":".join(map(str, row["operation_key"])): row["allowed_machines"]
+            for row in mask["allowed_x"]
+            if tuple(row["operation_key"][:2]) == route_change
+        }
+        self.assertEqual(scored["score_route_machine_domains"]["new_route"], expected)
 
 
 if __name__ == "__main__":

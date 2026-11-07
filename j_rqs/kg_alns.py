@@ -442,6 +442,8 @@ def _select_joint_action_mask(
         "selected_action_rank": None,
         "legacy_selected_action_rank": None,
         "score_components": None,
+        "score_machine_domains": None,
+        "indicator_scope": None,
         "selection_strategy": "legacy",
     })
     if not actions:
@@ -494,6 +496,8 @@ def _select_joint_action_mask(
                 "selected_action_rank": item.get("rank"),
                 "legacy_selected_action_rank": item.get("legacy_rank"),
                 "score_components": item.get("raw"),
+                "score_machine_domains": item.get("score_route_machine_domains"),
+                "indicator_scope": item.get("indicator_scope"),
             })
             return action, mask, None, "MASK_READY"
         saw_route_candidate = True
@@ -512,6 +516,8 @@ def _select_joint_action_mask(
             "selected_action_rank": item.get("rank"),
             "legacy_selected_action_rank": item.get("legacy_rank"),
             "score_components": item.get("raw"),
+            "score_machine_domains": item.get("score_route_machine_domains"),
+            "indicator_scope": item.get("indicator_scope"),
         })
         return action, mask, route_change, "MASK_READY"
     return (
@@ -623,6 +629,8 @@ def run_kg_alns(
             "selected_action_rank": None,
             "legacy_selected_action_rank": None,
             "score_components": None,
+            "score_machine_domains": None,
+            "indicator_scope": None,
             "selection_strategy": "legacy",
         }
 
@@ -998,6 +1006,8 @@ def run_kg_alns(
                 "selected_action_rank": kg_selection_metadata["selected_action_rank"],
                 "legacy_selected_action_rank": kg_selection_metadata["legacy_selected_action_rank"],
                 "score_components": kg_selection_metadata["score_components"],
+                "score_machine_domains": kg_selection_metadata["score_machine_domains"],
+                "indicator_scope": kg_selection_metadata["indicator_scope"],
                 "selection_strategy": kg_selection_metadata["selection_strategy"],
                 "score_time_s": round(kg_selection_metadata["score_time_s"], 6),
                 "candidate_count": kg_selection_metadata["candidate_count"],

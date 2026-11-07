@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any, Mapping
 
 from .decision_associations import DecisionAssociations, analyze_decision_associations
+from .joint_action_masks import alternative_route_machine_domains
 from .process_knowledge_graph import ProcessKnowledgeGraph
 from .recovery_model import RecoveryInstance, RecoverySolution
 
@@ -64,21 +65,30 @@ def _load_value(instance, current, action, associations) -> float:
     return float(before - max(after.values(), default=0.0))
 
 
-def _route_lower_bound(graph, instance, job_id: int, route_id: str, recovered, qin) -> float:
+def _current_route_machine_domains(instance, current, job_id: int, route_id: str):
+    """Current-route baseline domains use only currently effective decisions."""
+    route = instance.job(job_id).route(route_id)
+    domains = {}
+    for operation in route.operations:
+        domains[(job_id, route_id, operation.index)] = tuple(sorted(
+            machine for machine, _ in operation.times
+            if instance.is_currently_qualified(operation.category_id, machine)
+            or (operation.category_id, machine) in current.recovered
+        ))
+    return domains
+
+
+def _route_lower_bound(instance, job_id: int, route_id: str, machine_domains) -> float:
     route = instance.job(job_id).route(route_id)
     durations = {}
     for operation in route.operations:
-        node = graph.operation_node(job_id, route_id, operation.feature_id, operation.method_id)
-        candidates = graph.operation_candidate_machines(node)
-        usable = []
-        for candidate in candidates:
-            status = graph.qualification_status(operation.category_id, candidate["machine_id"])
-            pair = (operation.category_id, int(candidate["machine_id"]))
-            if status["a"] or pair in recovered or pair == qin:
-                usable.append(int(candidate["processing_time"]))
-        if not usable:
+        key = (job_id, route_id, operation.index)
+        machines = machine_domains.get(key, ())
+        if not machines:
             return float("inf")
-        durations[operation.index] = min(usable)
+        durations[operation.index] = min(
+            _processing_time(instance, key, machine) for machine in machines
+        )
     successors = {operation.index: [] for operation in route.operations}
     for before, after in route.precedence_pairs:
         successors[before].append(after)
@@ -93,18 +103,32 @@ def _route_lower_bound(graph, instance, job_id: int, route_id: str, recovered, q
 
 def _route_value(graph, instance, current, action, route_change) -> float:
     if route_change is None:
-        return 0.0
+        return 0.0, {"baseline": {}, "new_route": {}}
     job_id, route_id = route_change
     qin = tuple(action["q_in_key"])
-    recovered = set(current.recovered)
-    new_lb = _route_lower_bound(graph, instance, int(job_id), route_id, recovered, qin)
+    qout = tuple(action["q_out_key"]) if action.get("q_out_key") else None
     old_route = current.route_of_job[int(job_id)]
-    old_lb = _route_lower_bound(graph, instance, int(job_id), old_route, recovered, qin)
+    baseline_domains = _current_route_machine_domains(
+        instance, current, int(job_id), old_route
+    )
+    new_domains = alternative_route_machine_domains(
+        instance, current, qin, qout, (int(job_id), route_id),
+    )
+    new_lb = _route_lower_bound(instance, int(job_id), route_id, new_domains)
+    old_lb = _route_lower_bound(instance, int(job_id), old_route, baseline_domains)
+    domains = {
+        "baseline": {":".join(map(str, key)): list(value)
+                     for key, value in sorted(baseline_domains.items())},
+        "new_route": {":".join(map(str, key)): list(value)
+                      for key, value in sorted(new_domains.items())},
+        "baseline_lower_bound": old_lb,
+        "new_route_lower_bound": new_lb,
+    }
     if new_lb == float("inf"):
-        return -1e9
+        return -1e9, domains
     if old_lb == float("inf"):
-        return 0.0
-    return float(old_lb - new_lb)
+        return 0.0, domains
+    return float(old_lb - new_lb), domains
 
 
 def _share_value(action, associations) -> float:
@@ -122,13 +146,35 @@ def score_joint_action(
     associations: DecisionAssociations | None = None,
 ) -> dict[str, Any]:
     associations = associations or analyze_decision_associations(instance, current, graph)
+    route_value, route_domains = _route_value(
+        graph, instance, current, action, route_change
+    )
     raw = {
         "Gcritical": _critical_value(instance, current, action, associations),
         "Gload": _load_value(instance, current, action, associations),
-        "Groute": _route_value(graph, instance, current, action, route_change),
+        "Groute": route_value,
         "Gshare": _share_value(action, associations),
     }
-    return {"raw": raw, "route_change": list(route_change) if route_change else None}
+    return {
+        "raw": raw, "route_change": list(route_change) if route_change else None,
+        "original_action_machine_domains": {
+            ":".join(map(str, row["operation_key"])): list(row["allowed_machines"])
+            for row in action.get("candidate_machines", [])
+        },
+        "score_route_machine_domains": {
+            "current_action": {
+                ":".join(map(str, row["operation_key"])): sorted(row["allowed_machines"])
+                for row in action.get("candidate_machines", [])
+            },
+            **route_domains,
+        },
+        "indicator_scope": {
+            "Gcritical": "current-route action candidate_machines only",
+            "Gload": "current-route action candidate_machines only",
+            "Gshare": "current-route target_operations only",
+            "Groute": "B-mode route domains only; A-mode is zero",
+        },
+    }
 
 
 def rank_joint_candidates(

@@ -25,6 +25,7 @@ class KGJointB1PilotSmokeTests(unittest.TestCase):
         record = _score_mask_machine_check(
             {"candidate_machines": [{"operation_key": [1, "R1", 1],
                                      "allowed_machines": [2, 7]}]},
+            {"current_action": {"1:R1:1": [2, 7]}},
             {"allowed_x": [{"operation_key": [1, "R1", 1],
                             "allowed_machines": [2, 7, 9]}]},
         )

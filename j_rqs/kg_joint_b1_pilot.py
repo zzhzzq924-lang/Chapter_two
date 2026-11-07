@@ -33,13 +33,17 @@ def _hash_json(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _score_mask_machine_check(action, mask) -> dict:
+def _score_mask_machine_check(action, score_domains, mask) -> dict:
     """Record, without reconciling, action-score and precise-mask machine domains."""
-    score_sets = {
+    original_sets = {
         ":".join(map(str, row["operation_key"])): sorted(
             int(machine) for machine in row.get("allowed_machines", [])
         )
         for row in (action or {}).get("candidate_machines", [])
+    }
+    score_sets = {
+        **dict((score_domains or {}).get("current_action", {})),
+        **dict((score_domains or {}).get("new_route", {})),
     }
     mask_sets = {}
     for row in (mask or {}).get("allowed_x", []):
@@ -48,12 +52,16 @@ def _score_mask_machine_check(action, mask) -> dict:
     mismatches = [
         {"operation_key": key, "score_allowed_machines": score_sets.get(key),
          "mask_allowed_machines": mask_sets.get(key)}
-        for key in sorted(set(score_sets) | set(mask_sets))
+        for key in sorted(score_sets)
         if score_sets.get(key) != mask_sets.get(key)
     ]
     return {
+        "original_action_machine_sets": original_sets,
         "score_machine_sets": score_sets,
         "mask_machine_sets": mask_sets,
+        "unscored_mask_machine_sets": {
+            key: value for key, value in mask_sets.items() if key not in score_sets
+        },
         "mismatch_count": len(mismatches),
         "mismatches": mismatches,
     }
@@ -77,7 +85,7 @@ def _static_diagnostics(instances):
         for seed in (101, 102, 103, 104, 105):
             current = data[f"initial_{seed}"].solution
             actions = propose_joint_actions(graph, instance, current)
-            for attempt, mode in ((0, "A"), (1, "B")):
+            for attempt, mode in ((0, "A"), (2, "A"), (1, "B"), (3, "B")):
                 legacy_meta = {}
                 ranked_meta = {}
                 legacy = _select_joint_action_mask(
@@ -94,7 +102,7 @@ def _static_diagnostics(instances):
                 ranked_action, ranked_mask = ranked[0], ranked[1]
                 rows.append({
                     "instance_id": instance_id, "seed": seed,
-                    "requested_mode": mode, "candidate_count": len(actions),
+                    "attempt": attempt, "requested_mode": mode, "candidate_count": len(actions),
                     "legacy_status": legacy[3], "value_ranked_status": ranked[3],
                     "legacy_q_in": legacy_action.get("q_in") if legacy_action else None,
                     "legacy_q_out": legacy_action.get("q_out") if legacy_action else None,
@@ -112,7 +120,7 @@ def _static_diagnostics(instances):
                     "legacy_mask_valid": bool(legacy_mask and legacy_mask.get("static_validation", {}).get("valid")),
                     "ranked_mask_valid": bool(ranked_mask and ranked_mask.get("static_validation", {}).get("valid")),
                     "score_mask_machine_check": _score_mask_machine_check(
-                        ranked_action, ranked_mask
+                        ranked_action, ranked_meta.get("score_machine_domains"), ranked_mask
                     ),
                 })
     return rows
