@@ -170,9 +170,42 @@ def solve_recovery_instance(
     *,
     mask: Mapping | None = None,
     mask_audit: dict | None = None,
+    diagnostic_force_route: tuple[int, str] | None = None,
 ) -> RecoverySolveOutcome:
     config = config or RecoverySolverConfig()
     scenario = scenario or RecoveryScenario()
+    if diagnostic_force_route is not None:
+        if mask is None:
+            raise ValueError(
+                "diagnostic_force_route requires a non-null variable mask"
+            )
+        requested_mask_route = mask.get("route_change")
+        if requested_mask_route is None:
+            raise ValueError(
+                "diagnostic_force_route requires mask route_change"
+            )
+        requested = (int(diagnostic_force_route[0]), str(diagnostic_force_route[1]))
+        encoded = tuple(requested_mask_route)
+        if encoded != requested:
+            raise ValueError(
+                "diagnostic_force_route must equal mask route_change"
+            )
+        released_y = {
+            tuple(row.get("model_key", ()))
+            for row in mask.get("released_y", [])
+        }
+        job_id, new_route = requested
+        old_route = None
+        if scenario.hint_solution is not None:
+            old_route = scenario.hint_solution.route_of_job.get(job_id)
+        if old_route is None:
+            raise ValueError(
+                "diagnostic_force_route requires hint_solution current route"
+            )
+        if (job_id, new_route) not in released_y or (job_id, old_route) not in released_y:
+            raise ValueError(
+                "diagnostic_force_route requires both old and new y variables released"
+            )
     if mask is not None and any(value is not None for value in (
         scenario.fixed_routes, scenario.released_jobs, scenario.fixed_starts,
         scenario.fixed_recovery,
@@ -350,6 +383,42 @@ def solve_recovery_instance(
 
     if mask is not None:
         _apply_variable_mask(model, instance, scenario, mask, y, x, q, mask_audit)
+        if diagnostic_force_route is not None:
+            job_id, new_route = (
+                int(diagnostic_force_route[0]), str(diagnostic_force_route[1])
+            )
+            old_route = scenario.hint_solution.route_of_job[job_id]
+            added_constraints = []
+            for key, value in (
+                ((job_id, new_route), 1),
+                ((job_id, old_route), 0),
+            ):
+                constraint = model.Add(y[key] == value)
+                index = constraint.Index()
+                linear = model.Proto().constraints[index].linear
+                if (
+                    list(linear.vars) != [y[key].Index()]
+                    or list(linear.coeffs) != [1]
+                    or list(linear.domain) != [value, value]
+                ):
+                    raise RuntimeError(
+                        f"diagnostic route constraint mismatch for y{key}"
+                    )
+                added_constraints.append({
+                    "model_key": list(key),
+                    "model_symbol": y[key].Name(),
+                    "model_variable_index": y[key].Index(),
+                    "value": value,
+                    "constraint_index": index,
+                    "proto_verified": True,
+                })
+            if mask_audit is not None:
+                mask_audit["diagnostic_force_route"] = {
+                    "requested_route": [job_id, new_route],
+                    "old_route": old_route,
+                    "constraints": added_constraints,
+                    "forced_route_constraint_verified": True,
+                }
 
     # ---- optional feasible-incumbent hints ------------------------------------------
     if scenario.hint_solution is not None:
