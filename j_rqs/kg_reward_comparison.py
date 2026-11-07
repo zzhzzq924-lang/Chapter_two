@@ -187,7 +187,7 @@ def _trace_operator_stats(row: Mapping[str, Any], group: str) -> list[dict[str, 
         if isinstance(value, bool):
             return int(value)
         if isinstance(value, (int, float)):
-            return int(value > 0)
+            return int(value or 0)
         if isinstance(value, (list, tuple, set, dict)):
             return int(len(value) > 0)
         return 0
