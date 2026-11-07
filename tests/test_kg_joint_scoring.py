@@ -3,7 +3,11 @@ from __future__ import annotations
 import unittest
 
 from j_rqs.joint_actions import propose_joint_actions
-from j_rqs.kg_alns import _select_joint_action_mask
+from j_rqs.kg_alns import (
+    _is_joint_exploration,
+    _requested_joint_mode,
+    _select_joint_action_mask,
+)
 from j_rqs.kg_joint_scoring import rank_joint_candidates, score_joint_action
 from tests.test_joint_action_masks import _fixture
 
@@ -62,6 +66,15 @@ class KGJointScoringTests(unittest.TestCase):
         self.assertEqual(legacy_meta["candidate_count"], ranked_meta["candidate_count"])
         self.assertIsNotNone(ranked_meta["selected_action_score"])
         self.assertIsNotNone(ranked_meta["score_components"])
+
+    def test_balanced_exploration_has_ten_percent_total_and_both_modes(self):
+        explored = [attempt for attempt in range(40) if _is_joint_exploration(attempt)]
+        self.assertEqual(explored, [0, 11, 20, 31])
+        self.assertEqual(len(explored), 4)
+        self.assertEqual(
+            [_requested_joint_mode("alternate", attempt) for attempt in explored],
+            ["A", "B", "A", "B"],
+        )
 
 
 if __name__ == "__main__":

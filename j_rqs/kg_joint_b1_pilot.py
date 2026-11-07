@@ -33,6 +33,32 @@ def _hash_json(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _score_mask_machine_check(action, mask) -> dict:
+    """Record, without reconciling, action-score and precise-mask machine domains."""
+    score_sets = {
+        ":".join(map(str, row["operation_key"])): sorted(
+            int(machine) for machine in row.get("allowed_machines", [])
+        )
+        for row in (action or {}).get("candidate_machines", [])
+    }
+    mask_sets = {}
+    for row in (mask or {}).get("allowed_x", []):
+        key = ":".join(map(str, row["operation_key"]))
+        mask_sets[key] = sorted(int(machine) for machine in row["allowed_machines"])
+    mismatches = [
+        {"operation_key": key, "score_allowed_machines": score_sets.get(key),
+         "mask_allowed_machines": mask_sets.get(key)}
+        for key in sorted(set(score_sets) | set(mask_sets))
+        if score_sets.get(key) != mask_sets.get(key)
+    ]
+    return {
+        "score_machine_sets": score_sets,
+        "mask_machine_sets": mask_sets,
+        "mismatch_count": len(mismatches),
+        "mismatches": mismatches,
+    }
+
+
 def _config_payload(config):
     payload = {
         field: getattr(config, field) for field in config.__dataclass_fields__
@@ -85,6 +111,9 @@ def _static_diagnostics(instances):
                     "score_time_s": ranked_meta.get("score_time_s"),
                     "legacy_mask_valid": bool(legacy_mask and legacy_mask.get("static_validation", {}).get("valid")),
                     "ranked_mask_valid": bool(ranked_mask and ranked_mask.get("static_validation", {}).get("valid")),
+                    "score_mask_machine_check": _score_mask_machine_check(
+                        ranked_action, ranked_mask
+                    ),
                 })
     return rows
 
@@ -126,16 +155,8 @@ def _pilot_record(instance_id, seed, data):
     }
 
 
-def run_pilot(output: str | Path = OUTPUT):
-    target = Path(output)
-    if target.exists():
-        raise FileExistsError(f"output already exists: {target}")
-    source_protocol, instances, r1 = _validate_source(SOURCE)
-    static = _static_diagnostics(instances)
-    if any(not row["legacy_mask_valid"] or not row["ranked_mask_valid"] for row in static if row["legacy_status"] == "MASK_READY" and row["value_ranked_status"] == "MASK_READY"):
-        raise ValueError("static mask validation failed")
-    target.mkdir(parents=True)
-    protocol = {
+def _build_protocol(source_protocol, instances) -> dict:
+    return {
         "schema": "KGJointB1Pilot/v1", "source": str(SOURCE),
         "source_protocol_hash": canonical_hash(source_protocol),
         "source_runs_sha256": file_hash(SOURCE / "runs.jsonl"),
@@ -150,13 +171,56 @@ def run_pilot(output: str | Path = OUTPUT):
                 "instance_file_sha256": data["input"]["instance_file_sha256"],
                 "graph_file_sha256": data["input"]["graph_file_sha256"],
                 "initial_solution_sha256": {
-                    str(seed): canonical_hash(solution_to_dict(data[f"initial_{seed}"]["solution"]))
+                    str(seed): canonical_hash(
+                        solution_to_dict(data[f"initial_{seed}"].solution)
+                    )
                     for seed in (101, 102, 103, 104, 105)
                 },
             }
             for instance_id, data in sorted(instances.items())
         ],
     }
+
+
+def run_smoke(output: str | Path):
+    """Write a verified no-ALNS fixture for the pilot input/output path."""
+    target = Path(output)
+    if target.exists():
+        raise FileExistsError(f"output already exists: {target}")
+    source_protocol, instances, _ = _validate_source(SOURCE)
+    target.mkdir(parents=True)
+    protocol = _build_protocol(source_protocol, instances)
+    (target / "protocol.json").write_text(
+        json.dumps(protocol, indent=2, sort_keys=True, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    instance_id, seed = PILOT_KEYS[0]
+    initial = instances[instance_id][f"initial_{seed}"]
+    record = {
+        "schema": "KGJointB1PilotSmoke/v1", "instance_id": instance_id,
+        "seed": seed, "initial_solution_sha256": canonical_hash(
+            solution_to_dict(initial.solution)
+        ),
+        "initial_validation_ok": bool(initial.validation_ok),
+        "alns_executed": False,
+    }
+    (target / "smoke_record.json").write_text(
+        json.dumps(record, indent=2, sort_keys=True, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return record
+
+
+def run_pilot(output: str | Path = OUTPUT):
+    target = Path(output)
+    if target.exists():
+        raise FileExistsError(f"output already exists: {target}")
+    source_protocol, instances, r1 = _validate_source(SOURCE)
+    static = _static_diagnostics(instances)
+    if any(not row["legacy_mask_valid"] or not row["ranked_mask_valid"] for row in static if row["legacy_status"] == "MASK_READY" and row["value_ranked_status"] == "MASK_READY"):
+        raise ValueError("static mask validation failed")
+    target.mkdir(parents=True)
+    protocol = _build_protocol(source_protocol, instances)
     (target / "protocol.json").write_text(json.dumps(protocol, indent=2, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     (target / "static_ranking_diagnostic.json").write_text(json.dumps(static, indent=2, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     pilot = []
@@ -180,8 +244,12 @@ def run_pilot(output: str | Path = OUTPUT):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default=str(OUTPUT))
+    parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args(argv)
-    run_pilot(args.output)
+    if args.smoke:
+        run_smoke(args.output)
+    else:
+        run_pilot(args.output)
     return 0
 
 

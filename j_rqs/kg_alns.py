@@ -415,6 +415,11 @@ def _requested_joint_mode(policy: str, attempt: int) -> str:
     return "A" if attempt % 2 == 0 else "B"
 
 
+def _is_joint_exploration(attempt: int) -> bool:
+    """Use two balanced legacy probes in every deterministic 20-call block."""
+    return attempt % 20 in (0, 11)
+
+
 def _select_joint_action_mask(
     graph: ProcessKnowledgeGraph,
     instance: RecoveryInstance,
@@ -437,6 +442,7 @@ def _select_joint_action_mask(
         "selected_action_rank": None,
         "legacy_selected_action_rank": None,
         "score_components": None,
+        "selection_strategy": "legacy",
     })
     if not actions:
         return None, None, None, "NO_JOINT_ACTION"
@@ -456,7 +462,11 @@ def _select_joint_action_mask(
                 )
             candidates.extend((action, route_change) for route_change in sorted(alternatives))
     metadata["candidate_count"] = len(candidates)
-    use_ranked = selection_mode == "value_ranked" and attempt % 10 != 0
+    use_ranked = selection_mode == "value_ranked" and not _is_joint_exploration(attempt)
+    if selection_mode == "value_ranked":
+        metadata["selection_strategy"] = (
+            "value_ranked" if use_ranked else "legacy_exploration"
+        )
     ranked = []
     if use_ranked:
         import time as _time
@@ -613,6 +623,7 @@ def run_kg_alns(
             "selected_action_rank": None,
             "legacy_selected_action_rank": None,
             "score_components": None,
+            "selection_strategy": "legacy",
         }
 
         if operator == "kg_joint":
@@ -987,6 +998,7 @@ def run_kg_alns(
                 "selected_action_rank": kg_selection_metadata["selected_action_rank"],
                 "legacy_selected_action_rank": kg_selection_metadata["legacy_selected_action_rank"],
                 "score_components": kg_selection_metadata["score_components"],
+                "selection_strategy": kg_selection_metadata["selection_strategy"],
                 "score_time_s": round(kg_selection_metadata["score_time_s"], 6),
                 "candidate_count": kg_selection_metadata["candidate_count"],
                 "requested_route_change": bool(kg_route_change),
