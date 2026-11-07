@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from j_rqs.joint_action_masks import build_joint_action_mask, validate_joint_action_mask
 from j_rqs.joint_actions import propose_joint_actions
@@ -15,6 +16,7 @@ from j_rqs.recovery_solver import (
 )
 from j_rqs.recovery_validation import validate_recovery_solution
 from tests.test_joint_action_masks import _fixture
+from j_rqs.kg_route_b_diagnostic import _find_second_legal_route
 
 
 class RouteBDiagnosticTests(unittest.TestCase):
@@ -154,6 +156,55 @@ class RouteBDiagnosticTests(unittest.TestCase):
             path.mkdir()
             with self.assertRaises(FileExistsError):
                 run_diagnostic(path)
+
+    def test_d4_skips_only_expected_route_errors(self):
+        action = {"alternative_routes": {"1": [{"route_id": "R02"}]}}
+        with patch(
+            "j_rqs.kg_route_b_diagnostic.build_joint_action_mask",
+            side_effect=ValueError("NO_ROUTE_CANDIDATE: unsupported"),
+        ):
+            route, mask = _find_second_legal_route(
+                self.graph, self.instance, self.initial, action, (1, "R01"),
+            )
+        self.assertIsNone(route)
+        self.assertIsNone(mask)
+        with patch(
+            "j_rqs.kg_route_b_diagnostic.build_joint_action_mask",
+            side_effect=ValueError("UNSUPPORTED_ROUTE: test"),
+        ):
+            route, mask = _find_second_legal_route(
+                self.graph, self.instance, self.initial, action, (1, "R01"),
+            )
+        self.assertIsNone(route)
+        self.assertIsNone(mask)
+
+    def test_d4_propagates_unexpected_value_error(self):
+        action = {"alternative_routes": {"1": [{"route_id": "R02"}]}}
+        with patch(
+            "j_rqs.kg_route_b_diagnostic.build_joint_action_mask",
+            side_effect=ValueError("GRAPH_CORRUPTION"),
+        ):
+            with self.assertRaisesRegex(ValueError, "GRAPH_CORRUPTION"):
+                _find_second_legal_route(
+                    self.graph, self.instance, self.initial, action,
+                    (1, "R01"),
+                )
+
+    def test_d4_normal_enumeration_still_returns_first_legal_route(self):
+        action = {"alternative_routes": {"1": [{"route_id": "R02"}]}}
+        expected_mask = object()
+        with patch(
+            "j_rqs.kg_route_b_diagnostic.build_joint_action_mask",
+            return_value=expected_mask,
+        ), patch(
+            "j_rqs.kg_route_b_diagnostic.validate_joint_action_mask",
+        ) as validator:
+            route, mask = _find_second_legal_route(
+                self.graph, self.instance, self.initial, action, (1, "R01"),
+            )
+        self.assertEqual(route, (1, "R02"))
+        self.assertIs(mask, expected_mask)
+        validator.assert_called_once()
 
 
 if __name__ == "__main__":

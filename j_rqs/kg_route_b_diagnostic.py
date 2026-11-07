@@ -186,6 +186,29 @@ def _solve_global(instance, initial, action_id, action, requested_route):
                           audit=audit, forced=True)
 
 
+def _find_second_legal_route(graph, instance, initial_solution, action, primary_route):
+    """Return the first additional legal B route in deterministic order."""
+    alternatives = []
+    for raw_job, rows in action.get("alternative_routes", {}).items():
+        for row in rows:
+            alternatives.append((int(raw_job), str(row["route_id"])))
+    for candidate_route in sorted(set(alternatives)):
+        if candidate_route == primary_route:
+            continue
+        try:
+            alternate_mask = build_joint_action_mask(
+                graph, instance, initial_solution, action,
+                route_change=candidate_route,
+            )
+            validate_joint_action_mask(instance, initial_solution, alternate_mask)
+        except ValueError as error:
+            if str(error).startswith(("NO_ROUTE_CANDIDATE", "UNSUPPORTED_ROUTE")):
+                continue
+            raise
+        return candidate_route, alternate_mask
+    return None, None
+
+
 def _skipped(action_id, action, reason):
     return {"action_id": action_id, "q_in": action.get("q_in") if action else None,
             "q_out": action.get("q_out") if action else None, "old_route": None,
@@ -228,22 +251,13 @@ def diagnose_state(instance_id, seed, data):
     d2 = _solve_diagnostic(instance, initial, action_id, action, primary_route, mask, force=True)
     d3 = _solve_global(instance, initial, action_id, action, primary_route)
 
-    alternatives = []
-    for raw_job, rows in action.get("alternative_routes", {}).items():
-        for row in rows:
-            alternatives.append((int(raw_job), str(row["route_id"])))
     d4 = _skipped(action_id, action, "no second legal B route")
-    for candidate_route in sorted(set(alternatives)):
-        if candidate_route == primary_route:
-            continue
-        try:
-            alternate_mask = build_joint_action_mask(graph, instance, initial.solution, action, route_change=candidate_route)
-            validate_joint_action_mask(instance, initial.solution, alternate_mask)
-        except ValueError:
-            continue
+    candidate_route, alternate_mask = _find_second_legal_route(
+        graph, instance, initial.solution, action, primary_route,
+    )
+    if candidate_route is not None:
         alternate_id = canonical_hash({"instance_id": instance_id, "seed": seed, "action": action, "route_change": list(candidate_route)})[:16]
         d4 = _solve_diagnostic(instance, initial, alternate_id, action, candidate_route, alternate_mask, force=True)
-        break
     return {
         "instance_id": instance_id, "seed": seed, "action_id": action_id,
         "selection_status": "SELECTED", "selection_reason": "MASK_READY",
