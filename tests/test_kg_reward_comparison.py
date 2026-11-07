@@ -41,6 +41,17 @@ class KGRewardComparisonTests(unittest.TestCase):
             {**right, "enabled_operators": list(right["enabled_operators"])},
         ))
 
+    def test_config_comparison_uses_two_real_configurations(self):
+        legacy, informative = reward_configs(101)
+        left = {field: getattr(legacy, field) for field in legacy.__dataclass_fields__}
+        right = {field: getattr(informative, field) for field in informative.__dataclass_fields__}
+        left["enabled_operators"] = list(left["enabled_operators"])
+        right["enabled_operators"] = list(right["enabled_operators"])
+        self.assertTrue(compare_config_fields(left, right))
+        altered = dict(right)
+        altered["repair_time_limit_s"] = 9.0
+        self.assertFalse(compare_config_fields(left, altered))
+
     def test_same_initial_solution_hash_is_used_for_pair(self):
         inst, graph, initial, _ = _fixture()
         h1 = canonical_hash({"solution": _signature(initial)})
@@ -106,6 +117,20 @@ class KGRewardComparisonTests(unittest.TestCase):
         self.assertEqual(row["kg_route_change_count"], 1)
         self.assertEqual(row["same_as_current_count"], 1)
         self.assertEqual(row["reward_total"], 11)
+
+    def test_route_statistics_separate_requested_from_actual(self):
+        row = {
+            "run_id": "r", "instance_id": "I", "seed": 101,
+            "trace": [
+                {"operator": "kg_joint", "kg_route_change": [1, "R2"],
+                 "actual_decision_changes": {"route_changes": 0}},
+                {"operator": "kg_joint", "kg_route_change": [2, "R3"],
+                 "actual_decision_changes": {"route_changes": 1}},
+            ],
+        }
+        stats = _trace_operator_stats(row, "R2_INFORMATIVE")[-1]
+        self.assertEqual(stats["requested_route_change_count"], 2)
+        self.assertEqual(stats["actual_route_change_count"], 1)
 
     def test_missing_candidate_is_not_fabricated(self):
         row = build_pair_row(

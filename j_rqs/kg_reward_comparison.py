@@ -118,12 +118,27 @@ def compare_config_fields(r1_config: Mapping[str, Any], r2_config: Mapping[str, 
     return left == right and r1_config.get("adaptive_reward_mode") == "legacy" and r2_config.get("adaptive_reward_mode") == "informative_reward"
 
 
+def _config_payload(config) -> dict[str, Any]:
+    """Serialize the actually executed configuration for exact comparison."""
+    if hasattr(config, "__dict__"):
+        payload = dict(config.__dict__)
+    else:
+        payload = {
+            field: getattr(config, field)
+            for field in config.__dataclass_fields__
+        }
+    if "enabled_operators" in payload:
+        payload["enabled_operators"] = list(payload["enabled_operators"])
+    if payload.get("initial_operator_weights") is not None:
+        payload["initial_operator_weights"] = dict(
+            payload["initial_operator_weights"]
+        )
+    return payload
+
+
 def _record_informative(bundle, graph, initial, seed, protocol_hash):
     config = reward_configs(seed)[1]
-    config_payload = dict(config.__dict__) if hasattr(config, "__dict__") else {field: getattr(config, field) for field in config.__dataclass_fields__}
-    config_payload["enabled_operators"] = list(config.enabled_operators)
-    if config.initial_operator_weights is not None:
-        config_payload["initial_operator_weights"] = dict(config.initial_operator_weights)
+    config_payload = _config_payload(config)
     config_hash = canonical_hash(config_payload)
     run_id = f"{bundle.instance.instance_id}|seed{seed}|R2_INFORMATIVE|{config_hash[:16]}"
     if initial.solution is None:
@@ -166,6 +181,17 @@ def _trace_operator_stats(row: Mapping[str, Any], group: str) -> list[dict[str, 
     trace = row.get("trace", [])
     operators = ("random", "critical_path", "bottleneck_machine", "qualification_shared", "recovery_budget", "fusion", "kg_joint")
     result = []
+
+    def actual_route_change_count(entry: Mapping[str, Any]) -> int:
+        value = (entry.get("actual_decision_changes") or {}).get("route_changes")
+        if isinstance(value, bool):
+            return int(value)
+        if isinstance(value, (int, float)):
+            return int(value > 0)
+        if isinstance(value, (list, tuple, set, dict)):
+            return int(len(value) > 0)
+        return 0
+
     for operator in operators:
         entries = [item for item in trace if item.get("operator") == operator]
         rewards = [float(item["reward"]) for item in entries if item.get("reward") is not None]
@@ -177,6 +203,8 @@ def _trace_operator_stats(row: Mapping[str, Any], group: str) -> list[dict[str, 
             "best_update_count": sum(bool(item.get("best_updated")) for item in entries),
             "kg_mode_a_count": sum(item.get("kg_actual_mode") == "A" for item in entries),
             "kg_mode_b_count": sum(item.get("kg_actual_mode") == "B" for item in entries),
+            "requested_route_change_count": sum(bool(item.get("kg_route_change")) for item in entries),
+            "actual_route_change_count": sum(actual_route_change_count(item) for item in entries),
             "kg_route_change_count": sum(bool(item.get("kg_route_change")) for item in entries),
             "kg_assignment_change_count": sum((item.get("actual_decision_changes") or {}).get("assignment_changes", 0) > 0 for item in entries),
             "kg_recovery_change_count": sum((item.get("actual_decision_changes") or {}).get("recovery_changes", 0) > 0 for item in entries),
@@ -252,8 +280,12 @@ def run_comparison(output: str | Path, *, resume=False):
         for seed in SEEDS:
             expected_config = dict(r1[(instance_id, seed)]["algorithm_config"])
             legacy, informative = reward_configs(seed)
-            if not compare_config_fields(expected_config, {**expected_config, "adaptive_reward_mode": "informative_reward"}):
+            legacy_payload = _config_payload(legacy)
+            informative_payload = _config_payload(informative)
+            if not compare_config_fields(expected_config, legacy_payload):
                 raise ValueError(f"{instance_id}/seed{seed}: R1 config mismatch")
+            if not compare_config_fields(legacy_payload, informative_payload):
+                raise ValueError(f"{instance_id}/seed{seed}: R1/R2 config mismatch")
             expected_id_prefix = f"{instance_id}|seed{seed}|R2_INFORMATIVE|"
             if any(row["run_id"].startswith(expected_id_prefix) for row in existing):
                 continue
