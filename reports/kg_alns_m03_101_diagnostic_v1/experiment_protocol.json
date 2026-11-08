@@ -1,0 +1,58 @@
+{
+  "git_baseline": "3574e97fc5b9dc72574273076c9f7fd9ff6dfdf4",
+  "input_hashes": {
+    "final_solution_sha256": "b5db3b2f286ee8ceea310e90d6c392f502a756f9480ea0237932f1993b4d8fe1",
+    "graph_file_sha256": "d81ecdd8d5c079151130591319b5397b26092c0653ee14e5cd708a7cae14ef2e",
+    "initial_solution_sha256": "f0eb0ad9180b92ebdc635be17daeab2015398c09a4ad506013c47c2dd376b6de",
+    "instance_file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+    "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb"
+  },
+  "instance_id": "KG_MED_M03",
+  "max_10s_diagnostics": 8,
+  "operators": [
+    "random",
+    "critical_path",
+    "bottleneck_machine",
+    "qualification_shared",
+    "recovery_budget",
+    "fusion",
+    "kg_joint"
+  ],
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "random_seeds": [
+    101,
+    202,
+    303,
+    404
+  ],
+  "schema": "KGALNS_M03_101_Diagnostic/v1",
+  "seed": 101,
+  "solver_10s": {
+    "time_limit_s": 10.0,
+    "workers": 1
+  },
+  "solver_2s": {
+    "time_limit_s": 2.0,
+    "workers": 1
+  },
+  "source_extension_dir": "work/kg_alns_comparison_180s_extend_v1",
+  "states": {
+    "S0": {
+      "objective": [
+        66,
+        3
+      ],
+      "solution_sha256": "f0eb0ad9180b92ebdc635be17daeab2015398c09a4ad506013c47c2dd376b6de"
+    },
+    "S1": {
+      "objective": [
+        58,
+        3
+      ],
+      "solution_sha256": "b5db3b2f286ee8ceea310e90d6c392f502a756f9480ea0237932f1993b4d8fe1"
+    }
+  },
+  "trace_available": false,
+  "trace_note": "Historical extension record preserves best_updates/checkpoints but not complete intermediate current solutions; no intermediate states were reconstructed."
+}
