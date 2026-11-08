@@ -1,0 +1,208 @@
+{
+  "answerability": {
+    "best_update_event_summary": "AVAILABLE_PARTIAL",
+    "final_and_checkpoint_comparison": "AVAILABLE",
+    "neighborhood_overlap": "UNANSWERABLE_TRACE_MISSING",
+    "operator_call_rates": "UNANSWERABLE_TRACE_MISSING",
+    "operator_original_solution_rates": "UNANSWERABLE_TRACE_MISSING",
+    "weight_dynamics": "UNANSWERABLE_WEIGHT_HISTORY_MISSING"
+  },
+  "best_update_events_by_operator": {
+    "bottleneck_machine": 15,
+    "critical_path": 14,
+    "fusion": 6,
+    "kg_joint": 6,
+    "qualification_shared": 5,
+    "random": 75,
+    "recovery_budget": 5
+  },
+  "best_update_events_by_algorithm_operator": {
+    "CP-SAT": {},
+    "KG-ALNS-B1": {
+      "bottleneck_machine": 4,
+      "critical_path": 5,
+      "fusion": 6,
+      "kg_joint": 6,
+      "qualification_shared": 5,
+      "random": 6,
+      "recovery_budget": 5
+    },
+    "Ordinary-ALNS": {
+      "bottleneck_machine": 11,
+      "critical_path": 9,
+      "random": 26
+    },
+    "Random-ALNS": {
+      "random": 43
+    }
+  },
+  "by_algorithm": {
+    "CP-SAT": {
+      "best_update_events": 0,
+      "checkpoint_cmax": {},
+      "mean_cmax": 50,
+      "mean_iterations": null,
+      "mean_recovery_count": 3,
+      "mean_search_time_s": 180.0425000374962,
+      "mean_total_time_s": 180.0425000374962,
+      "runs": 8,
+      "valid_runs": 8
+    },
+    "KG-ALNS-B1": {
+      "best_update_events": 37,
+      "checkpoint_cmax": {
+        "120": 49.875,
+        "180": 49.625,
+        "60": 50.5
+      },
+      "mean_cmax": 49.625,
+      "mean_iterations": 102.625,
+      "mean_recovery_count": 2.875,
+      "mean_search_time_s": 180.03647027502302,
+      "mean_total_time_s": 180.03910203755368,
+      "runs": 8,
+      "valid_runs": 8
+    },
+    "Ordinary-ALNS": {
+      "best_update_events": 46,
+      "checkpoint_cmax": {
+        "120": 48.25,
+        "180": 48.25,
+        "60": 49.375
+      },
+      "mean_cmax": 48.25,
+      "mean_iterations": 93.25,
+      "mean_recovery_count": 3,
+      "mean_search_time_s": 180.0376247749955,
+      "mean_total_time_s": 180.03794348749216,
+      "runs": 8,
+      "valid_runs": 8
+    },
+    "Random-ALNS": {
+      "best_update_events": 43,
+      "checkpoint_cmax": {
+        "120": 47.75,
+        "180": 47.25,
+        "60": 47.75
+      },
+      "mean_cmax": 47.25,
+      "mean_iterations": 96.625,
+      "mean_recovery_count": 3,
+      "mean_search_time_s": 180.0373119499709,
+      "mean_total_time_s": 180.03760436252924,
+      "runs": 8,
+      "valid_runs": 8
+    }
+  },
+  "data_availability_counts": {
+    "AVAILABLE": 5,
+    "MISSING": 14,
+    "PARTIAL": 1
+  },
+  "kg_vs_random_pairwise": {
+    "kg_wins": 1,
+    "pairs": [
+      {
+        "instance_id": "KG_MED_M01",
+        "kg_cmax": 46,
+        "kg_minus_random_cmax": 1,
+        "kg_minus_random_recovery_count": 0,
+        "kg_recovery_count": 3,
+        "lex_result": "RANDOM_WIN",
+        "random_cmax": 45,
+        "random_recovery_count": 3,
+        "seed": 101
+      },
+      {
+        "instance_id": "KG_MED_M01",
+        "kg_cmax": 48,
+        "kg_minus_random_cmax": 3,
+        "kg_minus_random_recovery_count": 0,
+        "kg_recovery_count": 3,
+        "lex_result": "RANDOM_WIN",
+        "random_cmax": 45,
+        "random_recovery_count": 3,
+        "seed": 103
+      },
+      {
+        "instance_id": "KG_MED_M03",
+        "kg_cmax": 58,
+        "kg_minus_random_cmax": 4,
+        "kg_minus_random_recovery_count": 0,
+        "kg_recovery_count": 3,
+        "lex_result": "RANDOM_WIN",
+        "random_cmax": 54,
+        "random_recovery_count": 3,
+        "seed": 101
+      },
+      {
+        "instance_id": "KG_MED_M03",
+        "kg_cmax": 59,
+        "kg_minus_random_cmax": 5,
+        "kg_minus_random_recovery_count": -1,
+        "kg_recovery_count": 2,
+        "lex_result": "RANDOM_WIN",
+        "random_cmax": 54,
+        "random_recovery_count": 3,
+        "seed": 103
+      },
+      {
+        "instance_id": "KG_MED_M06",
+        "kg_cmax": 56,
+        "kg_minus_random_cmax": 0,
+        "kg_minus_random_recovery_count": 0,
+        "kg_recovery_count": 3,
+        "lex_result": "TIE",
+        "random_cmax": 56,
+        "random_recovery_count": 3,
+        "seed": 101
+      },
+      {
+        "instance_id": "KG_MED_M06",
+        "kg_cmax": 57,
+        "kg_minus_random_cmax": 6,
+        "kg_minus_random_recovery_count": 0,
+        "kg_recovery_count": 3,
+        "lex_result": "RANDOM_WIN",
+        "random_cmax": 51,
+        "random_recovery_count": 3,
+        "seed": 103
+      },
+      {
+        "instance_id": "KG_MED_M08",
+        "kg_cmax": 36,
+        "kg_minus_random_cmax": -4,
+        "kg_minus_random_recovery_count": 0,
+        "kg_recovery_count": 3,
+        "lex_result": "KG_WIN",
+        "random_cmax": 40,
+        "random_recovery_count": 3,
+        "seed": 101
+      },
+      {
+        "instance_id": "KG_MED_M08",
+        "kg_cmax": 37,
+        "kg_minus_random_cmax": 4,
+        "kg_minus_random_recovery_count": 0,
+        "kg_recovery_count": 3,
+        "lex_result": "RANDOM_WIN",
+        "random_cmax": 33,
+        "random_recovery_count": 3,
+        "seed": 103
+      }
+    ],
+    "random_wins": 6,
+    "ties": 1
+  },
+  "known_stepwise_cmax_drop_after_first_update_by_operator": {
+    "bottleneck_machine": 15,
+    "critical_path": 15,
+    "fusion": 8,
+    "kg_joint": 7,
+    "qualification_shared": 3,
+    "random": 111,
+    "recovery_budget": 11
+  },
+  "source_run_count": 32,
+  "trace_complete": false
+}

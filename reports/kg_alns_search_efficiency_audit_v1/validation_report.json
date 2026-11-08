@@ -1,0 +1,38 @@
+{
+  "all_saved_runs_validation_ok": true,
+  "all_source_files_present": true,
+  "budget_ok": true,
+  "generated_output_hashes": {
+    "data_availability_audit.csv": "9d46cd83befd6a309dbc2615857962f7de41ec684cbeeb44e58962e7c66b1a95",
+    "diagnostic_summary.json": "e8aa67dfc4599fe425849cbee6ccd7d88fbc53c5deae03e98fa60506a5a60c1f",
+    "experiment_protocol.json": "78cc605fcf7d3026c52220b54eb411393710233021374ab7f1aacd184b3a7c89"
+  },
+  "input_hashes": [
+    {
+      "path": "work/kg_alns_comparison_180s_v1/runs.jsonl",
+      "sha256": "ea8a87603a2a2c605c79166a709bdfbd2d2a676148f7515517341c73fea2cb7e"
+    },
+    {
+      "path": "work/kg_alns_comparison_180s_extend_v1/runs.jsonl",
+      "sha256": "ae1fc00643690f84516f132b468ecdcaffe158604ba9b414f890883c86bcdbbd"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/README.md",
+      "sha256": "6e5c972047cd9e894d31ff5586ec46c0786400b4a6ae8688c5abd2d8543be545"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/comparison_results.csv",
+      "sha256": "5f1b56452f159e4297d6c648e7669acf7cf9dafcf7a471070d79b1d6fe4f3ba7"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/experiment_protocol.json",
+      "sha256": "1ac1c0721a18388e598862e3118c0af4da0054a2c86ef0fe975c730abcd1f45c"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/validation_report.json",
+      "sha256": "a310bccb83c0c771bc96fc687532fa1e4a5f29cf63288af6e68aea8a46775995"
+    }
+  ],
+  "source_run_count": 32,
+  "trace_key_present_count": 0
+}
