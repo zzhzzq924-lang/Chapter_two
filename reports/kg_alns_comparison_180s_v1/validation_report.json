@@ -1,0 +1,47 @@
+{
+  "all_budget_ok": true,
+  "all_valid": true,
+  "cp_sat_optimal_proof_count": 0,
+  "input_hashes": [
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "4f06d2b581427c92c7f0e6b7d30ba01c869e9b48e98f1a9dd7a6026ad73b1a94",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "1502cdd3af102f45dd872aab42f19a8eafa879936fbfa5ade6513be00e9c3c78",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01",
+      "seed": 103
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "1bcb2d3b7ff60615160513f9629617adfb9741183cdbf8f38c06c3db6b4fe84c",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "98cfeeb9c3ce7525613bfb3b4729ae9179a49171e2deded29275acc273970f65",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08",
+      "seed": 103
+    }
+  ],
+  "output_hashes": {
+    "comparison_results.csv": "64a80bb952916c8161557d3f8c60d05e2d8851adcadb6d94cd8fe9663152388e",
+    "convergence_checkpoints.csv": "9bac263315f3199377b431f16f579843717b6141cdf80bd81dfe4677fe1ce9e8",
+    "experiment_protocol.json": "09252c4ad3e7933ef005c44d330a3cbf0d1e8b39ba2f99d1afeda21f286ed6e2",
+    "summary.json": "d99a8bb7718f6ecc988ab790dc96127b4cfb943f85e21575bfaea7d9b81a60a0"
+  },
+  "rows": 16,
+  "schema": "KGALNSComparison180/v1"
+}
