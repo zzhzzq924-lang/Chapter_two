@@ -1,0 +1,5 @@
+instance_id,seed,mode,cmax,recovery_count,initial_cmax,initial_recovery_count,iterations,best_updates,original_solution_returns,original_solution_rate,unique_job_sets,diversity_trigger_count,diversity_resampled_count,total_time_s,validation_ok,budget_ok
+KG_MED_M03,101,B1,58,3,66,3,103,2,101,0.9805825242718447,34,0,0,180.02827379992232,True,True
+KG_MED_M03,101,B2,57,3,66,3,102,3,99,0.9705882352941176,43,12,12,180.02823069994338,True,True
+KG_MED_M08,101,B1,36,3,48,3,102,5,90,0.8823529411764706,38,0,0,180.06432260014117,True,True
+KG_MED_M08,101,B2,34,3,48,3,104,7,92,0.8846153846153846,69,19,19,180.05693370010704,True,True

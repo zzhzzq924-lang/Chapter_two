@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import math
 import random
 import time
@@ -93,6 +94,13 @@ class KGALNSConfig:
     reward_diversity: float = 0.25
     kg_joint_route_policy: str = "alternate"
     kg_joint_selection_mode: str = "legacy"
+    # Optional B2 mechanism.  It is deliberately disabled by default so the
+    # B1 search path, including its random stream and repair calls, is
+    # unchanged unless a caller explicitly opts in.
+    diversity_control_enabled: bool = False
+    diversity_repeat_limit: int = 1
+    diversity_resample_attempts: int = 3
+    diversity_memory_size: int = 64
 
     def __post_init__(self) -> None:
         if self.total_time_limit_s <= 0:
@@ -139,6 +147,12 @@ class KGALNSConfig:
             raise ValueError(
                 "kg_joint_selection_mode must be 'legacy' or 'value_ranked'"
             )
+        if self.diversity_repeat_limit < 1:
+            raise ValueError("diversity_repeat_limit must be >= 1")
+        if self.diversity_resample_attempts < 1:
+            raise ValueError("diversity_resample_attempts must be >= 1")
+        if self.diversity_memory_size < 1:
+            raise ValueError("diversity_memory_size must be >= 1")
 
 
 @dataclass(frozen=True, slots=True)
@@ -300,6 +314,64 @@ def _solution_signature(solution: RecoverySolution) -> tuple:
         tuple(sorted(solution.assignment.items())),
         tuple(sorted(solution.starts.items())),
     )
+
+
+def solution_structure_signature(solution: RecoverySolution) -> str:
+    """Stable digest covering route, machine, qualification and start state."""
+    payload = {
+        "routes": [[int(job_id), str(route_id)] for job_id, route_id in
+                   sorted(solution.route_of_job.items())],
+        "assignment": [[list(key), int(machine_id)] for key, machine_id in
+                       sorted(solution.assignment.items())],
+        "recovered": [[str(category_id), int(machine_id)] for category_id, machine_id
+                      in sorted(solution.recovered)],
+        "starts": [[list(key), int(start)] for key, start in
+                   sorted(solution.starts.items())],
+    }
+    encoded = json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+_DIVERSITY_KNOWLEDGE_OPERATORS = frozenset({
+    "critical_path", "bottleneck_machine", "qualification_shared",
+    "recovery_budget", "fusion",
+})
+
+
+def _diversify_selection(
+    operator: str,
+    instance: RecoveryInstance,
+    solution: RecoverySolution,
+    associations,
+    size: int,
+    rng: random.Random,
+    weights: FusionWeights | None,
+    original: tuple[int, ...],
+    attempts: int,
+) -> tuple[tuple[int, ...], tuple[str, ...], str, int]:
+    """Try bounded selection alternatives; no repair solver is called here."""
+    for _ in range(attempts):
+        candidate = select_neighborhood(
+            operator, instance, solution, associations,
+            size=size, seed=rng.randrange(2**31), weights=weights,
+        )
+        selected = tuple(candidate.selected_jobs)
+        if selected != original:
+            return selected, tuple(candidate.reasons), "same_operator", attempts
+
+    # Deterministic knowledge rankings can remain unchanged for a fixed state.
+    # Only after the repeated/ineffective condition is met do we use the
+    # existing random sampler as a bounded fallback.
+    candidate = select_neighborhood(
+        "random", instance, solution, associations,
+        size=size, seed=rng.randrange(2**31), weights=weights,
+    )
+    selected = tuple(candidate.selected_jobs)
+    if selected != original:
+        return selected, tuple(candidate.reasons), "random_fallback", attempts
+    return original, tuple(), "no_alternative", attempts
 
 
 def _classify_reward(
@@ -576,6 +648,13 @@ def run_kg_alns(
     termination = "max_iterations"
     iteration = 0
     kg_joint_attempts = 0
+    # B2 memory is keyed by the complete current structural state and the
+    # selected ordinary-job set.  Entries are added only after an exact
+    # incumbent return, so a merely repeated selection is not penalized.
+    diversity_history: dict[tuple[str, tuple[int, ...]], int] = {}
+    diversity_history_order: list[tuple[str, tuple[int, ...]]] = []
+    diversity_trigger_counts: dict[tuple[str, tuple[int, ...]], int] = {}
+    diversity_total_triggers = 0
 
     while iteration < config.max_iterations:
         elapsed = time.perf_counter() - total_started
@@ -600,6 +679,7 @@ def run_kg_alns(
             operator, 0.0
         )
         selection_started = time.perf_counter()
+        selection_state_signature = solution_structure_signature(current)
         generated = None
         mask = None
         mask_audit: dict = {}
@@ -620,6 +700,12 @@ def run_kg_alns(
         kg_mask_audit_status = None
         kg_action_generation_time = 0.0
         kg_mask_generation_time = 0.0
+        diversity_triggered = False
+        diversity_original_jobs: tuple[int, ...] = ()
+        diversity_resampled_jobs: tuple[int, ...] = ()
+        diversity_reselection_strategy = "disabled"
+        diversity_resample_attempts = 0
+        diversity_history_key_seen = False
         repair_time = 0.0
         kg_selection_metadata = {
             "selection_mode": config.kg_joint_selection_mode,
@@ -704,6 +790,36 @@ def run_kg_alns(
                 break
             selected_jobs = tuple(selection.selected_jobs)
             selection_reasons = list(selection.reasons)
+            diversity_original_jobs = selected_jobs
+            diversity_key = (selection_state_signature, selected_jobs)
+            diversity_history_key_seen = diversity_key in diversity_history
+            if (
+                config.diversity_control_enabled
+                and operator in _DIVERSITY_KNOWLEDGE_OPERATORS
+                and diversity_history_key_seen
+                and diversity_trigger_counts.get(diversity_key, 0)
+                < config.diversity_repeat_limit
+            ):
+                diversity_trigger_counts[diversity_key] = (
+                    diversity_trigger_counts.get(diversity_key, 0) + 1
+                )
+                diversity_total_triggers += 1
+                (
+                    selected_jobs,
+                    reselection_reasons,
+                    diversity_reselection_strategy,
+                    diversity_resample_attempts,
+                ) = _diversify_selection(
+                    operator, instance, current, associations, size,
+                    rng, config.fusion_weights, selected_jobs,
+                    config.diversity_resample_attempts,
+                )
+                diversity_resampled_jobs = selected_jobs
+                if selected_jobs != diversity_original_jobs:
+                    selection_reasons = list(reselection_reasons)
+                else:
+                    diversity_reselection_strategy = "no_alternative"
+                diversity_triggered = True
             remaining = config.total_time_limit_s - (
                 time.perf_counter() - total_started
             )
@@ -794,6 +910,21 @@ def run_kg_alns(
             )
         )
         reward = informative_reward
+        if (
+            config.diversity_control_enabled
+            and operator in _DIVERSITY_KNOWLEDGE_OPERATORS
+            and feasible
+            and candidate_same_as_current
+        ):
+            ineffective_key = (selection_state_signature, tuple(selected_jobs))
+            if ineffective_key not in diversity_history:
+                diversity_history[ineffective_key] = 1
+                diversity_history_order.append(ineffective_key)
+                while len(diversity_history_order) > config.diversity_memory_size:
+                    expired = diversity_history_order.pop(0)
+                    diversity_history.pop(expired, None)
+            else:
+                diversity_history[ineffective_key] += 1
         selector.record(
             operator, feasible=feasible, accepted=decision.accepted,
             best_updated=best_updated, reward=reward, reward_type=reward_type,
@@ -978,6 +1109,14 @@ def run_kg_alns(
             "weight_updated": bool(weight_updates),
             "stagnation_triggered": stagnation_triggered,
             "stagnation_actions": stagnation_actions,
+            "diversity_control_enabled": config.diversity_control_enabled,
+            "diversity_triggered": diversity_triggered,
+            "diversity_original_jobs": list(diversity_original_jobs),
+            "diversity_resampled_jobs": list(diversity_resampled_jobs),
+            "diversity_reselection_strategy": diversity_reselection_strategy,
+            "diversity_resample_attempts": diversity_resample_attempts,
+            "diversity_history_key_seen": diversity_history_key_seen,
+            "diversity_state_signature": selection_state_signature,
         }
         if operator == "kg_joint":
             trace_entry.update({

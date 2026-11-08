@@ -1,0 +1,32 @@
+instance_id,seed,mode,iteration,operator,state_signature,original_jobs,resampled_jobs,strategy,repair_status,candidate_same_as_current,best_updated
+KG_MED_M03,101,B2,5,qualification_shared,a77afc1985f13a1785085f20dce1bb922cf4bc2ead9d5cc013e2719e8b50309c,"[3, 6, 8, 10]","[3, 6, 9, 12]",random_fallback,OPTIMAL,True,False
+KG_MED_M03,101,B2,6,critical_path,a77afc1985f13a1785085f20dce1bb922cf4bc2ead9d5cc013e2719e8b50309c,"[6, 7, 8, 10]","[1, 2, 4, 7]",random_fallback,FEASIBLE,False,True
+KG_MED_M03,101,B2,9,recovery_budget,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[4, 6, 8, 10]","[2, 6, 8, 12]",random_fallback,FEASIBLE,True,False
+KG_MED_M03,101,B2,11,critical_path,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[3, 7, 8, 10]","[3, 6, 10, 11]",random_fallback,FEASIBLE,True,False
+KG_MED_M03,101,B2,20,fusion,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[4, 6, 7, 8, 10]","[1, 3, 4, 9, 11]",random_fallback,OPTIMAL,True,False
+KG_MED_M03,101,B2,23,qualification_shared,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[3, 4, 6, 7, 10]","[3, 5, 6, 8, 11]",random_fallback,FEASIBLE,True,False
+KG_MED_M03,101,B2,24,recovery_budget,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[2, 4, 6, 8, 10]","[4, 5, 6, 7, 9]",random_fallback,FEASIBLE,True,False
+KG_MED_M03,101,B2,25,critical_path,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[3, 4, 7, 8, 10]","[2, 3, 5, 6, 9]",random_fallback,OPTIMAL,True,False
+KG_MED_M03,101,B2,28,fusion,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[2, 4, 6, 7, 8, 10]","[3, 4, 7, 9, 10, 11]",random_fallback,FEASIBLE,True,False
+KG_MED_M03,101,B2,43,qualification_shared,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[2, 3, 4, 6, 7, 8, 10]","[3, 4, 5, 7, 8, 9, 11]",random_fallback,FEASIBLE,True,False
+KG_MED_M03,101,B2,49,bottleneck_machine,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[1, 2, 4, 6, 7, 8, 10, 12]","[2, 3, 4, 5, 6, 7, 9, 11]",random_fallback,FEASIBLE,True,False
+KG_MED_M03,101,B2,53,qualification_shared,34a1a263d53b67c5d4b9b7c1a6052249da98c5bd8db2e8ac0322acc88c33ac8f,"[1, 2, 3, 4, 6, 7, 8, 10]","[1, 2, 3, 5, 7, 8, 9, 10]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,5,critical_path,5866b59868722711d52d9e5dc8d058be9c59ca8d1a90e80d47c1097e6a7db4e0,"[1, 4, 5, 8, 12, 16]","[3, 6, 10, 11, 15, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,13,recovery_budget,48edf8dd58125db3ca59c16f49462c8bdd1b10c96d9ebdc11407754f52b90394,"[1, 4, 5, 6, 8, 12]","[1, 3, 4, 6, 12, 16]",random_fallback,FEASIBLE,False,True
+KG_MED_M08,101,B2,19,recovery_budget,788d331704ae5ba304ee99950a72498484f9eda3ce003afed37cf833d38dca3c,"[2, 4, 5, 6, 8, 12]","[1, 5, 8, 9, 10, 12]",random_fallback,FEASIBLE,False,True
+KG_MED_M08,101,B2,26,bottleneck_machine,03267987a9ee7b996c1bd7b2bec99821e4f03743e821aea1aa94b33278ad4b93,"[3, 5, 9, 13, 15, 16]","[4, 5, 10, 11, 12, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,30,bottleneck_machine,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[3, 5, 9, 11, 13, 16]","[6, 9, 12, 13, 15, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,34,recovery_budget,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[4, 5, 6, 8, 12, 15]","[1, 3, 5, 9, 11, 16]",random_fallback,OPTIMAL,True,False
+KG_MED_M08,101,B2,45,fusion,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 6, 12, 14, 15]","[3, 5, 7, 8, 10, 12, 14]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,46,critical_path,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 7, 9, 13, 14]","[5, 7, 11, 12, 13, 14, 15]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,51,qualification_shared,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 6, 8, 11, 15, 16]","[1, 3, 4, 5, 7, 8, 13, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,54,critical_path,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 7, 9, 11, 13, 14]","[1, 2, 3, 6, 10, 11, 15, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,55,fusion,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 6, 12, 13, 14, 15]","[1, 3, 4, 6, 7, 9, 13, 14]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,57,bottleneck_machine,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[1, 3, 5, 6, 9, 11, 13, 16]","[1, 3, 4, 6, 7, 8, 9, 11]",random_fallback,OPTIMAL,True,False
+KG_MED_M08,101,B2,63,critical_path,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 7, 9, 11, 12, 13, 14]","[1, 2, 3, 6, 8, 11, 13, 15, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,67,recovery_budget,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 6, 8, 12, 14, 15, 16]","[1, 2, 7, 8, 9, 10, 13, 14, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,73,fusion,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 6, 7, 12, 13, 14, 15, 16]","[2, 3, 5, 6, 7, 9, 10, 12, 13, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,76,critical_path,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[2, 4, 5, 7, 9, 11, 12, 13, 14, 16]","[3, 4, 6, 8, 9, 11, 12, 13, 14, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,78,bottleneck_machine,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[1, 3, 5, 6, 9, 11, 13, 14, 15, 16]","[1, 2, 3, 4, 7, 10, 11, 12, 15, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,79,qualification_shared,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[1, 2, 4, 5, 6, 8, 11, 12, 15, 16]","[1, 2, 4, 5, 6, 9, 10, 12, 13, 16]",random_fallback,FEASIBLE,True,False
+KG_MED_M08,101,B2,91,recovery_budget,57afee6d0b1589ef0fac4ee03ba804d20def3808aa7ecd8f768c11d6b592cb0c,"[1, 2, 4, 5, 6, 8, 12, 14, 15, 16]","[1, 3, 4, 5, 6, 7, 8, 9, 15, 16]",random_fallback,FEASIBLE,True,False

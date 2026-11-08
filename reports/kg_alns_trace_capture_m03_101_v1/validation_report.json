@@ -1,10 +1,10 @@
 {
   "generated_output_hashes": {
-    "diagnostic_summary.json": "9b92318060ab77433349f49bff8bc305f48cca81cba3dfdfb8080a81604d46f6",
+    "diagnostic_summary.json": "adf048931bf0f8de10a2243393ede7cca033726212a8214f29b9e67109bdb740",
     "experiment_protocol.json": "c99192d4b98cc65600e8c192daab47bad30516e16bffebbba7ef6b48c2bc1a1c",
     "initial_solution.json": "c8026d41aaa45e6f50079cbc2fd81c8cd31fa9fe3e07540c1702657ddb6123bb",
     "neighborhood_overlap.csv": "c9a90e6de3ba56822c5ff2aaad6ab216ca8c0e805b1988909a7358936affc430",
-    "operator_statistics.csv": "2497d67f1d456abaa43ff531d05bde1fb71d4018ba2ae79f1a3f67396d1eafe0",
+    "operator_statistics.csv": "5f3023233c5e407d847da4c25679798c48f4e5f62ab9a0d1b022083b45d1278f",
     "runs.jsonl": "8c33ee2e032f66a89abdacc3703d3577119d573218c3539c46b59a82254c9e1e",
     "trace_comparison.csv": "f5a964a69764de790795228264bfd3388808f18fef57e8e9d01db698cb5a782f",
     "weight_dynamics.csv": "eb6393600e73d3b4541b17b3f0043f7f1c5a674abb3cde71e7020a776e3ba317"
@@ -39,5 +39,11 @@
     "initial_solution": "f0eb0ad9180b92ebdc635be17daeab2015398c09a4ad506013c47c2dd376b6de",
     "instance": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
     "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb"
-  }
+  },
+  "statistics_correction": {
+    "machine_changes_field": "actual_decision_changes.assignment_changes",
+    "selection_time_s_interpretation": "run_kg_alns selection_time_s includes repair; pure selection is reported as selection_time_s - repair_time_s",
+    "source": "existing runs.jsonl; no solver rerun"
+  },
+  "statistics_recomputed_from_existing_trace": true
 }
