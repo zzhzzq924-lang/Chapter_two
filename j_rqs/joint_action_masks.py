@@ -74,6 +74,45 @@ def _actual_users(solution, operations):
     return {pair: sorted(keys) for pair, keys in users.items()}
 
 
+def alternative_route_machine_domains(
+    instance, solution, qin, qout, route_change, *, operations=None,
+):
+    """Return the exact lightweight new-route x domains used by B masks.
+
+    The result deliberately mirrors only the B-mode route-activation rule:
+    fastest currently qualified option, fastest retained-recovery option, and
+    the proposed recoverable q_in machine.  It neither builds a full mask nor
+    invokes a solver.
+    """
+    if operations is None:
+        operations = _instance_operations(instance)
+    job, new_route = route_change
+    recovered = set(solution.recovered)
+    retained = recovered - ({qout} if qout is not None else set())
+    domains = {}
+    for key in sorted(key for key in operations if key[:2] == (job, new_route)):
+        row = operations[key]
+        current_options, recovered_options, target_options = [], [], []
+        for candidate in row["candidate_machines"]:
+            machine = candidate["machine_id"]
+            pair = (row["category_id"], machine)
+            if candidate["a"]:
+                current_options.append(candidate)
+            if pair in retained:
+                recovered_options.append(candidate)
+            if pair == qin and candidate["h"]:
+                target_options.append(candidate)
+        selected = []
+        for options in (current_options, recovered_options):
+            if options:
+                selected.append(min(
+                    options, key=lambda c: (c["processing_time"], c["machine_id"])
+                )["machine_id"])
+        selected.extend(candidate["machine_id"] for candidate in target_options)
+        domains[key] = tuple(sorted(set(selected)))
+    return domains
+
+
 def _validate_action_state(instance, solution, action, operations):
     """Reject a proposal whose dynamic evidence no longer describes ``solution``."""
     try:
@@ -211,24 +250,11 @@ def _release_plan(instance, solution, action, route_change, operations):
         for key, machine in solution.assignment.items():
             if key[:2] == (job, old_route):
                 release("x", (*key, machine), "ROUTE_CURRENT_ACTIVATION")
+        domains = alternative_route_machine_domains(
+            instance, solution, qin, qout, route_change, operations=operations,
+        )
         for key in new_keys:
-            row = operations[key]
-            current_options, recovered_options, target_options = [], [], []
-            for candidate in row["candidate_machines"]:
-                machine = candidate["machine_id"]
-                pair = (row["category_id"], machine)
-                if candidate["a"]:
-                    current_options.append(candidate)
-                if pair in recovered - {qout}:
-                    recovered_options.append(candidate)
-                if pair == qin and candidate["h"]:
-                    target_options.append(candidate)
-            selected = []
-            for options in (current_options, recovered_options):
-                if options:
-                    selected.append(min(options, key=lambda c: (c["processing_time"], c["machine_id"]))["machine_id"])
-            selected.extend(c["machine_id"] for c in target_options)
-            selected = sorted(set(selected))
+            selected = list(domains[key])
             _require(selected, f"UNSUPPORTED_ROUTE: no usable machine for {key}")
             for machine in selected:
                 release("x", (*key, machine), "ROUTE_ALTERNATIVE_ACTIVATION")

@@ -25,6 +25,7 @@ from .joint_action_masks import (
     build_joint_action_mask,
     validate_joint_action_mask,
 )
+from .kg_joint_scoring import rank_joint_candidates
 from .knowledge_neighborhoods import (
     NEIGHBORHOOD_TYPES,
     FusionWeights,
@@ -91,6 +92,7 @@ class KGALNSConfig:
     reward_recovery_only: float = 2.0
     reward_diversity: float = 0.25
     kg_joint_route_policy: str = "alternate"
+    kg_joint_selection_mode: str = "legacy"
 
     def __post_init__(self) -> None:
         if self.total_time_limit_s <= 0:
@@ -132,6 +134,10 @@ class KGALNSConfig:
         if self.kg_joint_route_policy not in ("fixed", "single_route", "alternate"):
             raise ValueError(
                 "kg_joint_route_policy must be 'fixed', 'single_route' or 'alternate'"
+            )
+        if self.kg_joint_selection_mode not in ("legacy", "value_ranked"):
+            raise ValueError(
+                "kg_joint_selection_mode must be 'legacy' or 'value_ranked'"
             )
 
 
@@ -409,6 +415,11 @@ def _requested_joint_mode(policy: str, attempt: int) -> str:
     return "A" if attempt % 2 == 0 else "B"
 
 
+def _is_joint_exploration(attempt: int) -> bool:
+    """Use two balanced legacy probes in every deterministic 20-call block."""
+    return attempt % 20 in (0, 11)
+
+
 def _select_joint_action_mask(
     graph: ProcessKnowledgeGraph,
     instance: RecoveryInstance,
@@ -417,39 +428,98 @@ def _select_joint_action_mask(
     *,
     attempt: int,
     requested_mode: str,
+    selection_mode: str = "legacy",
+    associations=None,
+    selection_metadata: dict | None = None,
 ) -> tuple[dict | None, dict | None, tuple[int, str] | None, str]:
-    """Deterministically rotate actions and return the first supported mask."""
+    """Return the first supported mask, optionally using value-ranked proposals."""
+    metadata = selection_metadata if selection_metadata is not None else {}
+    metadata.update({
+        "selection_mode": selection_mode,
+        "candidate_count": 0,
+        "score_time_s": 0.0,
+        "selected_action_score": None,
+        "selected_action_rank": None,
+        "legacy_selected_action_rank": None,
+        "score_components": None,
+        "score_machine_domains": None,
+        "indicator_scope": None,
+        "selection_strategy": "legacy",
+    })
     if not actions:
         return None, None, None, "NO_JOINT_ACTION"
     ordered = sorted(actions, key=_joint_action_sort_key)
     start = attempt % len(ordered)
     rotated = ordered[start:] + ordered[:start]
+    candidates = []
+    if requested_mode == "A":
+        candidates = [(action, None) for action in rotated]
+    else:
+        for action in rotated:
+            alternatives = []
+            for raw_job, routes in action["alternative_routes"].items():
+                job_id = int(raw_job)
+                alternatives.extend(
+                    (job_id, route["route_id"]) for route in routes
+                )
+            candidates.extend((action, route_change) for route_change in sorted(alternatives))
+    metadata["candidate_count"] = len(candidates)
+    use_ranked = selection_mode == "value_ranked" and not _is_joint_exploration(attempt)
+    if selection_mode == "value_ranked":
+        metadata["selection_strategy"] = (
+            "value_ranked" if use_ranked else "legacy_exploration"
+        )
+    ranked = []
+    if use_ranked:
+        import time as _time
+        started = _time.perf_counter()
+        ranked = rank_joint_candidates(
+            graph, instance, current, candidates, associations=associations
+        )
+        metadata["score_time_s"] = _time.perf_counter() - started
+    else:
+        ranked = [
+            {"action": action, "route_change": list(route_change) if route_change else None,
+             "legacy_rank": index + 1, "rank": index + 1, "score": None,
+             "raw": None, "normalized": None}
+            for index, (action, route_change) in enumerate(candidates)
+        ]
     saw_route_candidate = False
-    for action in rotated:
+    for item in ranked:
+        action = item["action"]
+        route_change = tuple(item["route_change"]) if item.get("route_change") else None
         if requested_mode == "A":
             mask = build_joint_action_mask(graph, instance, current, action)
             validate_joint_action_mask(instance, current, mask)
+            metadata.update({
+                "selected_action_score": item.get("score"),
+                "selected_action_rank": item.get("rank"),
+                "legacy_selected_action_rank": item.get("legacy_rank"),
+                "score_components": item.get("raw"),
+                "score_machine_domains": item.get("score_route_machine_domains"),
+                "indicator_scope": item.get("indicator_scope"),
+            })
             return action, mask, None, "MASK_READY"
-        alternatives = []
-        for raw_job, routes in action["alternative_routes"].items():
-            job_id = int(raw_job)
-            alternatives.extend(
-                (job_id, route["route_id"])
-                for route in routes
+        saw_route_candidate = True
+        try:
+            mask = build_joint_action_mask(
+                graph, instance, current, action,
+                route_change=route_change,
             )
-        for route_change in sorted(alternatives):
-            saw_route_candidate = True
-            try:
-                mask = build_joint_action_mask(
-                    graph, instance, current, action,
-                    route_change=route_change,
-                )
-            except ValueError as error:
-                if str(error).startswith(("NO_ROUTE_CANDIDATE", "UNSUPPORTED_ROUTE")):
-                    continue
-                raise
-            validate_joint_action_mask(instance, current, mask)
-            return action, mask, route_change, "MASK_READY"
+        except ValueError as error:
+            if str(error).startswith(("NO_ROUTE_CANDIDATE", "UNSUPPORTED_ROUTE")):
+                continue
+            raise
+        validate_joint_action_mask(instance, current, mask)
+        metadata.update({
+            "selected_action_score": item.get("score"),
+            "selected_action_rank": item.get("rank"),
+            "legacy_selected_action_rank": item.get("legacy_rank"),
+            "score_components": item.get("raw"),
+            "score_machine_domains": item.get("score_route_machine_domains"),
+            "indicator_scope": item.get("indicator_scope"),
+        })
+        return action, mask, route_change, "MASK_READY"
     return (
         None, None, None,
         "NO_SUPPORTED_ACTION" if saw_route_candidate else "NO_ROUTE_CANDIDATE",
@@ -551,6 +621,18 @@ def run_kg_alns(
         kg_action_generation_time = 0.0
         kg_mask_generation_time = 0.0
         repair_time = 0.0
+        kg_selection_metadata = {
+            "selection_mode": config.kg_joint_selection_mode,
+            "candidate_count": 0,
+            "score_time_s": 0.0,
+            "selected_action_score": None,
+            "selected_action_rank": None,
+            "legacy_selected_action_rank": None,
+            "score_components": None,
+            "score_machine_domains": None,
+            "indicator_scope": None,
+            "selection_strategy": "legacy",
+        }
 
         if operator == "kg_joint":
             attempt = kg_joint_attempts
@@ -567,6 +649,9 @@ def run_kg_alns(
                 _select_joint_action_mask(
                     graph, instance, current, actions,
                     attempt=attempt, requested_mode=kg_requested_mode,
+                    selection_mode=config.kg_joint_selection_mode,
+                    associations=associations,
+                    selection_metadata=kg_selection_metadata,
                 )
             )
             kg_mask_generation_time = time.perf_counter() - mask_started
@@ -915,6 +1000,24 @@ def run_kg_alns(
                 ),
                 "kg_mask_generation_time_s": round(
                     kg_mask_generation_time, 6
+                ),
+                "selection_mode": kg_selection_metadata["selection_mode"],
+                "selected_action_score": kg_selection_metadata["selected_action_score"],
+                "selected_action_rank": kg_selection_metadata["selected_action_rank"],
+                "legacy_selected_action_rank": kg_selection_metadata["legacy_selected_action_rank"],
+                "score_components": kg_selection_metadata["score_components"],
+                "score_machine_domains": kg_selection_metadata["score_machine_domains"],
+                "indicator_scope": kg_selection_metadata["indicator_scope"],
+                "selection_strategy": kg_selection_metadata["selection_strategy"],
+                "score_time_s": round(kg_selection_metadata["score_time_s"], 6),
+                "candidate_count": kg_selection_metadata["candidate_count"],
+                "requested_route_change": bool(kg_route_change),
+                "actual_route_change": bool(
+                    (generated.actual_decision_changes or {}).get("route_changes", 0)
+                    if generated is not None else False
+                ),
+                "kg_joint_iteration_time_s": round(
+                    time.perf_counter() - iter_started, 6
                 ),
             })
         trace.append(trace_entry)
