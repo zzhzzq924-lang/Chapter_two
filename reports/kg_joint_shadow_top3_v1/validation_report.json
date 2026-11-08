@@ -1,0 +1,13 @@
+{
+  "all_mask_audits_applied": true,
+  "all_masks_valid": true,
+  "all_proto_constraints_verified": true,
+  "invalid_candidates": 0,
+  "output_hashes": {
+    "candidate_results.csv": "1463d30f5aba3d6723ff528cea88d423481b66f21298e6d729441758e7318094",
+    "experiment_protocol.json": "4acf93f1b3d87a4f0f79351ceeb0954c3b7bc89639d0e3ddd4a0b92f226e51dd",
+    "summary.json": "a98d1dd795e6ebea69b587a8485c5e7d2b2b0a64cd7aab5d0acbe55301fe5507"
+  },
+  "records": 24,
+  "valid_candidates": 24
+}
