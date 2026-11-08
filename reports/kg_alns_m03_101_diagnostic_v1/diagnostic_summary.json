@@ -1,0 +1,21 @@
+{
+  "candidate_count_2s": 26,
+  "primary_candidate_count": 22,
+  "same_as_current_2s": 13,
+  "selection_failures": 0,
+  "state_objectives": {
+    "S0": [
+      66,
+      3
+    ],
+    "S1": [
+      58,
+      3
+    ]
+  },
+  "strict_improvements_10s": 1,
+  "strict_improvements_2s": 13,
+  "ten_second_count": 7,
+  "trace_available": false,
+  "valid_2s_candidates": 26
+}

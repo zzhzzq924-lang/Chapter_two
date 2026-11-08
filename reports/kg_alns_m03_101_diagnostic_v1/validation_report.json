@@ -1,0 +1,32 @@
+{
+  "all_10s_validation_ok": true,
+  "all_2s_validation_ok": true,
+  "budget_limit": 3,
+  "output_hashes": {
+    "candidate_comparison.csv": "73ab3371f626f014e04a4b37c32bd751127513549c83f5e880415c07df6552e8",
+    "diagnostic_summary.json": "4b5c42879a4a5bd5352fa7935c313502cd0160acf9eef4f5f09b1f876b355b06",
+    "experiment_protocol.json": "2fe7ce75e28c9881cb9e3739ef9414d9805a5972ea4d48888e08752048eeab5a",
+    "neighborhood_scope_analysis.csv": "03f1f18f320aa769e6618483a052e864fd8f07d1c38c47a6b22d8db3e3ab7e88",
+    "solver_time_comparison.csv": "9ffbf0822c73162363d7fbe3a682c84b4d2360ad8e10160035cc72ea6968cc94"
+  },
+  "state_hashes": {
+    "S0": {
+      "objective": [
+        66,
+        3
+      ],
+      "solution_sha256": "f0eb0ad9180b92ebdc635be17daeab2015398c09a4ad506013c47c2dd376b6de"
+    },
+    "S1": {
+      "objective": [
+        58,
+        3
+      ],
+      "solution_sha256": "b5db3b2f286ee8ceea310e90d6c392f502a756f9480ea0237932f1993b4d8fe1"
+    }
+  },
+  "state_validation": {
+    "S0": true,
+    "S1": true
+  }
+}

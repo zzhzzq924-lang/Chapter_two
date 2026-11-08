@@ -1,0 +1,8 @@
+candidate_id,state_id,operator,mode,two_second_status,two_second_cmax,two_second_recovery_count,two_second_time_s,two_second_makespan_optimal,two_second_recovery_count_optimal,ten_second_status,ten_second_cmax,ten_second_recovery_count,ten_second_time_s,ten_second_makespan_optimal,ten_second_recovery_count_optimal,ten_second_strict_improvement,ten_second_validation_ok
+C002,S0,qualification_shared,,FEASIBLE,66,3,2.0256972000934184,False,False,FEASIBLE,66,3,10.02669549989514,False,False,False,True
+C011,S1,critical_path,,FEASIBLE,58,3,2.025253100087866,False,False,FEASIBLE,58,3,10.029077499872074,False,False,False,True
+C012,S1,bottleneck_machine,,FEASIBLE,58,3,2.0262026998680085,False,False,FEASIBLE,57,3,10.02678700000979,False,False,True,True
+C013,S1,qualification_shared,,FEASIBLE,58,3,2.025971599854529,False,False,FEASIBLE,58,3,10.02760859997943,False,False,False,True
+C014,S1,recovery_budget,,FEASIBLE,58,3,2.025811600033194,False,False,FEASIBLE,58,3,10.028594100149348,False,False,False,True
+C015,S1,fusion,,FEASIBLE,58,3,2.0269545998889953,False,False,FEASIBLE,58,3,10.028004299849272,False,False,False,True
+C017,S1,random,,FEASIBLE,58,3,2.025993000017479,False,False,FEASIBLE,58,3,10.026255000149831,False,False,False,True
