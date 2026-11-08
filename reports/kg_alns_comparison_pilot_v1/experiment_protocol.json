@@ -1,0 +1,159 @@
+{
+  "algorithms": [
+    "CP-SAT",
+    "Ordinary-ALNS",
+    "Random-ALNS",
+    "KG-ALNS-B1"
+  ],
+  "alns_configs": {
+    "Ordinary-ALNS": {
+      "accept_equal": true,
+      "adaptive_reward_mode": "informative_reward",
+      "adaptive_weights": true,
+      "compute_associations": true,
+      "cooling_rate": 0.97,
+      "enabled_operators": [
+        "random",
+        "critical_path",
+        "bottleneck_machine"
+      ],
+      "exploration_probability": 0.05,
+      "fusion_weights": null,
+      "initial_operator_weights": null,
+      "initial_temperature_cmax": 10.0,
+      "initial_temperature_recovery": 1.0,
+      "initial_time_limit_s": 1.0,
+      "kg_joint_route_policy": "alternate",
+      "kg_joint_selection_mode": "legacy",
+      "local_timing_mode": "global_resequence",
+      "max_iterations": 10000,
+      "max_neighborhood_size": 6,
+      "min_neighborhood_size": 2,
+      "minimum_operator_weight": 0.05,
+      "minimum_temperature": 0.05,
+      "neighborhood_size": null,
+      "reaction_factor": 0.3,
+      "repair_scope_mode": "global_resequence",
+      "repair_time_limit_s": 2.0,
+      "reset_to_best_on_stagnation": true,
+      "reward_accepted": 1.0,
+      "reward_best": 10.0,
+      "reward_diversity": 0.25,
+      "reward_improve": 4.0,
+      "reward_recovery_only": 2.0,
+      "seed": 101,
+      "stagnation_operator_boost": 0.5,
+      "stagnation_size_increment": 1,
+      "stagnation_temperature_restart_factor": 1.0,
+      "stagnation_threshold": 10,
+      "total_time_limit_s": 60.0,
+      "weight_update_period": 5
+    },
+    "Random-ALNS": {
+      "accept_equal": true,
+      "adaptive_reward_mode": "informative_reward",
+      "adaptive_weights": true,
+      "compute_associations": false,
+      "cooling_rate": 0.97,
+      "enabled_operators": [
+        "random"
+      ],
+      "exploration_probability": 0.05,
+      "fusion_weights": null,
+      "initial_operator_weights": null,
+      "initial_temperature_cmax": 10.0,
+      "initial_temperature_recovery": 1.0,
+      "initial_time_limit_s": 1.0,
+      "kg_joint_route_policy": "alternate",
+      "kg_joint_selection_mode": "legacy",
+      "local_timing_mode": "global_resequence",
+      "max_iterations": 10000,
+      "max_neighborhood_size": 6,
+      "min_neighborhood_size": 2,
+      "minimum_operator_weight": 0.05,
+      "minimum_temperature": 0.05,
+      "neighborhood_size": null,
+      "reaction_factor": 0.3,
+      "repair_scope_mode": "global_resequence",
+      "repair_time_limit_s": 2.0,
+      "reset_to_best_on_stagnation": true,
+      "reward_accepted": 1.0,
+      "reward_best": 10.0,
+      "reward_diversity": 0.25,
+      "reward_improve": 4.0,
+      "reward_recovery_only": 2.0,
+      "seed": 101,
+      "stagnation_operator_boost": 0.5,
+      "stagnation_size_increment": 1,
+      "stagnation_temperature_restart_factor": 1.0,
+      "stagnation_threshold": 10,
+      "total_time_limit_s": 60.0,
+      "weight_update_period": 5
+    }
+  },
+  "cp_sat_config": {
+    "hint": true,
+    "random_seed": "per state seed",
+    "time_limit_s": 60.0,
+    "workers": 1
+  },
+  "frozen_initial_generation_time_limit_s": 20.0,
+  "git_baseline": "0676a47bc1ff5ff6491154286a5e90cb7c131e97",
+  "initial_solution_policy": "same frozen initial solution; CP-SAT receives it as hint; ALNS receives it directly",
+  "input_hashes": [
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "4f06d2b581427c92c7f0e6b7d30ba01c869e9b48e98f1a9dd7a6026ad73b1a94",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_id": "KG_MED_M01"
+    },
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "1502cdd3af102f45dd872aab42f19a8eafa879936fbfa5ade6513be00e9c3c78",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_id": "KG_MED_M01"
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "1bcb2d3b7ff60615160513f9629617adfb9741183cdbf8f38c06c3db6b4fe84c",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_id": "KG_MED_M08"
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "98cfeeb9c3ce7525613bfb3b4729ae9179a49171e2deded29275acc273970f65",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_id": "KG_MED_M08"
+    }
+  ],
+  "new_runs": 12,
+  "repair_time_limit_s": 2.0,
+  "reused_runs": 4,
+  "rows": 16,
+  "run_time_limit_s": 60.0,
+  "schema": "KGALNSComparisonPilot/v1",
+  "source_phase6": "work/phase6_medium_benchmark_v1",
+  "source_phase6_protocol_sha256": "0552d34eff0778171caa8be2d740e39a54b8b18ca1606cbf82e098e92b7c1603",
+  "source_phase7_protocol_sha256": "6c2f28a29dbe9d817c8b423c19fd8d0549726554b1a0ab3d9c393d9295416f24",
+  "source_phase8_b1_protocol_sha256": "732029a14d0dabb75177ed018c7f059f398e8551003cc2f90d32966d839ff96f",
+  "source_phase8_b1_runs_sha256": "fad2bef31887afe0df1e10045297babebc3d32f25a071f9533fc45b41b40ff8c",
+  "states": [
+    [
+      "KG_MED_M01",
+      101
+    ],
+    [
+      "KG_MED_M01",
+      103
+    ],
+    [
+      "KG_MED_M08",
+      101
+    ],
+    [
+      "KG_MED_M08",
+      103
+    ]
+  ],
+  "workers": 1
+}

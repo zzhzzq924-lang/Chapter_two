@@ -1,0 +1,149 @@
+{
+  "by_algorithm": {
+    "CP-SAT": {
+      "cmax": [
+        53,
+        49,
+        42,
+        43
+      ],
+      "proven_optimal": 0,
+      "recovery_count": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "runs": 4,
+      "total_time_s": [
+        60.031576900044456,
+        60.04862240003422,
+        60.05655049998313,
+        60.052321899915114
+      ],
+      "valid": 4
+    },
+    "KG-ALNS-B1": {
+      "cmax": [
+        49,
+        52,
+        36,
+        41
+      ],
+      "proven_optimal": 0,
+      "recovery_count": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "runs": 4,
+      "total_time_s": [
+        60.02970610000193,
+        60.02935029985383,
+        60.056851000059396,
+        60.00630249991082
+      ],
+      "valid": 4
+    },
+    "Ordinary-ALNS": {
+      "cmax": [
+        46,
+        46,
+        39,
+        35
+      ],
+      "proven_optimal": 0,
+      "recovery_count": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "runs": 4,
+      "total_time_s": [
+        60.02754270005971,
+        60.032174800056964,
+        60.053543200017884,
+        60.05404329998419
+      ],
+      "valid": 4
+    },
+    "Random-ALNS": {
+      "cmax": [
+        45,
+        45,
+        43,
+        33
+      ],
+      "proven_optimal": 0,
+      "recovery_count": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "runs": 4,
+      "total_time_s": [
+        60.02747009997256,
+        60.028891999972984,
+        60.05570099991746,
+        60.053369800094515
+      ],
+      "valid": 4
+    }
+  },
+  "new_run_count": 12,
+  "pairwise": [
+    {
+      "instance_id": "KG_MED_M01",
+      "kg_cmax": 49,
+      "kg_cmax_improvement_pct_vs_CP-SAT": 7.547169811320755,
+      "kg_cmax_improvement_pct_vs_Ordinary-ALNS": -6.521739130434782,
+      "kg_cmax_improvement_pct_vs_Random-ALNS": -8.88888888888889,
+      "kg_recovery_count": 3,
+      "kg_vs_CP-SAT": "KG_WIN",
+      "kg_vs_Ordinary-ALNS": "BASELINE_WIN",
+      "kg_vs_Random-ALNS": "BASELINE_WIN",
+      "seed": 101
+    },
+    {
+      "instance_id": "KG_MED_M01",
+      "kg_cmax": 52,
+      "kg_cmax_improvement_pct_vs_CP-SAT": -6.122448979591836,
+      "kg_cmax_improvement_pct_vs_Ordinary-ALNS": -13.043478260869565,
+      "kg_cmax_improvement_pct_vs_Random-ALNS": -15.555555555555555,
+      "kg_recovery_count": 3,
+      "kg_vs_CP-SAT": "BASELINE_WIN",
+      "kg_vs_Ordinary-ALNS": "BASELINE_WIN",
+      "kg_vs_Random-ALNS": "BASELINE_WIN",
+      "seed": 103
+    },
+    {
+      "instance_id": "KG_MED_M08",
+      "kg_cmax": 36,
+      "kg_cmax_improvement_pct_vs_CP-SAT": 14.285714285714285,
+      "kg_cmax_improvement_pct_vs_Ordinary-ALNS": 7.6923076923076925,
+      "kg_cmax_improvement_pct_vs_Random-ALNS": 16.27906976744186,
+      "kg_recovery_count": 3,
+      "kg_vs_CP-SAT": "KG_WIN",
+      "kg_vs_Ordinary-ALNS": "KG_WIN",
+      "kg_vs_Random-ALNS": "KG_WIN",
+      "seed": 101
+    },
+    {
+      "instance_id": "KG_MED_M08",
+      "kg_cmax": 41,
+      "kg_cmax_improvement_pct_vs_CP-SAT": 4.651162790697675,
+      "kg_cmax_improvement_pct_vs_Ordinary-ALNS": -17.142857142857142,
+      "kg_cmax_improvement_pct_vs_Random-ALNS": -24.242424242424242,
+      "kg_recovery_count": 2,
+      "kg_vs_CP-SAT": "KG_WIN",
+      "kg_vs_Ordinary-ALNS": "BASELINE_WIN",
+      "kg_vs_Random-ALNS": "BASELINE_WIN",
+      "seed": 103
+    }
+  ],
+  "reused_run_count": 4,
+  "run_count": 16
+}
