@@ -1,0 +1,68 @@
+{
+  "by_mode": {
+    "A": {
+      "assignment_changed": 0,
+      "average_repair_time_s": 0.1452887249761261,
+      "best_improved": 0,
+      "count": 12,
+      "different_solution": 3,
+      "recovery_changed": 0,
+      "route_changed": 0,
+      "same_as_current": 9,
+      "same_rate": 0.75
+    },
+    "B": {
+      "assignment_changed": 0,
+      "average_repair_time_s": 0.1464938250525544,
+      "best_improved": 0,
+      "count": 12,
+      "different_solution": 3,
+      "recovery_changed": 0,
+      "route_changed": 0,
+      "same_as_current": 9,
+      "same_rate": 0.75
+    }
+  },
+  "by_rank": {
+    "1": {
+      "assignment_changed": 0,
+      "average_repair_time_s": 0.15080333751393482,
+      "best_improved": 0,
+      "count": 8,
+      "different_solution": 2,
+      "recovery_changed": 0,
+      "route_changed": 0,
+      "same_as_current": 6,
+      "same_rate": 0.75
+    },
+    "2": {
+      "assignment_changed": 0,
+      "average_repair_time_s": 0.14541702502174303,
+      "best_improved": 0,
+      "count": 8,
+      "different_solution": 2,
+      "recovery_changed": 0,
+      "route_changed": 0,
+      "same_as_current": 6,
+      "same_rate": 0.75
+    },
+    "3": {
+      "assignment_changed": 0,
+      "average_repair_time_s": 0.14145346250734292,
+      "best_improved": 0,
+      "count": 8,
+      "different_solution": 2,
+      "recovery_changed": 0,
+      "route_changed": 0,
+      "same_as_current": 6,
+      "same_rate": 0.75
+    }
+  },
+  "record_count": 24,
+  "totals": {
+    "best_improved": 0,
+    "different_solution": 6,
+    "same_as_current": 18,
+    "valid": 24
+  }
+}

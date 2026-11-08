@@ -1,0 +1,84 @@
+{
+  "candidate_counts": {
+    "KG_MED_M01/101/A": 3,
+    "KG_MED_M01/101/B": 3,
+    "KG_MED_M01/103/A": 3,
+    "KG_MED_M01/103/B": 3,
+    "KG_MED_M08/101/A": 3,
+    "KG_MED_M08/101/B": 3,
+    "KG_MED_M08/103/A": 3,
+    "KG_MED_M08/103/B": 3
+  },
+  "git_baseline": "0676a47bc1ff5ff6491154286a5e90cb7c131e97",
+  "instance_input_hashes": [
+    {
+      "best_solution_sha256": "f5a4c9458371095d60fa893d6d2c840ce45d27271f91f13a025aa266e93ef9cf",
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01"
+    },
+    {
+      "best_solution_sha256": "bb941579197d6a49c601b529450e42060146b6e183c10605049dfeef450fa53f",
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01"
+    },
+    {
+      "best_solution_sha256": "1544f6bb6d270286394249d5a4342684e25eafa1d5ad80f7b2053f06306be047",
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08"
+    },
+    {
+      "best_solution_sha256": "e6b0da1c46f565a1b37d66a8757420e787af0e4f6ac086a5da33f1d031cb6186",
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08"
+    }
+  ],
+  "keys": [
+    [
+      "KG_MED_M01",
+      101
+    ],
+    [
+      "KG_MED_M01",
+      103
+    ],
+    [
+      "KG_MED_M08",
+      101
+    ],
+    [
+      "KG_MED_M08",
+      103
+    ]
+  ],
+  "max_candidates_per_mode": 3,
+  "modes": [
+    "A",
+    "B"
+  ],
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "record_count": 24,
+  "schema": "KGJointShadowTop3/v1",
+  "scoring_weights": {
+    "Gcritical": 0.4,
+    "Gload": 0.3,
+    "Groute": 0.2,
+    "Gshare": 0.1
+  },
+  "solver": {
+    "random_seed": 101,
+    "time_limit_s": 2.0,
+    "workers": 1
+  },
+  "source_pilot": "work/phase8_kg_joint_b1_pilot_v3",
+  "source_pilot_runs_sha256": "fad2bef31887afe0df1e10045297babebc3d32f25a071f9533fc45b41b40ff8c",
+  "source_protocol_sha256": "732029a14d0dabb75177ed018c7f059f398e8551003cc2f90d32966d839ff96f"
+}
