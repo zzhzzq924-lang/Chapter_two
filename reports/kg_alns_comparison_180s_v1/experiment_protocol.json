@@ -149,8 +149,28 @@
     "workers": 1
   },
   "cp_sat_time_limit_s": 180.0,
+  "extension_protocol": "work/kg_alns_comparison_180s_extend_v1/experiment_protocol.json",
+  "extension_run_count": 16,
+  "extension_states": [
+    [
+      "KG_MED_M03",
+      101
+    ],
+    [
+      "KG_MED_M03",
+      103
+    ],
+    [
+      "KG_MED_M06",
+      101
+    ],
+    [
+      "KG_MED_M06",
+      103
+    ]
+  ],
   "frozen_initial_generation_time_limit_s": 20.0,
-  "git_baseline": "1043c1d071159f347c3981cb0a79e27bf5089c92",
+  "git_baseline": "3a1392c408904bea359c7b920fd802f14efeae48",
   "initial_solution_policy": "same frozen initial; CP-SAT hint; ALNS direct start",
   "input_hashes": [
     {
@@ -184,16 +204,68 @@
       "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
       "instance_id": "KG_MED_M08",
       "seed": 103
+    },
+    {
+      "graph_file_sha256": "d81ecdd8d5c079151130591319b5397b26092c0653ee14e5cd708a7cae14ef2e",
+      "initial_solution_sha256": "f0eb0ad9180b92ebdc635be17daeab2015398c09a4ad506013c47c2dd376b6de",
+      "instance_file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+      "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+      "instance_id": "KG_MED_M03",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "d81ecdd8d5c079151130591319b5397b26092c0653ee14e5cd708a7cae14ef2e",
+      "initial_solution_sha256": "bcfce3f6b1a04dc66cf5972ff032d879ef140b3f814d61c6d6faa14379855348",
+      "instance_file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+      "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+      "instance_id": "KG_MED_M03",
+      "seed": 103
+    },
+    {
+      "graph_file_sha256": "377d8846dfb7a2282776ac1a79203b3039ae346ba477301b9d50c188a1230aad",
+      "initial_solution_sha256": "db4f6e1262d7070878c5d6d53044ea7431566b2fba2ea6d15d36f8a60e3601db",
+      "instance_file_sha256": "8ed7f74a9b396a216da95a3d22c4aa642dc0094eb47bafd4663f452ae94dc656",
+      "instance_hash": "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+      "instance_id": "KG_MED_M06",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "377d8846dfb7a2282776ac1a79203b3039ae346ba477301b9d50c188a1230aad",
+      "initial_solution_sha256": "d3bf50ddc7684029e2603f7ff257d7d70ff8dbef35ab4b7194f3d90e8e548266",
+      "instance_file_sha256": "8ed7f74a9b396a216da95a3d22c4aa642dc0094eb47bafd4663f452ae94dc656",
+      "instance_hash": "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+      "instance_id": "KG_MED_M06",
+      "seed": 103
     }
   ],
   "max_iterations": 10000,
   "new_run_count": 16,
+  "original_protocol": "work/kg_alns_comparison_180s_v1/experiment_protocol.json",
+  "original_run_count": 16,
+  "original_states": [
+    [
+      "KG_MED_M01",
+      101
+    ],
+    [
+      "KG_MED_M01",
+      103
+    ],
+    [
+      "KG_MED_M08",
+      101
+    ],
+    [
+      "KG_MED_M08",
+      103
+    ]
+  ],
   "phase8_b1_reference": "work/phase8_kg_joint_b1_pilot_v3",
   "platform": "Windows-10-10.0.19045-SP0",
   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
   "repair_time_limit_s": 2.0,
-  "run_count": 16,
-  "schema": "KGALNSComparison180/v1",
+  "run_count": 32,
+  "schema": "KGALNSComparison180Merged/v1",
   "search_time_limit_s": 180.0,
   "source": "work/phase6_medium_benchmark_v1",
   "states": [

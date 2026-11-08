@@ -6,3 +6,4 @@
 - 本轮CP-SAT与三种ALNS均使用workers=1。ALNS局部修复上限为2秒。
 - Ordinary-ALNS是项目内部三算子基线；Random-ALNS仍使用相同资格恢复变量、预算及局部修复约束。
 - CP-SAT中间可行解在现有两阶段接口中不可可靠取得，60/120/180秒检查点标记为N/A。
+- 合并报告区分原有批次M01/M08（16条）与扩展批次M03/M06（16条）；扩展批次写入独立目录 `work/kg_alns_comparison_180s_extend_v1/`，未覆盖原始运行记录。
