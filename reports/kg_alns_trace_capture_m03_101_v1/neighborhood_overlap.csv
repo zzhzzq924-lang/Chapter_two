@@ -1,0 +1,59 @@
+record_type,algorithm,operator_a,operator_b,calls_a,calls_b,unique_sets_a,unique_sets_b,exact_duplicate_observations,mean_jaccard,adjacent_mean_jaccard,kg_mask_scope
+operator_summary,KG-ALNS-B1,random,,17,,16,,1,,,ordinary_job_neighborhood
+operator_summary,KG-ALNS-B1,critical_path,,15,,5,,10,,,ordinary_job_neighborhood
+operator_summary,KG-ALNS-B1,bottleneck_machine,,15,,3,,12,,,ordinary_job_neighborhood
+operator_summary,KG-ALNS-B1,qualification_shared,,16,,4,,12,,,ordinary_job_neighborhood
+operator_summary,KG-ALNS-B1,recovery_budget,,13,,5,,8,,,ordinary_job_neighborhood
+operator_summary,KG-ALNS-B1,fusion,,12,,5,,7,,,ordinary_job_neighborhood
+operator_summary,KG-ALNS-B1,kg_joint,,15,,3,,12,,,exact_mask
+operator_pair,KG-ALNS-B1,random,critical_path,17,15,16,5,,0.3809893048128342,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,random,bottleneck_machine,17,15,16,3,,0.4240275302040008,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,random,qualification_shared,17,16,16,4,,0.4796069943128767,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,random,recovery_budget,17,13,16,5,,0.44104849398967044,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,random,fusion,17,12,16,5,,0.41056149732620323,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,random,kg_joint,17,15,16,3,,0.39383088588970944,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,critical_path,bottleneck_machine,15,15,5,3,,0.6079029982363315,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,critical_path,qualification_shared,15,16,5,4,,0.6217906746031746,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,critical_path,recovery_budget,15,13,5,5,,0.6427411477411478,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,critical_path,fusion,15,12,5,5,,0.6515432098765432,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,critical_path,kg_joint,15,15,5,3,,0.4893544973544974,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,bottleneck_machine,qualification_shared,15,16,3,4,,0.6048363095238095,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,bottleneck_machine,recovery_budget,15,13,3,5,,0.6144179894179894,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,bottleneck_machine,fusion,15,12,3,5,,0.7919312169312169,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,bottleneck_machine,kg_joint,15,15,3,3,,0.611978835978836,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,qualification_shared,recovery_budget,16,13,4,5,,0.7614812271062271,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,qualification_shared,fusion,16,12,4,5,,0.6290839947089947,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,qualification_shared,kg_joint,16,15,4,3,,0.61474041005291,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,recovery_budget,fusion,13,12,5,5,,0.6470263532763533,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,recovery_budget,kg_joint,13,15,5,3,,0.6064916564916565,,pairwise set overlap only
+operator_pair,KG-ALNS-B1,fusion,kg_joint,12,15,5,3,,0.6295899470899471,,pairwise set overlap only
+adjacent_iterations,KG-ALNS-B1,,,103,,34,,69,,0.666136151430269,selected_jobs only; not a proof of state repetition
+operator_summary,Random-ALNS,random,,101,,99,,2,,,ordinary_job_neighborhood
+operator_summary,Random-ALNS,critical_path,,0,,0,,0,,,ordinary_job_neighborhood
+operator_summary,Random-ALNS,bottleneck_machine,,0,,0,,0,,,ordinary_job_neighborhood
+operator_summary,Random-ALNS,qualification_shared,,0,,0,,0,,,ordinary_job_neighborhood
+operator_summary,Random-ALNS,recovery_budget,,0,,0,,0,,,ordinary_job_neighborhood
+operator_summary,Random-ALNS,fusion,,0,,0,,0,,,ordinary_job_neighborhood
+operator_summary,Random-ALNS,kg_joint,,0,,0,,0,,,exact_mask
+operator_pair,Random-ALNS,random,critical_path,101,0,99,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,random,bottleneck_machine,101,0,99,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,random,qualification_shared,101,0,99,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,random,recovery_budget,101,0,99,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,random,fusion,101,0,99,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,random,kg_joint,101,0,99,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,critical_path,bottleneck_machine,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,critical_path,qualification_shared,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,critical_path,recovery_budget,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,critical_path,fusion,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,critical_path,kg_joint,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,bottleneck_machine,qualification_shared,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,bottleneck_machine,recovery_budget,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,bottleneck_machine,fusion,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,bottleneck_machine,kg_joint,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,qualification_shared,recovery_budget,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,qualification_shared,fusion,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,qualification_shared,kg_joint,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,recovery_budget,fusion,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,recovery_budget,kg_joint,0,0,0,0,,,,pairwise set overlap only
+operator_pair,Random-ALNS,fusion,kg_joint,0,0,0,0,,,,pairwise set overlap only
+adjacent_iterations,Random-ALNS,,,101,,99,,2,,0.37870887445887447,selected_jobs only; not a proof of state repetition

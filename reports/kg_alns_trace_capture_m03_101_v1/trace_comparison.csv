@@ -1,0 +1,9 @@
+record_type,algorithm,checkpoint_s,cmax,recovery_count,source_time_s,source_iteration
+checkpoint,KG-ALNS-B1,60,58,3,59.396845,32
+checkpoint,KG-ALNS-B1,120,58,3,119.289915,66
+checkpoint,KG-ALNS-B1,180,58,3,179.360426,102
+final_summary,KG-ALNS-B1,,58,3,180.02650559996255,103
+checkpoint,Random-ALNS,60,54,3,59.928155,41
+checkpoint,Random-ALNS,120,54,3,118.726181,70
+checkpoint,Random-ALNS,180,54,3,179.547438,100
+final_summary,Random-ALNS,,54,3,180.0282153999433,101

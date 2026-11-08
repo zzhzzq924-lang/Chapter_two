@@ -1,0 +1,44 @@
+{
+  "hypotheses_not_proven": [
+    "A single M03/101 pair cannot establish dataset-wide causality."
+  ],
+  "kg_vs_random": "RANDOM_WIN",
+  "known_facts": [
+    "Both runs use the same frozen initial solution and source hashes.",
+    "Trace and weight fields are exported after run completion."
+  ],
+  "neighborhood_overlap_source": "selected_jobs from trace; not state repetition",
+  "operator_statistics_source": "trace-derived",
+  "runs": {
+    "KG-ALNS-B1": {
+      "best_objective": [
+        58,
+        3
+      ],
+      "best_updates": 2,
+      "budget_ok": true,
+      "iterations": 103,
+      "original_returns": 101,
+      "total_time_s": 180.02650559996255,
+      "trace_count": 103,
+      "validation_ok": true,
+      "weight_history_count": 20
+    },
+    "Random-ALNS": {
+      "best_objective": [
+        54,
+        3
+      ],
+      "best_updates": 7,
+      "budget_ok": true,
+      "iterations": 101,
+      "original_returns": 94,
+      "total_time_s": 180.0282153999433,
+      "trace_count": 101,
+      "validation_ok": true,
+      "weight_history_count": 20
+    }
+  },
+  "schema": "KGALNSTraceCaptureM03Summary/v1",
+  "weight_dynamics_source": "result.weight_history"
+}
