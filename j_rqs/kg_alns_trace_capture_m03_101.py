@@ -169,7 +169,7 @@ def _operator_stats(row):
         cmax_drop = sum(max(0, int(e.get("best_cmax_before") or 0) - int(e.get("best_cmax_after") or 0)) for e in best_entries)
         recovery_drop = sum(max(0, int(e.get("best_recovery_before") or 0) - int(e.get("best_recovery_after") or 0)) for e in best_entries)
         route_changes = sum(_change_count(e, "route_changes", "routes") for e in entries)
-        machine_changes = sum(_change_count(e, "machine_changes", "machines") for e in entries)
+        machine_changes = sum(_change_count(e, "assignment_changes", "machine_changes", "assignments", "machines") for e in entries)
         qualification_changes = sum(_change_count(e, "qualification_changes", "qualifications", "recovery_changes") for e in entries)
         selection = [float(e.get("selection_time_s") or 0.0) for e in entries]
         repair = [float(e.get("repair_time_s") or 0.0) for e in entries]
@@ -184,7 +184,16 @@ def _operator_stats(row):
             "best_updates": len(best_entries),
             "cumulative_best_cmax_drop": cmax_drop,
             "cumulative_best_recovery_drop": recovery_drop,
+            # run_kg_alns measures selection_time_s from the start of the
+            # selection phase through repair completion.  Keep the original
+            # field, but expose the boundary explicitly so it is not read as
+            # pure neighbourhood-selection time.
+            "average_selection_plus_repair_time_s": statistics.mean(selection) if selection else 0.0,
             "average_selection_time_s": statistics.mean(selection) if selection else 0.0,
+            "average_pure_selection_time_s": (
+                statistics.mean(max(0.0, s - r) for s, r in zip(selection, repair))
+                if selection else 0.0
+            ),
             "average_repair_time_s": statistics.mean(repair) if repair else 0.0,
             "average_iteration_time_s": statistics.mean(iteration) if iteration else 0.0,
             "route_changes": route_changes,
@@ -425,8 +434,55 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--report-output", default=str(REPORT_OUTPUT))
+    parser.add_argument("--recompute-existing", action="store_true")
     args = parser.parse_args(argv)
-    run(args.output, args.report_output)
+    if args.recompute_existing:
+        recompute_existing(args.output, args.report_output)
+    else:
+        run(args.output, args.report_output)
+
+
+def recompute_existing(output=DEFAULT_OUTPUT, report_output=REPORT_OUTPUT):
+    """Recompute compact statistics from an existing raw trace only."""
+    output, report_output = Path(output), Path(report_output)
+    raw_rows = [
+        json.loads(line) for line in (output / "runs.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    if len(raw_rows) != 2:
+        raise ValueError("expected exactly two existing trace rows")
+    stats_rows = []
+    overlap_rows = []
+    weight_rows = []
+    comparison_rows = _trace_comparison_rows(raw_rows)
+    for raw in raw_rows:
+        stats_rows.extend(_operator_stats(raw))
+        overlap_rows.extend(_overlap_rows(raw))
+        weight_rows.extend(_weight_rows(raw))
+    _write_csv(output / "operator_statistics.csv", stats_rows)
+    _write_csv(output / "neighborhood_overlap.csv", overlap_rows)
+    _write_csv(output / "weight_dynamics.csv", weight_rows)
+    _write_csv(output / "trace_comparison.csv", comparison_rows)
+    summary = json.loads((output / "diagnostic_summary.json").read_text(encoding="utf-8"))
+    summary["statistics_correction"] = {
+        "source": "existing runs.jsonl; no solver rerun",
+        "machine_changes_field": "actual_decision_changes.assignment_changes",
+        "selection_time_s_interpretation": "run_kg_alns selection_time_s includes repair; pure selection is reported as selection_time_s - repair_time_s",
+    }
+    (output / "diagnostic_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False, sort_keys=True), encoding="utf-8"
+    )
+    validation = json.loads((output / "validation_report.json").read_text(encoding="utf-8"))
+    validation["statistics_recomputed_from_existing_trace"] = True
+    validation["statistics_correction"] = summary["statistics_correction"]
+    for name in ("diagnostic_summary.json", "operator_statistics.csv", "neighborhood_overlap.csv", "weight_dynamics.csv", "trace_comparison.csv"):
+        validation["generated_output_hashes"][name] = file_hash(output / name)
+    (output / "validation_report.json").write_text(
+        json.dumps(validation, indent=2, ensure_ascii=False, sort_keys=True), encoding="utf-8"
+    )
+    report_output.mkdir(parents=True, exist_ok=True)
+    for name in ("operator_statistics.csv", "neighborhood_overlap.csv", "weight_dynamics.csv", "trace_comparison.csv", "diagnostic_summary.json", "experiment_protocol.json", "validation_report.json"):
+        (report_output / name).write_bytes((output / name).read_bytes())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+{
+  "all_budget_ok": true,
+  "all_validation_ok": true,
+  "config_difference_only_diversity_switch": true,
+  "output_hashes": {
+    "comparison_results.csv": "0cbeb8240e03295f78c35e523f029ddf0598d30a51185cad7c207f9a7a794e2d",
+    "diversity_events.csv": "3d61f16cea46a0dcca9642f9b9c1a44c04dd637f3490f022e4b8d4f1e6fcfbb2",
+    "experiment_protocol.json": "74105d4882c72c8b666711c1d4e075a687ad9d90794c9483ebc231c289edf776",
+    "operator_statistics.csv": "3447254083f40dbc7d0524702cbb1776187a24a6e27dc2ed2e7629f3e10e0322",
+    "runs.jsonl": "f4e99bf903aa7088f6ab484df94da3a1bbdec4907ab0c0bd0a6535c1a52fa62a",
+    "summary.json": "9afaf8dd1183d55110f8a041c2924756786d607e6a11ccf004b5337a444c5433",
+    "weight_dynamics.csv": "1b4e8f4903a0b98bff58f68d288c99b1954e012dd90cf2c80646491d1502d495"
+  },
+  "run_count": 4,
+  "same_initial_solution_per_case": true,
+  "schema": "KGALNSDiversityB2Validation/v1"
+}

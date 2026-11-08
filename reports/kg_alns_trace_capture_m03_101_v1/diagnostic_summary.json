@@ -40,5 +40,10 @@
     }
   },
   "schema": "KGALNSTraceCaptureM03Summary/v1",
+  "statistics_correction": {
+    "machine_changes_field": "actual_decision_changes.assignment_changes",
+    "selection_time_s_interpretation": "run_kg_alns selection_time_s includes repair; pure selection is reported as selection_time_s - repair_time_s",
+    "source": "existing runs.jsonl; no solver rerun"
+  },
   "weight_dynamics_source": "result.weight_history"
 }

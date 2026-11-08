@@ -15,7 +15,7 @@
 
 每次迭代的基础字段、`selected_jobs`、奖励、接受状态、当前/Best前后目标、实际决策变化和时间字段均直接来自 `run_kg_alns()` 返回的内存Trace。`kg_joint` 的模式、动作排名/得分、评分时间、动作/掩码生成时间和掩码审计字段也直接保留。
 
-`operator_statistics.csv`按Trace逐次记录统计调用、可行候选、原解返回、当前解严格改善、Best更新、路线/机器/资格变化及时间均值。`neighborhood_overlap.csv`只计算工件集合重复和Jaccard；相同工件集合不等于相同搜索状态，kg_joint的精确掩码单独标记为 `exact_mask`。`weight_dynamics.csv`来自内存权重历史，不根据最终权重反推趋势。`trace_comparison.csv`保存60/120/180秒真实best-so-far检查点及最终汇总。
+`operator_statistics.csv`按Trace逐次记录统计调用、可行候选、原解返回、当前解严格改善、Best更新、路线/机器/资格变化及时间均值。其中 `machine_changes` 读取 `actual_decision_changes.assignment_changes`；`selection_time_s` 是算法现有的“选择阶段至修复完成”计时，报告同时给出 `average_pure_selection_time_s = selection_time_s - repair_time_s`，不能把原字段直接解释为纯选择耗时。`neighborhood_overlap.csv`只计算工件集合重复和Jaccard；相同工件集合不等于相同搜索状态，kg_joint的精确掩码单独标记为 `exact_mask`。`weight_dynamics.csv`来自内存权重历史，不根据最终权重反推趋势。`trace_comparison.csv`保存60/120/180秒真实best-so-far检查点及最终汇总。
 
 ## 七算子统计
 
