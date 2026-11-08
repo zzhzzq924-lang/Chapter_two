@@ -24,6 +24,8 @@
 
 本次 24 条候选中没有候选相对固定基准 `best_solution` 获得字典序改善；Top2/Top3 也未出现优于 Top1 的字典序结果。6 条“不同解”仅体现开始时间变化，未出现路线、机器分配或资格集合变化。
 
+实验数据哈希：`candidate_results.csv` = `1463d30f5aba3d6723ff528cea88d423481b66f21298e6d729441758e7318094`；`summary.json` = `a98d1dd795e6ebea69b587a8485c5e7d2b2b0a64cd7aab5d0acbe55301fe5507`；`experiment_protocol.json` = `4acf93f1b3d87a4f0f79351ceeb0954c3b7bc89639d0e3ddd4a0b92f226e51dd`。
+
 ## 有效性与局限
 
 共执行 24 次独立掩码修复；有效候选 24 条，掩码审计、Proto约束审计均通过。
