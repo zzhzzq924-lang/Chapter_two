@@ -1,0 +1,12 @@
+{
+  "all_budget_ok": true,
+  "all_valid": true,
+  "input_states": 4,
+  "output_hashes": {
+    "comparison_results.csv": "4052d14e630f2e6ed59b043584e9b4be20634ff2bc9f45a74602a17241da5dc8",
+    "experiment_protocol.json": "867b0d01ea5ac8fbcea4e8a6a5e434a43d0878ab617b64bedce2c304ac81003d",
+    "summary.json": "83325c259cb3f8954c7e82bd535e77ccdf65e694508dfc588bc7e039e73bfba7"
+  },
+  "rows": 16,
+  "source_phase8_rows_valid": true
+}
