@@ -1,0 +1,48 @@
+{
+  "algorithms_not_rerun": true,
+  "git_baseline": "6e13fe0cbd95b6191f7676e08856a1c080b374c4",
+  "input_files": [
+    {
+      "path": "work/kg_alns_comparison_180s_v1/runs.jsonl",
+      "sha256": "ea8a87603a2a2c605c79166a709bdfbd2d2a676148f7515517341c73fea2cb7e"
+    },
+    {
+      "path": "work/kg_alns_comparison_180s_extend_v1/runs.jsonl",
+      "sha256": "ae1fc00643690f84516f132b468ecdcaffe158604ba9b414f890883c86bcdbbd"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/README.md",
+      "sha256": "6e5c972047cd9e894d31ff5586ec46c0786400b4a6ae8688c5abd2d8543be545"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/comparison_results.csv",
+      "sha256": "5f1b56452f159e4297d6c648e7669acf7cf9dafcf7a471070d79b1d6fe4f3ba7"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/experiment_protocol.json",
+      "sha256": "1ac1c0721a18388e598862e3118c0af4da0054a2c86ef0fe975c730abcd1f45c"
+    },
+    {
+      "path": "reports/kg_alns_comparison_180s_v1/validation_report.json",
+      "sha256": "a310bccb83c0c771bc96fc687532fa1e4a5f29cf63288af6e68aea8a46775995"
+    }
+  ],
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "read_only": true,
+  "schema": "KGALNS_SearchEfficiencyAudit/v1",
+  "source_algorithms": [
+    "CP-SAT",
+    "KG-ALNS-B1",
+    "Ordinary-ALNS",
+    "Random-ALNS"
+  ],
+  "source_instances": [
+    "KG_MED_M01",
+    "KG_MED_M03",
+    "KG_MED_M06",
+    "KG_MED_M08"
+  ],
+  "source_run_count": 32,
+  "trace_policy": "Do not infer missing iteration-level data from best_updates or checkpoints."
+}
