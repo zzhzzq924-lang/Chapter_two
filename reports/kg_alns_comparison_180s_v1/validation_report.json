@@ -1,0 +1,80 @@
+{
+  "all_budget_ok": true,
+  "all_valid": true,
+  "extension_rows": 16,
+  "input_hashes": [
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "4f06d2b581427c92c7f0e6b7d30ba01c869e9b48e98f1a9dd7a6026ad73b1a94",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "1502cdd3af102f45dd872aab42f19a8eafa879936fbfa5ade6513be00e9c3c78",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01",
+      "seed": 103
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "1bcb2d3b7ff60615160513f9629617adfb9741183cdbf8f38c06c3db6b4fe84c",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "98cfeeb9c3ce7525613bfb3b4729ae9179a49171e2deded29275acc273970f65",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08",
+      "seed": 103
+    },
+    {
+      "graph_file_sha256": "d81ecdd8d5c079151130591319b5397b26092c0653ee14e5cd708a7cae14ef2e",
+      "initial_solution_sha256": "f0eb0ad9180b92ebdc635be17daeab2015398c09a4ad506013c47c2dd376b6de",
+      "instance_file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+      "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+      "instance_id": "KG_MED_M03",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "d81ecdd8d5c079151130591319b5397b26092c0653ee14e5cd708a7cae14ef2e",
+      "initial_solution_sha256": "bcfce3f6b1a04dc66cf5972ff032d879ef140b3f814d61c6d6faa14379855348",
+      "instance_file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+      "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+      "instance_id": "KG_MED_M03",
+      "seed": 103
+    },
+    {
+      "graph_file_sha256": "377d8846dfb7a2282776ac1a79203b3039ae346ba477301b9d50c188a1230aad",
+      "initial_solution_sha256": "db4f6e1262d7070878c5d6d53044ea7431566b2fba2ea6d15d36f8a60e3601db",
+      "instance_file_sha256": "8ed7f74a9b396a216da95a3d22c4aa642dc0094eb47bafd4663f452ae94dc656",
+      "instance_hash": "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+      "instance_id": "KG_MED_M06",
+      "seed": 101
+    },
+    {
+      "graph_file_sha256": "377d8846dfb7a2282776ac1a79203b3039ae346ba477301b9d50c188a1230aad",
+      "initial_solution_sha256": "d3bf50ddc7684029e2603f7ff257d7d70ff8dbef35ab4b7194f3d90e8e548266",
+      "instance_file_sha256": "8ed7f74a9b396a216da95a3d22c4aa642dc0094eb47bafd4663f452ae94dc656",
+      "instance_hash": "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+      "instance_id": "KG_MED_M06",
+      "seed": 103
+    }
+  ],
+  "original_rows": 16,
+  "output_hashes": {
+    "comparison_results.csv": "5f1b56452f159e4297d6c648e7669acf7cf9dafcf7a471070d79b1d6fe4f3ba7",
+    "convergence_checkpoints.csv": "19722c6899f4e3873040bb87f5e99a3cb5c7ea482de989aa9d4fa7ccb0611f60",
+    "experiment_protocol.json": "1ac1c0721a18388e598862e3118c0af4da0054a2c86ef0fe975c730abcd1f45c",
+    "summary.json": "9df4aed33f046eee36a6bb1decfc7b50fa3ee58430dafd7fa4065b99cb1ec757"
+  },
+  "rows": 32,
+  "schema": "KGALNSComparison180Merged/v1"
+}
