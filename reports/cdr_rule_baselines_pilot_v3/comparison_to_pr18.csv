@@ -1,0 +1,10 @@
+instance_id,algorithm,v1_cmax,v2_cmax,cmax_delta_v2_minus_v1,v1_recovery_count,v2_recovery_count,recovery_delta_v2_minus_v1,route_changed,assignment_changed,recovery_changed,v1_schedule_nodes,v2_schedule_nodes,v1_backtracks,v2_backtracks
+M03,CDR2,191,153,-38,3,3,0,False,False,False,112,56,0,0
+M03,CDR3,75,67,-8,3,3,0,True,True,False,112,56,0,0
+M03,CDR4,69,66,-3,3,3,0,True,True,False,112,56,0,0
+M06,CDR2,174,191,17,3,3,0,True,True,False,116,57,0,0
+M06,CDR3,85,82,-3,3,3,0,True,True,True,116,56,0,0
+M06,CDR4,67,62,-5,3,3,0,True,True,False,116,56,0,0
+M08,CDR2,97,57,-40,3,3,0,True,True,False,138,68,0,0
+M08,CDR3,59,54,-5,3,3,0,True,True,False,138,68,0,0
+M08,CDR4,53,52,-1,3,3,0,True,True,True,138,68,0,0

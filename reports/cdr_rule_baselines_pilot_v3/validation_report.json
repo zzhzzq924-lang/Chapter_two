@@ -1,0 +1,251 @@
+{
+  "all_budget_ok": true,
+  "all_validation_ok": true,
+  "expected_run_count": 9,
+  "input_hashes": {
+    "M03": {
+      "file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+      "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+      "path": "work\\phase6_medium_benchmark_v1\\instances\\KG_MED_M03.json"
+    },
+    "M06": {
+      "file_sha256": "8ed7f74a9b396a216da95a3d22c4aa642dc0094eb47bafd4663f452ae94dc656",
+      "instance_hash": "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+      "path": "work\\phase6_medium_benchmark_v1\\instances\\KG_MED_M06.json"
+    },
+    "M08": {
+      "file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "path": "work\\phase6_medium_benchmark_v1\\instances\\KG_MED_M08.json"
+    }
+  },
+  "repeatability_ok": true,
+  "rows": [
+    {
+      "algorithm": "CDR2",
+      "budget_ok": true,
+      "instance_id": "M03",
+      "issues": [],
+      "recomputed_cmax": 153,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 153,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_grinding_rot_f",
+          9
+        ],
+        [
+          "cat_turning_rot_r",
+          6
+        ],
+        [
+          "cat_turning_thread_f",
+          1
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR3",
+      "budget_ok": true,
+      "instance_id": "M03",
+      "issues": [],
+      "recomputed_cmax": 67,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 67,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_grinding_rot_f",
+          9
+        ],
+        [
+          "cat_turning_rot_r",
+          6
+        ],
+        [
+          "cat_turning_thread_f",
+          1
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR4",
+      "budget_ok": true,
+      "instance_id": "M03",
+      "issues": [],
+      "recomputed_cmax": 66,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 66,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_grinding_rot_f",
+          9
+        ],
+        [
+          "cat_turning_rot_r",
+          6
+        ],
+        [
+          "cat_turning_thread_f",
+          1
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR2",
+      "budget_ok": true,
+      "instance_id": "M06",
+      "issues": [],
+      "recomputed_cmax": 191,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 191,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_turning_rot_r",
+          6
+        ],
+        [
+          "cat_turning_rot_s",
+          11
+        ],
+        [
+          "cat_turning_thread_f",
+          6
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR3",
+      "budget_ok": true,
+      "instance_id": "M06",
+      "issues": [],
+      "recomputed_cmax": 82,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 82,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_turning_rot_r",
+          13
+        ],
+        [
+          "cat_turning_thread_f",
+          5
+        ],
+        [
+          "cat_turning_thread_f",
+          6
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR4",
+      "budget_ok": true,
+      "instance_id": "M06",
+      "issues": [],
+      "recomputed_cmax": 62,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 62,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_turning_rot_r",
+          6
+        ],
+        [
+          "cat_turning_rot_r",
+          13
+        ],
+        [
+          "cat_turning_thread_f",
+          6
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR2",
+      "budget_ok": true,
+      "instance_id": "M08",
+      "issues": [],
+      "recomputed_cmax": 57,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 57,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_drilling_hole_f",
+          15
+        ],
+        [
+          "cat_milling_flat_r",
+          2
+        ],
+        [
+          "cat_milling_flat_r",
+          7
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR3",
+      "budget_ok": true,
+      "instance_id": "M08",
+      "issues": [],
+      "recomputed_cmax": 54,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 54,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_drilling_hole_f",
+          15
+        ],
+        [
+          "cat_drilling_hole_r",
+          4
+        ],
+        [
+          "cat_milling_slot_r",
+          12
+        ]
+      ],
+      "validation_ok": true
+    },
+    {
+      "algorithm": "CDR4",
+      "budget_ok": true,
+      "instance_id": "M08",
+      "issues": [],
+      "recomputed_cmax": 52,
+      "recomputed_recovery_count": 3,
+      "reported_cmax": 52,
+      "reported_recovery_count": 3,
+      "used_recovered_pairs": [
+        [
+          "cat_milling_flat_r",
+          2
+        ],
+        [
+          "cat_milling_slot_r",
+          12
+        ],
+        [
+          "cat_milling_slot_r",
+          13
+        ]
+      ],
+      "validation_ok": true
+    }
+  ],
+  "run_count": 9
+}
