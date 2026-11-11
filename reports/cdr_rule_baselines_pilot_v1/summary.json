@@ -1,0 +1,117 @@
+{
+  "by_algorithm": {
+    "CDR2": {
+      "cmax": [
+        191,
+        174,
+        97
+      ],
+      "elapsed_s": [
+        0.007059700001263991,
+        0.014072200006921776,
+        0.023102499995729886
+      ],
+      "feasible_count": 3,
+      "recovery_count": [
+        3,
+        3,
+        3
+      ]
+    },
+    "CDR3": {
+      "cmax": [
+        75,
+        85,
+        59
+      ],
+      "elapsed_s": [
+        0.005551700000069104,
+        0.008606100003817119,
+        0.012500800003181212
+      ],
+      "feasible_count": 3,
+      "recovery_count": [
+        3,
+        3,
+        3
+      ]
+    },
+    "CDR4": {
+      "cmax": [
+        69,
+        67,
+        53
+      ],
+      "elapsed_s": [
+        0.017876300000352785,
+        0.03183189999253955,
+        0.05912920000264421
+      ],
+      "feasible_count": 3,
+      "recovery_count": [
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  "failure_count": 0,
+  "feasible_count": 9,
+  "repeatability": [
+    {
+      "algorithm": "CDR2",
+      "instance_id": "M03",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR3",
+      "instance_id": "M03",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR4",
+      "instance_id": "M03",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR2",
+      "instance_id": "M06",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR3",
+      "instance_id": "M06",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR4",
+      "instance_id": "M06",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR2",
+      "instance_id": "M08",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR3",
+      "instance_id": "M08",
+      "same_solution": true,
+      "same_status": true
+    },
+    {
+      "algorithm": "CDR4",
+      "instance_id": "M08",
+      "same_solution": true,
+      "same_status": true
+    }
+  ],
+  "run_count": 9
+}
