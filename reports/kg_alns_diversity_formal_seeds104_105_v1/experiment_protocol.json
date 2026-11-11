@@ -87,7 +87,7 @@
     "total_time_limit_s": 180.0,
     "workers": 1
   },
-  "git_baseline": "605e39a1d8e16eddd05c302b46884e342953a091",
+  "git_baseline": "c0edd4e9b71f10c889c8ff55c6669bcdbf7015ed",
   "historical_evidence_note": "PR15/PR16 runs are development/exploratory evidence; this protocol covers the pre-specified seed104/105 formal pairing only.",
   "input_hashes": [
     {

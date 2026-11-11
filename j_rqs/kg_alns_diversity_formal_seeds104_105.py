@@ -278,6 +278,14 @@ def _write_derived(output, report_output, raw_rows, source_protocol, states):
             "b2_cmax": b2["best_objective"][0] if b2["best_objective"] else None, "b2_recovery_count": b2["best_objective"][1] if b2["best_objective"] else None,
             "random_cmax": random["best_objective"][0] if random["best_objective"] else None, "random_recovery_count": random["best_objective"][1] if random["best_objective"] else None,
             "b1_vs_b2": _winner(b1, b2), "b2_vs_random": _winner(b2, random),
+            "b2_cmax_improvement_pct_vs_b1": (
+                (int(b1["best_objective"][0]) - int(b2["best_objective"][0])) / int(b1["best_objective"][0]) * 100.0
+                if b1.get("best_objective") and b2.get("best_objective") and int(b1["best_objective"][0]) else None
+            ),
+            "b2_cmax_improvement_pct_vs_random": (
+                (int(random["best_objective"][0]) - int(b2["best_objective"][0])) / int(random["best_objective"][0]) * 100.0
+                if random.get("best_objective") and b2.get("best_objective") and int(random["best_objective"][0]) else None
+            ),
         })
     _write_csv(output / "paired_statistics.csv", paired)
     _write_csv(output / "convergence_checkpoints.csv", _checkpoints(raw_rows))

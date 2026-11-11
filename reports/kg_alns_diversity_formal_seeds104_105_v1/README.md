@@ -30,5 +30,5 @@ B2的Best更新来源：知识直接搜索87次，随机回退19次。
 
 PR15/PR16的此前12组记录属于开发阶段/探索性验证；本报告的seed104/105是预先确定的未参与开发验证组。完整Trace只保存在本地work目录；本报告不覆盖历史实验。
 
-代码基线：`605e39a1d8e16eddd05c302b46884e342953a091`；输入与输出SHA-256见`experiment_protocol.json`和`validation_report.json`。
+代码基线：`c0edd4e9b71f10c889c8ff55c6669bcdbf7015ed`；输入与输出SHA-256见`experiment_protocol.json`和`validation_report.json`。
 

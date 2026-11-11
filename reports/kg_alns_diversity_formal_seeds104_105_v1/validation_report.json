@@ -7,8 +7,8 @@
   "output_hashes": {
     "comparison_results.csv": "51d77a1e35a2cacbb6da3c7e024334efafd445c9301a8edce3a6b667aaa5718e",
     "convergence_checkpoints.csv": "2ca5bdbd1f16fd291d737f326b91751d327d6bb1a60ac4c6f3784dddacfb56d8",
-    "experiment_protocol.json": "b4dd3495636987b1c12f579f542f080e67cf8eeab5dc966fb26291eb7be0e73a",
-    "paired_statistics.csv": "73ab454275b92d86708960a0ddb7e9c6cb817e3be6c86fa1506b593007300eee",
+    "experiment_protocol.json": "895fa3ec5ab93c6f04f255166bc2abfe419c7de0724bb43a38abba0de344e3c3",
+    "paired_statistics.csv": "7b4d395f9c43c26c876943b75d11b0a95abbbba7ed5624dcd1bd963c41832a30",
     "runs.jsonl": "962a08eef04023aa54ec547f5a7cc227e3f73037b20f0f1ffd047f44c4a89c5f",
     "summary.json": "e4cb9ef06ae4f7e49617a61a1934b1b027d431caaa5cbc04f4b04b438f85330f"
   },
