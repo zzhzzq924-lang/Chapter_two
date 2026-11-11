@@ -1,0 +1,84 @@
+{
+  "algorithms": [
+    "KG-ALNS-B1",
+    "KG-ALNS-B2",
+    "Random-ALNS"
+  ],
+  "b1": {
+    "diversity_control_enabled": false
+  },
+  "b2": {
+    "diversity_control_enabled": true
+  },
+  "cases": [
+    [
+      "KG_MED_M02",
+      102
+    ],
+    [
+      "KG_MED_M04",
+      102
+    ],
+    [
+      "KG_MED_M05",
+      102
+    ],
+    [
+      "KG_MED_M07",
+      102
+    ]
+  ],
+  "fixed_parameters": {
+    "max_iterations": 10000,
+    "repair_time_limit_s": 2.0,
+    "seed_scope": "per_case",
+    "seeds": [
+      102
+    ],
+    "total_time_limit_s": 180.0,
+    "workers": 1
+  },
+  "git_baseline": "5d740b065be81c024e9d896fc9174e1f601cd0a6",
+  "input_hashes": [
+    {
+      "graph_file_sha256": "00b58f448956917eb37af72db41688796641e8c9e718094c17c049526bf55355",
+      "initial_solution_sha256": "91c62f74f4256842efc02af62c95110e627c19908349932890fe15b391642252",
+      "instance_file_sha256": "2a10dfa140b8b13ddaaeec3007157a395e731c3e6ad32973cc4fe16d4d2a7a84",
+      "instance_hash": "2b1dcaed9eb8f3fb0c45cf5e033125fbd17b3fb5cd97979056b15fc3c434df8b",
+      "instance_id": "KG_MED_M02",
+      "seed": 102
+    },
+    {
+      "graph_file_sha256": "d0a40be7b3740bf5b1687cecd78e44671d9cdf6713445e74258e1b526930cf44",
+      "initial_solution_sha256": "743b476c3db814514b86fa842456d775942f62061861800a5b0c3a604a86515a",
+      "instance_file_sha256": "07b9ec2dbe900775b072ead3314ded487e972e404f96164b52d3831407c92cf8",
+      "instance_hash": "5af62c252201966b24a2a694911e235f5eb1847e910395248fabd23cb3d3465a",
+      "instance_id": "KG_MED_M04",
+      "seed": 102
+    },
+    {
+      "graph_file_sha256": "42e18262d613eecc5124c7de2de464e1b7d39ed758daa126e15bcea6e7464c68",
+      "initial_solution_sha256": "fa6545061c7df05320aaced2b813c8f8bc7c0db4993cd6ff2d1b3d91f0dd32d3",
+      "instance_file_sha256": "4f1e3d0a90ac7904b1de430416a5382b8dd68e4db0c07922af5198b161cad057",
+      "instance_hash": "642123937807aa16a2281664d5261b0fed65696f002a961705868c59f2faa4d4",
+      "instance_id": "KG_MED_M05",
+      "seed": 102
+    },
+    {
+      "graph_file_sha256": "9800cfc7e02d174b032fb36cfa781c5eff70dd7652275ea525d97c891b2cd901",
+      "initial_solution_sha256": "ca46da73112b610417300201b5369086861e66426180df53359da2cc6f127269",
+      "instance_file_sha256": "55a07bbe380d7b9ad303aaf07c440ca31f901f146547fb1754f0905e2404e225",
+      "instance_hash": "f9a59724d1e7ec564f5e0cff5150cfbafbdf0501fa65e13361168a6223654017",
+      "instance_id": "KG_MED_M07",
+      "seed": 102
+    }
+  ],
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "random_note": "Random-ALNS uses the PR #10 Random-ALNS configuration unchanged.",
+  "schema": "KGALNSDiversityCrossInstanceProtocol/v1",
+  "source_pr15": "https://github.com/zzhzzq924-lang/Chapter_two/pull/15",
+  "source_protocol": "work/phase6_medium_benchmark_v1/protocol.json",
+  "source_protocol_hash": "55ebcc733515af4a7365586a6246c6f4dc7a86cc0dd8e4ce15c6d377ef37ae02",
+  "source_protocol_sha256": "0552d34eff0778171caa8be2d740e39a54b8b18ca1606cbf82e098e92b7c1603"
+}

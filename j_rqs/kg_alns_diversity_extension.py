@@ -341,7 +341,7 @@ def run(output=DEFAULT_OUTPUT, report_output=REPORT_OUTPUT):
         "existing_pr14_runs_reused": 2, "baseline_source_dirs": [str(path) for path in BASELINE_DIRS],
         "existing_pr14_source": str(EXISTING_B2), "source_protocol_sha256": file_hash(SOURCE / "protocol.json"),
         "source_protocol_hash": canonical_hash(source_protocol),
-        "fixed_parameters": {"total_time_limit_s": 180.0, "repair_time_limit_s": 2.0, "workers": 1, "max_iterations": 10000, "seed": 101},
+        "fixed_parameters": {"total_time_limit_s": 180.0, "repair_time_limit_s": 2.0, "workers": 1, "max_iterations": 10000, "seed_scope": "per_case", "seeds": sorted({case[1] for case in ALL_CASES})},
         "input_hashes": [{k: states[case][k] for k in ("instance_id", "seed", "instance_hash", "instance_file_sha256", "graph_file_sha256", "initial_solution_sha256")} for case in ALL_CASES],
         "baseline_note": "CP-SAT/Ordinary-ALNS/Random-ALNS and historical B1 rows are read-only PR10 records; they are not rerun in this extension.",
         "python": sys.version, "platform": platform.platform(),
