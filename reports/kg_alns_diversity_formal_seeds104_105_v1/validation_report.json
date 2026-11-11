@@ -1,0 +1,18 @@
+{
+  "all_budget_ok": true,
+  "all_validation_ok": true,
+  "expected_run_count": 48,
+  "historical_outputs_untouched": true,
+  "input_hashes_verified": true,
+  "output_hashes": {
+    "comparison_results.csv": "51d77a1e35a2cacbb6da3c7e024334efafd445c9301a8edce3a6b667aaa5718e",
+    "convergence_checkpoints.csv": "2ca5bdbd1f16fd291d737f326b91751d327d6bb1a60ac4c6f3784dddacfb56d8",
+    "experiment_protocol.json": "b4dd3495636987b1c12f579f542f080e67cf8eeab5dc966fb26291eb7be0e73a",
+    "paired_statistics.csv": "73ab454275b92d86708960a0ddb7e9c6cb817e3be6c86fa1506b593007300eee",
+    "runs.jsonl": "962a08eef04023aa54ec547f5a7cc227e3f73037b20f0f1ffd047f44c4a89c5f",
+    "summary.json": "e4cb9ef06ae4f7e49617a61a1934b1b027d431caaa5cbc04f4b04b438f85330f"
+  },
+  "run_count": 48,
+  "same_initial_solution_per_case": true,
+  "schema": "KGALNSDiversityFormalSeeds104105Validation/v1"
+}
