@@ -1,0 +1,231 @@
+{
+  "algorithms": [
+    "KG-ALNS-B1",
+    "KG-ALNS-B2",
+    "Random-ALNS"
+  ],
+  "b1": {
+    "diversity_control_enabled": false
+  },
+  "b2": {
+    "diversity_control_enabled": true
+  },
+  "cases": [
+    [
+      "KG_MED_M01",
+      104
+    ],
+    [
+      "KG_MED_M01",
+      105
+    ],
+    [
+      "KG_MED_M02",
+      104
+    ],
+    [
+      "KG_MED_M02",
+      105
+    ],
+    [
+      "KG_MED_M03",
+      104
+    ],
+    [
+      "KG_MED_M03",
+      105
+    ],
+    [
+      "KG_MED_M04",
+      104
+    ],
+    [
+      "KG_MED_M04",
+      105
+    ],
+    [
+      "KG_MED_M05",
+      104
+    ],
+    [
+      "KG_MED_M05",
+      105
+    ],
+    [
+      "KG_MED_M06",
+      104
+    ],
+    [
+      "KG_MED_M06",
+      105
+    ],
+    [
+      "KG_MED_M07",
+      104
+    ],
+    [
+      "KG_MED_M07",
+      105
+    ],
+    [
+      "KG_MED_M08",
+      104
+    ],
+    [
+      "KG_MED_M08",
+      105
+    ]
+  ],
+  "fixed_parameters": {
+    "max_iterations": 10000,
+    "repair_time_limit_s": 2.0,
+    "seed_scope": "per_case",
+    "seeds": [
+      104,
+      105
+    ],
+    "total_time_limit_s": 180.0,
+    "workers": 1
+  },
+  "git_baseline": "c0edd4e9b71f10c889c8ff55c6669bcdbf7015ed",
+  "historical_evidence_note": "PR15/PR16 runs are development/exploratory evidence; this protocol covers the pre-specified seed104/105 formal pairing only.",
+  "input_hashes": [
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "ab98cbdb8e86a0454c589b4808bc2ef145970ca361632d5282e23a446e229028",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "9d009a9ef2d6a9a12ba23bae4a2596c79648da7a0ffe0b55c4f8601d03617364",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_id": "KG_MED_M01",
+      "seed": 105
+    },
+    {
+      "graph_file_sha256": "00b58f448956917eb37af72db41688796641e8c9e718094c17c049526bf55355",
+      "initial_solution_sha256": "7ec97939eb870272c8dbd994018ea2d2bc94f7b4484b1ac353cd33d0dab450a5",
+      "instance_file_sha256": "2a10dfa140b8b13ddaaeec3007157a395e731c3e6ad32973cc4fe16d4d2a7a84",
+      "instance_hash": "2b1dcaed9eb8f3fb0c45cf5e033125fbd17b3fb5cd97979056b15fc3c434df8b",
+      "instance_id": "KG_MED_M02",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "00b58f448956917eb37af72db41688796641e8c9e718094c17c049526bf55355",
+      "initial_solution_sha256": "f85db8d15f1ed00405fb4a9c2251215d5edda93fcad347c83b31a4892df115d1",
+      "instance_file_sha256": "2a10dfa140b8b13ddaaeec3007157a395e731c3e6ad32973cc4fe16d4d2a7a84",
+      "instance_hash": "2b1dcaed9eb8f3fb0c45cf5e033125fbd17b3fb5cd97979056b15fc3c434df8b",
+      "instance_id": "KG_MED_M02",
+      "seed": 105
+    },
+    {
+      "graph_file_sha256": "d81ecdd8d5c079151130591319b5397b26092c0653ee14e5cd708a7cae14ef2e",
+      "initial_solution_sha256": "d9fecdc8832a900630af3ec747a0d42f7b20c4ad17db6c13d3c64981c57bec87",
+      "instance_file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+      "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+      "instance_id": "KG_MED_M03",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "d81ecdd8d5c079151130591319b5397b26092c0653ee14e5cd708a7cae14ef2e",
+      "initial_solution_sha256": "67c4a5fdae29766bcd955d169d20d9221ea8615a825c972a03f67ef9c8ce1884",
+      "instance_file_sha256": "b773ebbc037e6d1ef6b7c1ba9804b9f19232d1a743ad97e0e77af9a921f5cbc1",
+      "instance_hash": "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+      "instance_id": "KG_MED_M03",
+      "seed": 105
+    },
+    {
+      "graph_file_sha256": "d0a40be7b3740bf5b1687cecd78e44671d9cdf6713445e74258e1b526930cf44",
+      "initial_solution_sha256": "600266bdedbe21828d549ceac74734758f90c4a7cdf23dca745f1acbf8dcc2ea",
+      "instance_file_sha256": "07b9ec2dbe900775b072ead3314ded487e972e404f96164b52d3831407c92cf8",
+      "instance_hash": "5af62c252201966b24a2a694911e235f5eb1847e910395248fabd23cb3d3465a",
+      "instance_id": "KG_MED_M04",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "d0a40be7b3740bf5b1687cecd78e44671d9cdf6713445e74258e1b526930cf44",
+      "initial_solution_sha256": "bc399ff503ab3a3dec5ff241dbef975ec6e3a25539edfd5c44b1740251ec5c72",
+      "instance_file_sha256": "07b9ec2dbe900775b072ead3314ded487e972e404f96164b52d3831407c92cf8",
+      "instance_hash": "5af62c252201966b24a2a694911e235f5eb1847e910395248fabd23cb3d3465a",
+      "instance_id": "KG_MED_M04",
+      "seed": 105
+    },
+    {
+      "graph_file_sha256": "42e18262d613eecc5124c7de2de464e1b7d39ed758daa126e15bcea6e7464c68",
+      "initial_solution_sha256": "ef0bde62ca850a7ae2136c74eef69544dfc807c8c526aea16eae6fc15a12b036",
+      "instance_file_sha256": "4f1e3d0a90ac7904b1de430416a5382b8dd68e4db0c07922af5198b161cad057",
+      "instance_hash": "642123937807aa16a2281664d5261b0fed65696f002a961705868c59f2faa4d4",
+      "instance_id": "KG_MED_M05",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "42e18262d613eecc5124c7de2de464e1b7d39ed758daa126e15bcea6e7464c68",
+      "initial_solution_sha256": "bb87f48a40a6b401fd35252eca0ba27ed863e83ff78d157fce7af11fd9c41e0b",
+      "instance_file_sha256": "4f1e3d0a90ac7904b1de430416a5382b8dd68e4db0c07922af5198b161cad057",
+      "instance_hash": "642123937807aa16a2281664d5261b0fed65696f002a961705868c59f2faa4d4",
+      "instance_id": "KG_MED_M05",
+      "seed": 105
+    },
+    {
+      "graph_file_sha256": "377d8846dfb7a2282776ac1a79203b3039ae346ba477301b9d50c188a1230aad",
+      "initial_solution_sha256": "f7f9da261c20c9b114e71723e7df9c93d5473a20e2af66a283ce27a0620cfcc2",
+      "instance_file_sha256": "8ed7f74a9b396a216da95a3d22c4aa642dc0094eb47bafd4663f452ae94dc656",
+      "instance_hash": "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+      "instance_id": "KG_MED_M06",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "377d8846dfb7a2282776ac1a79203b3039ae346ba477301b9d50c188a1230aad",
+      "initial_solution_sha256": "34ab00beb933ec8dd216bb7a6e75392ab46df62d69b4cb983303bc1e69009f7d",
+      "instance_file_sha256": "8ed7f74a9b396a216da95a3d22c4aa642dc0094eb47bafd4663f452ae94dc656",
+      "instance_hash": "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+      "instance_id": "KG_MED_M06",
+      "seed": 105
+    },
+    {
+      "graph_file_sha256": "9800cfc7e02d174b032fb36cfa781c5eff70dd7652275ea525d97c891b2cd901",
+      "initial_solution_sha256": "6e04089b074493f3d0cffa199528917b24c22dfff72c72a227a9c5366a244ecc",
+      "instance_file_sha256": "55a07bbe380d7b9ad303aaf07c440ca31f901f146547fb1754f0905e2404e225",
+      "instance_hash": "f9a59724d1e7ec564f5e0cff5150cfbafbdf0501fa65e13361168a6223654017",
+      "instance_id": "KG_MED_M07",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "9800cfc7e02d174b032fb36cfa781c5eff70dd7652275ea525d97c891b2cd901",
+      "initial_solution_sha256": "98b9efc802f77d2c127177e2106391658c95f81d0a26372d4531d428c0edf5c2",
+      "instance_file_sha256": "55a07bbe380d7b9ad303aaf07c440ca31f901f146547fb1754f0905e2404e225",
+      "instance_hash": "f9a59724d1e7ec564f5e0cff5150cfbafbdf0501fa65e13361168a6223654017",
+      "instance_id": "KG_MED_M07",
+      "seed": 105
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "6dfdb36cc1d66aa237f60b8e8d30a30e4038e55d55c361ae6362a08fd63e3801",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08",
+      "seed": 104
+    },
+    {
+      "graph_file_sha256": "700a30bb9a5a5721ba023eec7179cd82fc046a0dc72df20e885d63559b51e489",
+      "initial_solution_sha256": "13218d9e66d7e08c52cf8878bd3866dc4294671c3b2a596454a4e1114db55bc5",
+      "instance_file_sha256": "e8803602075da2104d1d34c4c09fb91b0078a1ee6194c8541c1bebb9b5e90b52",
+      "instance_hash": "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+      "instance_id": "KG_MED_M08",
+      "seed": 105
+    }
+  ],
+  "ortools": "9.15.6755",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "random_note": "Random-ALNS uses the PR #10 configuration unchanged.",
+  "schema": "KGALNSDiversityFormalSeeds104105Protocol/v1",
+  "source_pr15": "https://github.com/zzhzzq924-lang/Chapter_two/pull/15",
+  "source_pr16": "https://github.com/zzhzzq924-lang/Chapter_two/pull/16",
+  "source_protocol_hash": "55ebcc733515af4a7365586a6246c6f4dc7a86cc0dd8e4ce15c6d377ef37ae02",
+  "source_protocol_sha256": "0552d34eff0778171caa8be2d740e39a54b8b18ca1606cbf82e098e92b7c1603"
+}
