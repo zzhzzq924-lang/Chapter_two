@@ -43,7 +43,8 @@
   "fixed_parameters": {
     "max_iterations": 10000,
     "repair_time_limit_s": 2.0,
-    "seed": 101,
+    "seed_scope": "per_case",
+    "seeds": [101, 103],
     "total_time_limit_s": 180.0,
     "workers": 1
   },
@@ -151,3 +152,4 @@
   "source_protocol_sha256": "0552d34eff0778171caa8be2d740e39a54b8b18ca1606cbf82e098e92b7c1603",
   "total_new_runs": 12
 }
+

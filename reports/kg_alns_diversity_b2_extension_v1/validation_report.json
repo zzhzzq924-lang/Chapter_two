@@ -9,7 +9,7 @@
   "output_hashes": {
     "comparison_results.csv": "22d5a5fe2ba19152b89889c411cab747dfb242ce894b5efd63064db7bd5b52f7",
     "convergence_checkpoints.csv": "9d21815d19788b00acd83822fe42e5bb5efeaa356020bd3d7ed04984b4640b2e",
-    "experiment_protocol.json": "0ff849d4c2f6b3f3db7d7f99e32af4d8eddf571471e83ac95ce15762a9f6e16d",
+    "experiment_protocol.json": "6854cd395e9caaf630d10c073b28c1d90528966df3ee0cd7e33473dbda7274db",
     "neighborhood_source_statistics.csv": "b21465ae9a65246ef9bef33f568c7c88ce2b69bdaa9a4addf642523d01fb4a67",
     "runs.jsonl": "ee6e6309d5a3d932c58491b4b31d85a6bde67c944ee96540d3be807e491715b6",
     "summary.json": "489f6dad183ac1db7aadb1dc971ae3c7ae8bbd56b3a0b8bb52caa49e8ea046ec"
@@ -17,3 +17,4 @@
   "schema": "KGALNSDiversityExtensionValidation/v1",
   "source_statistics_rebuilt_without_solver": true
 }
+

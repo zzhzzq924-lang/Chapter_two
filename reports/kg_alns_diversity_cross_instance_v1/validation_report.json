@@ -1,0 +1,16 @@
+{
+  "all_budget_ok": true,
+  "all_validation_ok": true,
+  "expected_run_count": 12,
+  "historical_outputs_untouched": true,
+  "input_hashes_verified": true,
+  "output_hashes": {
+    "comparison_results.csv": "924cf5dfe6a995791493760edbb22f56924980b2f7b831cef2f43cdcf7baf1ce",
+    "experiment_protocol.json": "6cc71d5d67bd150388489100ceda401f4c2b9beaba2b2caaf3dbe474faa6c280",
+    "runs.jsonl": "b825747a5e456fea377987e7eecf288b272495e65ebe297ccf749e2695d81113",
+    "summary.json": "04d6c76f80d0e1b5683bd49b1ef63af813afdcd5e6275cbdaa43c6802cfd007b"
+  },
+  "run_count": 12,
+  "same_initial_solution_per_case": true,
+  "schema": "KGALNSDiversityCrossInstanceValidation/v1"
+}

@@ -1,0 +1,122 @@
+{
+  "aggregate": {
+    "KG-ALNS-B1": {
+      "mean_best_updates": 3.5,
+      "mean_cmax": 45.5,
+      "mean_iterations": 113.75,
+      "mean_original_solution_rate": 0.9547222222222222,
+      "mean_recovery_count": 2.25,
+      "mean_total_time_s": 180.03759590000118,
+      "runs": 4
+    },
+    "KG-ALNS-B2": {
+      "mean_best_updates": 4.5,
+      "mean_cmax": 43.5,
+      "mean_iterations": 117.75,
+      "mean_original_solution_rate": 0.9413107075055702,
+      "mean_recovery_count": 2.25,
+      "mean_total_time_s": 180.03026659999887,
+      "runs": 4
+    },
+    "Random-ALNS": {
+      "mean_best_updates": 2.75,
+      "mean_cmax": 44.5,
+      "mean_iterations": 108.0,
+      "mean_original_solution_rate": 0.9676580304659692,
+      "mean_recovery_count": 2.5,
+      "mean_total_time_s": 180.0359759000021,
+      "runs": 4
+    }
+  },
+  "b1_vs_b2": {
+    "B1_WIN": 0,
+    "B2_WIN": 3,
+    "TIE": 1
+  },
+  "b2_vs_random": {
+    "B2_WIN": 3,
+    "RANDOM_WIN": 1,
+    "TIE": 0
+  },
+  "mean_b2_cmax_improvement_pct_vs_random": 1.6429413746630726,
+  "pair_count": 4,
+  "pairs": [
+    {
+      "b1_objective": [
+        35,
+        2
+      ],
+      "b1_vs_b2": "RIGHT_WIN",
+      "b2_cmax_improvement_pct_vs_random": 2.857142857142857,
+      "b2_objective": [
+        34,
+        2
+      ],
+      "b2_vs_random": "LEFT_WIN",
+      "instance_id": "KG_MED_M02",
+      "random_objective": [
+        35,
+        2
+      ],
+      "seed": 102
+    },
+    {
+      "b1_objective": [
+        26,
+        1
+      ],
+      "b1_vs_b2": "TIE",
+      "b2_cmax_improvement_pct_vs_random": 0.0,
+      "b2_objective": [
+        26,
+        1
+      ],
+      "b2_vs_random": "LEFT_WIN",
+      "instance_id": "KG_MED_M04",
+      "random_objective": [
+        26,
+        2
+      ],
+      "seed": 102
+    },
+    {
+      "b1_objective": [
+        64,
+        3
+      ],
+      "b1_vs_b2": "RIGHT_WIN",
+      "b2_cmax_improvement_pct_vs_random": 9.375,
+      "b2_objective": [
+        58,
+        3
+      ],
+      "b2_vs_random": "LEFT_WIN",
+      "instance_id": "KG_MED_M05",
+      "random_objective": [
+        64,
+        3
+      ],
+      "seed": 102
+    },
+    {
+      "b1_objective": [
+        57,
+        3
+      ],
+      "b1_vs_b2": "RIGHT_WIN",
+      "b2_cmax_improvement_pct_vs_random": -5.660377358490567,
+      "b2_objective": [
+        56,
+        3
+      ],
+      "b2_vs_random": "RIGHT_WIN",
+      "instance_id": "KG_MED_M07",
+      "random_objective": [
+        53,
+        3
+      ],
+      "seed": 102
+    }
+  ],
+  "schema": "KGALNSDiversityCrossInstanceSummary/v1"
+}
