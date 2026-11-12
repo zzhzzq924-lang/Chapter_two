@@ -92,7 +92,11 @@ def decode(instance: RecoveryInstance, individual: Individual) -> RecoverySoluti
                 pair=(op.category_id,assignment[key])
                 if instance.is_recoverable(*pair) and not instance.is_currently_qualified(*pair): recovered.add(pair)
         ends=[starts[k]+instance.job(k[0]).route(k[1]).operation(k[2]).processing_time(m) for k,m in assignment.items()]
-        return RecoverySolution(routes,frozenset(recovered),assignment,starts,max(ends) if ends else 0,len(recovered),"metaheuristic_decoder")
+        candidate=RecoverySolution(routes,frozenset(recovered),assignment,starts,max(ends) if ends else 0,len(recovered),"metaheuristic_decoder")
+        from .recovery_validation import validate_recovery_solution
+        if validate_recovery_solution(instance, candidate):
+            return None
+        return candidate
     pending: set[OperationKey] = set()
     pred: dict[OperationKey, set[OperationKey]] = {}
     for job in instance.jobs:
@@ -105,6 +109,7 @@ def decode(instance: RecoveryInstance, individual: Individual) -> RecoverySoluti
     starts: dict[OperationKey, int] = {}
     recovered: set[tuple[str, int]] = set()
     intervals: dict[int, list[tuple[int, int]]] = {}
+    job_intervals: dict[int, list[tuple[int, int]]] = {}
     while pending:
         ready = [k for k in pending if pred[k].issubset(assignment)]
         if not ready:
@@ -133,8 +138,11 @@ def decode(instance: RecoveryInstance, individual: Individual) -> RecoverySoluti
                 recovered.add(pair)
             earliest = max((starts[p] + instance.job(p[0]).route(p[1]).operation(p[2]).processing_time(assignment[p]) for p in pred[key]), default=0)
             duration = op.processing_time(machine)
-            start = _insert_time(intervals.setdefault(machine, []), earliest, duration)
+            occupied = list(intervals.setdefault(machine, []))
+            occupied.extend(job_intervals.setdefault(job_id, []))
+            start = _insert_time(occupied, earliest, duration)
             assignment[key] = machine; starts[key] = start; intervals[machine].append((start, start + duration)); pending.remove(key); scheduled = True
+            job_intervals[job_id].append((start, start + duration))
             break
         if not scheduled:
             return None

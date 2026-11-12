@@ -1,0 +1,4650 @@
+{
+  "instance": {
+    "capability": {
+      "currently_qualified": {
+        "cat_drilling_hole_f": [
+          4,
+          8
+        ],
+        "cat_drilling_hole_r": [
+          1,
+          6,
+          8,
+          10
+        ],
+        "cat_grinding_rot_f": [
+          9
+        ],
+        "cat_milling_flat_f": [
+          2,
+          5,
+          7
+        ],
+        "cat_milling_flat_r": [
+          5,
+          7
+        ],
+        "cat_milling_flat_s": [
+          5,
+          8
+        ],
+        "cat_milling_slot_f": [
+          2,
+          5
+        ],
+        "cat_milling_slot_r": [
+          5,
+          7
+        ],
+        "cat_milling_slot_s": [
+          7,
+          8
+        ],
+        "cat_turning_rot_r": [
+          1,
+          5
+        ],
+        "cat_turning_rot_s": [
+          1,
+          8
+        ],
+        "cat_turning_thread_f": [
+          6,
+          8
+        ]
+      },
+      "recoverable": {
+        "cat_drilling_hole_f": [
+          5
+        ],
+        "cat_drilling_hole_r": [
+          2,
+          4,
+          5
+        ],
+        "cat_grinding_rot_f": [
+          3
+        ],
+        "cat_milling_flat_f": [
+          3,
+          8
+        ],
+        "cat_milling_flat_r": [
+          8
+        ],
+        "cat_milling_flat_s": [
+          2
+        ],
+        "cat_milling_slot_f": [
+          7
+        ],
+        "cat_milling_slot_r": [
+          2
+        ],
+        "cat_milling_slot_s": [
+          2
+        ],
+        "cat_turning_rot_r": [
+          8
+        ],
+        "cat_turning_rot_s": [
+          6
+        ],
+        "cat_turning_thread_f": [
+          5
+        ]
+      }
+    },
+    "categories": [
+      {
+        "category_id": "cat_drilling_hole_f",
+        "description": "synthetic process class DRILLING/HOLE_F",
+        "family": "DRILLING",
+        "feature_class": "HOLE_F"
+      },
+      {
+        "category_id": "cat_drilling_hole_r",
+        "description": "synthetic process class DRILLING/HOLE_R",
+        "family": "DRILLING",
+        "feature_class": "HOLE_R"
+      },
+      {
+        "category_id": "cat_grinding_rot_f",
+        "description": "synthetic process class GRINDING/ROT_F",
+        "family": "GRINDING",
+        "feature_class": "ROT_F"
+      },
+      {
+        "category_id": "cat_milling_flat_f",
+        "description": "synthetic process class MILLING/FLAT_F",
+        "family": "MILLING",
+        "feature_class": "FLAT_F"
+      },
+      {
+        "category_id": "cat_milling_flat_r",
+        "description": "synthetic process class MILLING/FLAT_R",
+        "family": "MILLING",
+        "feature_class": "FLAT_R"
+      },
+      {
+        "category_id": "cat_milling_flat_s",
+        "description": "synthetic process class MILLING/FLAT_S",
+        "family": "MILLING",
+        "feature_class": "FLAT_S"
+      },
+      {
+        "category_id": "cat_milling_slot_f",
+        "description": "synthetic process class MILLING/SLOT_F",
+        "family": "MILLING",
+        "feature_class": "SLOT_F"
+      },
+      {
+        "category_id": "cat_milling_slot_r",
+        "description": "synthetic process class MILLING/SLOT_R",
+        "family": "MILLING",
+        "feature_class": "SLOT_R"
+      },
+      {
+        "category_id": "cat_milling_slot_s",
+        "description": "synthetic process class MILLING/SLOT_S",
+        "family": "MILLING",
+        "feature_class": "SLOT_S"
+      },
+      {
+        "category_id": "cat_turning_rot_r",
+        "description": "synthetic process class TURNING/ROT_R",
+        "family": "TURNING",
+        "feature_class": "ROT_R"
+      },
+      {
+        "category_id": "cat_turning_rot_s",
+        "description": "synthetic process class TURNING/ROT_S",
+        "family": "TURNING",
+        "feature_class": "ROT_S"
+      },
+      {
+        "category_id": "cat_turning_thread_f",
+        "description": "synthetic process class TURNING/THREAD_F",
+        "family": "TURNING",
+        "feature_class": "THREAD_F"
+      }
+    ],
+    "instance_id": "KG_MED_M01",
+    "jobs": [
+      {
+        "job_id": 1,
+        "routes": [
+          {
+            "label": "J1-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J1_F3",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    7,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J1_F3",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J1_F1",
+                "index": 3,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    5,
+                    16
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J1_F1",
+                "index": 4,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J1_F2",
+                "index": 5,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    7,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J1_F2",
+                "index": 6,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J1-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J1_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J1_F1",
+                "index": 2,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J1_F2",
+                "index": 3,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    10,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J1_F2",
+                "index": 4,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J1_F3",
+                "index": 5,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    7,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J1_F3",
+                "index": 6,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    12
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    8,
+                    14
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J1-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J1_F2",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    7,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J1_F2",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    11
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J1_F1",
+                "index": 3,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    5,
+                    17
+                  ],
+                  [
+                    8,
+                    17
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J1_F3",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J1_F3",
+                "index": 5,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    5,
+                    13
+                  ],
+                  [
+                    8,
+                    15
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 2,
+        "routes": [
+          {
+            "label": "J2-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J2_F3",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    7,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J2_F3",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J2_F1",
+                "index": 3,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J2_F2",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J2_F2",
+                "index": 5,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J2-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J2_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J2_F3",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    7
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J2_F3",
+                "index": 3,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    12
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J2_F2",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    7,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J2_F2",
+                "index": 5,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    11
+                  ],
+                  [
+                    5,
+                    11
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J2-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J2_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J2_F1",
+                "index": 2,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J2_F2",
+                "index": 3,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    5
+                  ],
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    10,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J2_F2",
+                "index": 4,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J2_F3",
+                "index": 5,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    10,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J2_F3",
+                "index": 6,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 3,
+        "routes": [
+          {
+            "label": "J3-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J3_F3",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J3_F3",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J3_F2",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    14
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J3_F2",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J3_F1",
+                "index": 5,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J3-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J3_F3",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    5,
+                    11
+                  ],
+                  [
+                    7,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J3_F3",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J3_F2",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    7,
+                    3
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J3_F2",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J3_F1",
+                "index": 5,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    5,
+                    13
+                  ],
+                  [
+                    8,
+                    13
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J3_F1",
+                "index": 6,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J3-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J3_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    5,
+                    11
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J3_F1",
+                "index": 2,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    6,
+                    10
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J3_F3",
+                "index": 3,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    16
+                  ],
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    4,
+                    8
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    6,
+                    17
+                  ],
+                  [
+                    8,
+                    10
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J3_F3",
+                "index": 4,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    11
+                  ],
+                  [
+                    5,
+                    14
+                  ],
+                  [
+                    8,
+                    14
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J3_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    7,
+                    4
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J3_F2",
+                "index": 6,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    3,
+                    16
+                  ],
+                  [
+                    5,
+                    11
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 4,
+        "routes": [
+          {
+            "label": "J4-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J4_F1",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    17
+                  ],
+                  [
+                    2,
+                    15
+                  ],
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    6,
+                    17
+                  ],
+                  [
+                    8,
+                    10
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J4_F1",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J4_F3",
+                "index": 3,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    7,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J4_F3",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    8,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J4_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    7,
+                    10
+                  ],
+                  [
+                    8,
+                    13
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J4_F2",
+                "index": 6,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J4-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J4_F3",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    14
+                  ],
+                  [
+                    2,
+                    15
+                  ],
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    6,
+                    19
+                  ],
+                  [
+                    8,
+                    11
+                  ],
+                  [
+                    10,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J4_F3",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J4_F1",
+                "index": 3,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    7,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J4_F1",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J4_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R",
+                "times": [
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    7,
+                    4
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J4-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J4_F1",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    6,
+                    12
+                  ],
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    10,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J4_F1",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J4_F2",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J4_F2",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    3,
+                    22
+                  ],
+                  [
+                    5,
+                    16
+                  ],
+                  [
+                    7,
+                    10
+                  ],
+                  [
+                    8,
+                    13
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J4_F3",
+                "index": 5,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    8,
+                    3
+                  ],
+                  [
+                    10,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J4_F3",
+                "index": 6,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 5,
+        "routes": [
+          {
+            "label": "J5-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J5_F2",
+                "index": 1,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J5_F2",
+                "index": 2,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    6,
+                    5
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J5_F3",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J5_F3",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    3,
+                    17
+                  ],
+                  [
+                    5,
+                    13
+                  ],
+                  [
+                    7,
+                    10
+                  ],
+                  [
+                    8,
+                    14
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J5_F1",
+                "index": 5,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    7,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J5_F1",
+                "index": 6,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J5-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J5_F2",
+                "index": 1,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    7
+                  ],
+                  [
+                    5,
+                    17
+                  ],
+                  [
+                    8,
+                    14
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J5_F1",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    7
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    10,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J5_F1",
+                "index": 3,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    11
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J5_F3",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    7,
+                    7
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J5_F3",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    7,
+                    11
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J5-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J5_F1",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    10,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J5_F1",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J5_F2",
+                "index": 3,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    5,
+                    13
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J5_F2",
+                "index": 4,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J5_F3",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    7,
+                    4
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J5_F3",
+                "index": 6,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 6,
+        "routes": [
+          {
+            "label": "J6-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J6_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J6_F3",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    10
+                  ],
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    10
+                  ],
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    10,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J6_F3",
+                "index": 3,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J6_F2",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    16
+                  ],
+                  [
+                    7,
+                    8
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J6_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J6-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J6_F3",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    13
+                  ],
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    6,
+                    11
+                  ],
+                  [
+                    8,
+                    11
+                  ],
+                  [
+                    10,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J6_F3",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J6_F1",
+                "index": 3,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    5,
+                    14
+                  ],
+                  [
+                    8,
+                    13
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J6_F1",
+                "index": 4,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J6_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    7,
+                    3
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J6_F2",
+                "index": 6,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    8
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    7,
+                    5
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J6-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J6_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J6_F2",
+                "index": 2,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J6_F2",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    11
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    8,
+                    15
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J6_F3",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    5,
+                    16
+                  ],
+                  [
+                    7,
+                    11
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J6_F3",
+                "index": 5,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 7,
+        "routes": [
+          {
+            "label": "J7-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J7_F2",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    5,
+                    16
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J7_F2",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J7_F3",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R",
+                "times": [
+                  [
+                    5,
+                    17
+                  ],
+                  [
+                    7,
+                    8
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J7_F1",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J7_F1",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    7,
+                    4
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J7-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J7_F2",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    7,
+                    9
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J7_F2",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    10
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J7_F1",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    17
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    8,
+                    15
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J7_F1",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J7_F3",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R",
+                "times": [
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J7-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J7_F3",
+                "index": 1,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    7,
+                    4
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J7_F3",
+                "index": 2,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    13
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    7,
+                    8
+                  ],
+                  [
+                    8,
+                    11
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J7_F1",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J7_F1",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J7_F2",
+                "index": 5,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    6,
+                    10
+                  ],
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    10,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J7_F2",
+                "index": 6,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    8
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 8,
+        "routes": [
+          {
+            "label": "J8-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J8_F2",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    5,
+                    13
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J8_F2",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    8,
+                    15
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J8_F3",
+                "index": 3,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    7,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J8_F3",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    5,
+                    13
+                  ],
+                  [
+                    8,
+                    11
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J8_F1",
+                "index": 5,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    8,
+                    18
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J8-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J8_F2",
+                "index": 1,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    7,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J8_F2",
+                "index": 2,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    11
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J8_F3",
+                "index": 3,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    14
+                  ],
+                  [
+                    2,
+                    18
+                  ],
+                  [
+                    4,
+                    11
+                  ],
+                  [
+                    5,
+                    16
+                  ],
+                  [
+                    6,
+                    16
+                  ],
+                  [
+                    8,
+                    14
+                  ],
+                  [
+                    10,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J8_F3",
+                "index": 4,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J8_F1",
+                "index": 5,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    8,
+                    11
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J8_F1",
+                "index": 6,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J8-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J8_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    10
+                  ],
+                  [
+                    5,
+                    14
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J8_F1",
+                "index": 2,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_slot_r",
+                "feature_id": "J8_F3",
+                "index": 3,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    7,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J8_F3",
+                "index": 4,
+                "method_id": "MILLING/SLOT_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    8,
+                    7
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J8_F2",
+                "index": 5,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    17
+                  ],
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    4,
+                    8
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    6,
+                    16
+                  ],
+                  [
+                    8,
+                    11
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J8_F2",
+                "index": 6,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 9,
+        "routes": [
+          {
+            "label": "J9-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J9_F1",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    8,
+                    7
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J9_F1",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J9_F3",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    14
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J9_F3",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J9_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J9_F2",
+                "index": 6,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    7,
+                    3
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J9-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J9_F1",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    10,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J9_F1",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    8,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J9_F3",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    7,
+                    6
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J9_F3",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    10
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    7,
+                    5
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J9_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    7,
+                    3
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J9_F2",
+                "index": 6,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    7,
+                    7
+                  ],
+                  [
+                    8,
+                    9
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J9-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_drilling_hole_r",
+                "feature_id": "J9_F1",
+                "index": 1,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    5
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    10,
+                    4
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_drilling_hole_f",
+                "feature_id": "J9_F1",
+                "index": 2,
+                "method_id": "DRILLING/HOLE_R>DRILLING/HOLE_F",
+                "times": [
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J9_F3",
+                "index": 3,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    7,
+                    5
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_f",
+                "feature_id": "J9_F3",
+                "index": 4,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_F",
+                "times": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    8
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    7,
+                    5
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_r",
+                "feature_id": "J9_F2",
+                "index": 5,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    8,
+                    13
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_milling_flat_s",
+                "feature_id": "J9_F2",
+                "index": 6,
+                "method_id": "MILLING/FLAT_R>MILLING/FLAT_S",
+                "times": [
+                  [
+                    2,
+                    9
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "route_id": "R3"
+          }
+        ]
+      },
+      {
+        "job_id": 10,
+        "routes": [
+          {
+            "label": "J10-synthetic-route-1-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J10_F2",
+                "index": 1,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    5,
+                    9
+                  ],
+                  [
+                    8,
+                    11
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J10_F2",
+                "index": 2,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    10
+                  ],
+                  [
+                    6,
+                    9
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J10_F1",
+                "index": 3,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    5,
+                    11
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J10_F1",
+                "index": 4,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    6,
+                    3
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "route_id": "R1"
+          },
+          {
+            "label": "J10-synthetic-route-2-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J10_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    5,
+                    11
+                  ],
+                  [
+                    8,
+                    11
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J10_F2",
+                "index": 2,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    5,
+                    12
+                  ],
+                  [
+                    8,
+                    13
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_s",
+                "feature_id": "J10_F2",
+                "index": 3,
+                "method_id": "TURNING/ROT_R>TURNING/ROT_S",
+                "times": [
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    6,
+                    10
+                  ],
+                  [
+                    8,
+                    16
+                  ]
+                ]
+              }
+            ],
+            "precedences": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "route_id": "R2"
+          },
+          {
+            "label": "J10-synthetic-route-3-cross-density-0.50",
+            "operations": [
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J10_F1",
+                "index": 1,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    8,
+                    3
+                  ]
+                ]
+              },
+              {
+                "category_id": "cat_turning_rot_r",
+                "feature_id": "J10_F2",
+                "index": 2,
+                "method_id": "TURNING/ROT_R",
+                "times": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              }
+            ],
+            "precedences": [],
+            "route_id": "R3"
+          }
+        ]
+      }
+    ],
+    "machines": [
+      {
+        "basic_categories": [
+          "cat_drilling_hole_r",
+          "cat_turning_rot_r",
+          "cat_turning_rot_s",
+          "cat_turning_thread_f"
+        ],
+        "machine_id": 1,
+        "name": "M1_LATHE"
+      },
+      {
+        "basic_categories": [
+          "cat_drilling_hole_r",
+          "cat_milling_flat_f",
+          "cat_milling_flat_r",
+          "cat_milling_flat_s",
+          "cat_milling_slot_f",
+          "cat_milling_slot_r",
+          "cat_milling_slot_s"
+        ],
+        "machine_id": 2,
+        "name": "M2_MILL"
+      },
+      {
+        "basic_categories": [
+          "cat_grinding_rot_f",
+          "cat_milling_flat_f"
+        ],
+        "machine_id": 3,
+        "name": "M3_GRINDER"
+      },
+      {
+        "basic_categories": [
+          "cat_drilling_hole_f",
+          "cat_drilling_hole_r"
+        ],
+        "machine_id": 4,
+        "name": "M4_DRILL"
+      },
+      {
+        "basic_categories": [
+          "cat_drilling_hole_f",
+          "cat_drilling_hole_r",
+          "cat_milling_flat_f",
+          "cat_milling_flat_r",
+          "cat_milling_flat_s",
+          "cat_milling_slot_f",
+          "cat_milling_slot_r",
+          "cat_milling_slot_s",
+          "cat_turning_rot_r",
+          "cat_turning_rot_s",
+          "cat_turning_thread_f"
+        ],
+        "machine_id": 5,
+        "name": "M5_MC"
+      },
+      {
+        "basic_categories": [
+          "cat_drilling_hole_r",
+          "cat_turning_rot_r",
+          "cat_turning_rot_s",
+          "cat_turning_thread_f"
+        ],
+        "machine_id": 6,
+        "name": "M6_LATHE"
+      },
+      {
+        "basic_categories": [
+          "cat_drilling_hole_r",
+          "cat_milling_flat_f",
+          "cat_milling_flat_r",
+          "cat_milling_flat_s",
+          "cat_milling_slot_f",
+          "cat_milling_slot_r",
+          "cat_milling_slot_s"
+        ],
+        "machine_id": 7,
+        "name": "M7_MILL"
+      },
+      {
+        "basic_categories": [
+          "cat_drilling_hole_f",
+          "cat_drilling_hole_r",
+          "cat_milling_flat_f",
+          "cat_milling_flat_r",
+          "cat_milling_flat_s",
+          "cat_milling_slot_f",
+          "cat_milling_slot_r",
+          "cat_milling_slot_s",
+          "cat_turning_rot_r",
+          "cat_turning_rot_s",
+          "cat_turning_thread_f"
+        ],
+        "machine_id": 8,
+        "name": "M8_MC"
+      },
+      {
+        "basic_categories": [
+          "cat_grinding_rot_f",
+          "cat_milling_flat_f"
+        ],
+        "machine_id": 9,
+        "name": "M9_GRINDER"
+      },
+      {
+        "basic_categories": [
+          "cat_drilling_hole_f",
+          "cat_drilling_hole_r"
+        ],
+        "machine_id": 10,
+        "name": "M10_DRILL"
+      }
+    ],
+    "notes": "synthetic generic machining instance; process classes use explicit catalogue pairs; no industrial qualification claim",
+    "recovery_limit": 3,
+    "tags": [
+      "PHASE5",
+      "SYNTHETIC_GENERIC_MACHINING",
+      "sharing=0.60",
+      "precedence=0.50",
+      "KG_MEDIUM_BENCHMARK_V1",
+      "M01"
+    ]
+  },
+  "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+  "spec": {
+    "base_time_range": [
+      3,
+      10
+    ],
+    "current_qualification_ratio": 0.55,
+    "features_per_job": [
+      2,
+      3
+    ],
+    "instance_id": "KG_MED_M01",
+    "num_jobs": 10,
+    "num_machines": 10,
+    "precedence_complexity": 0.5,
+    "recovery_limit": 3,
+    "recovery_qualification_ratio": 0.65,
+    "routes_per_job": 3,
+    "seed": 2101,
+    "sharing_strength": 0.6,
+    "source": "SYNTHETIC_GENERIC_MACHINING",
+    "tags": [
+      "KG_MEDIUM_BENCHMARK_V1",
+      "M01"
+    ],
+    "time_heterogeneity": 0.25
+  },
+  "statistics": {
+    "average_candidate_machines": 3.6125,
+    "current_qualification_pairs": 26,
+    "current_qualification_ratio_actual": 0.5,
+    "feature_pool_size": 3,
+    "max_jobs_per_category": 9,
+    "minimum_candidate_machines": 3,
+    "num_categories": 12,
+    "num_jobs": 10,
+    "num_machines": 10,
+    "num_operation_occurrences": 160,
+    "num_routes": 30,
+    "potential_shared_categories": 8,
+    "precedence_edges": 106,
+    "recoverable_qualification_pairs": 15,
+    "recoverable_qualification_ratio_actual": 0.28846153846153844,
+    "recovery_limit": 3
+  }
+}

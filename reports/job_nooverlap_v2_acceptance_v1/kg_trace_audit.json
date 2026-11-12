@@ -1,0 +1,22 @@
+{
+  "KG_MED_M01_seed101": {
+    "trace_present": false,
+    "operator_counts": "NOT_RECORDED",
+    "kg_joint_attempts": "NOT_RECORDED",
+    "kg_joint_valid_actions": "NOT_RECORDED",
+    "kg_joint_feasible_repairs": "NOT_RECORDED",
+    "exact_mask_audit": "covered by existing unit tests only",
+    "best_update_sources": "NOT_RECORDED",
+    "diversity_reselection_count": "NOT_RECORDED"
+  },
+  "KG_MED_M02_seed104": {
+    "trace_present": false,
+    "operator_counts": "NOT_RECORDED",
+    "kg_joint_attempts": "NOT_RECORDED",
+    "kg_joint_valid_actions": "NOT_RECORDED",
+    "kg_joint_feasible_repairs": "NOT_RECORDED",
+    "exact_mask_audit": "covered by existing unit tests only",
+    "best_update_sources": "NOT_RECORDED",
+    "diversity_reselection_count": "NOT_RECORDED"
+  }
+}

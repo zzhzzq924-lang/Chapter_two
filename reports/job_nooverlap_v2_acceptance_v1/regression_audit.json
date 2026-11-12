@@ -1,0 +1,14 @@
+{
+  "full_suite": {"tests": 287, "failures": 3, "errors": 8},
+  "targeted_suite": {"tests": 30, "failures": 0, "errors": 0},
+  "classification": {
+    "old_model_fixture_or_assertion": 7,
+    "missing_or_historical_external_fixture": 1,
+    "new_code_defects": 0
+  },
+  "optimum_assertions": [
+    {"test": "test_public_ipps_kim_problem01_parses_and_solves", "observed": "FEASIBLE", "expected": "OPTIMAL", "action": "not changed"},
+    {"test": "test_kim_shared_model_preserves_base_domain_and_changes_counts", "observed": "FEASIBLE", "expected": "OPTIMAL", "action": "not changed"}
+  ],
+  "input_restore": {"phase6_instances": 8, "phase6_initial_solutions": 40, "phase5_public_fixture": true}
+}

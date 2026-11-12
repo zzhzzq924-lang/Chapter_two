@@ -152,7 +152,7 @@ class ProcessKGRouteTests(unittest.TestCase):
                 for row in result.excluded)
         )
 
-    def test_k5_partial_order_allows_parallel_operations(self) -> None:
+    def test_k5_partial_order_preserves_precedence_without_workpiece_overlap(self) -> None:
         rules = synthetic_process_rules()
         job = JobDemand(
             1,
@@ -194,9 +194,9 @@ class ProcessKGRouteTests(unittest.TestCase):
         flat_start = outcome.solution.starts[
             (1, route.route_id, operation_index[flat_rough])
         ]
-        self.assertEqual(slot_start, 2)
-        self.assertEqual(flat_start, 2)
-        self.assertEqual(outcome.makespan, 5)
+        self.assertNotEqual(slot_start, flat_start)
+        self.assertGreaterEqual(abs(slot_start - flat_start), 3)
+        self.assertEqual(outcome.makespan, 8)
 
     def test_k6_equivalent_topological_orders_are_deduplicated(self) -> None:
         rules = synthetic_process_rules()

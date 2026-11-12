@@ -1,0 +1,17 @@
+{
+  "algorithm": "Random-ALNS",
+  "cases": [
+    [
+      "KG_MED_M01",
+      101
+    ],
+    [
+      "KG_MED_M02",
+      104
+    ]
+  ],
+  "time_limit_s": 20.0,
+  "repair_time_limit_s": 2.0,
+  "workers": 1,
+  "source_initial_solutions": "work\\job_nooverlap_v2_pilot_v1\\solutions.json"
+}

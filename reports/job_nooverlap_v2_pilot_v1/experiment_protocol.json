@@ -1,0 +1,41 @@
+{
+  "schema": "JOB_NONOVERLAP_V2_PILOT/1",
+  "cases": [
+    {
+      "instance_id": "KG_MED_M01",
+      "seed": 101,
+      "instance_semantic_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "graph_file_sha256": "6c79b9b11e4063098453ef8bb18a1ae9ae0d6fecbfaca36c192629a59fc32743",
+      "initial_solution_sha256": "6dc431eb7cb52303a56decd26a78e9d0b0259ed2ba2d256439c5d99919582411",
+      "initial_generation_time_s": 20.03313289998914,
+      "initial_cmax": 57,
+      "initial_recovery_count": 3
+    },
+    {
+      "instance_id": "KG_MED_M02",
+      "seed": 104,
+      "instance_semantic_hash": "2b1dcaed9eb8f3fb0c45cf5e033125fbd17b3fb5cd97979056b15fc3c434df8b",
+      "instance_file_sha256": "2a10dfa140b8b13ddaaeec3007157a395e731c3e6ad32973cc4fe16d4d2a7a84",
+      "graph_file_sha256": "00b58f448956917eb37af72db41688796641e8c9e718094c17c049526bf55355",
+      "initial_solution_sha256": "09a58b0400fd45d4ec326ea34fb98bb9c98cbd0ba8dd09cea3ff93cc726eb87e",
+      "initial_generation_time_s": 20.02575239998987,
+      "initial_cmax": 47,
+      "initial_recovery_count": 3
+    }
+  ],
+  "algorithms": [
+    "CDR2",
+    "CDR3",
+    "CDR4",
+    "CP-SAT",
+    "KG-ALNS-B2",
+    "GA",
+    "VNS"
+  ],
+  "cp_sat_time_limit_s": 20.0,
+  "alns_time_limit_s": 20.0,
+  "ga_vns_time_limit_s": 10.0,
+  "repair_time_limit_s": 2.0,
+  "workers": 1
+}

@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "instance_id": "KG_MED_M01",
+      "seed": 101,
+      "algorithm": "Random-ALNS",
+      "status": "COMPLETED",
+      "solver_time_s": 20.028029000008246,
+      "iterations": 12,
+      "best_updates": 5,
+      "cmax": 49,
+      "recovery_count": 3,
+      "validation_ok": true,
+      "budget_ok": true,
+      "violations": "[]",
+      "initial_solution_sha256": "6dc431eb7cb52303a56decd26a78e9d0b0259ed2ba2d256439c5d99919582411",
+      "instance_file_sha256": "7c0d883550966ee77a45c2bf26f23c6a5dc47073ad424f8de034d056f773c0ca",
+      "instance_hash": "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+      "candidate_total": 12
+    },
+    {
+      "instance_id": "KG_MED_M02",
+      "seed": 104,
+      "algorithm": "Random-ALNS",
+      "status": "COMPLETED",
+      "solver_time_s": 20.027197300019907,
+      "iterations": 26,
+      "best_updates": 8,
+      "cmax": 36,
+      "recovery_count": 2,
+      "validation_ok": true,
+      "budget_ok": true,
+      "violations": "[]",
+      "initial_solution_sha256": "09a58b0400fd45d4ec326ea34fb98bb9c98cbd0ba8dd09cea3ff93cc726eb87e",
+      "instance_file_sha256": "2a10dfa140b8b13ddaaeec3007157a395e731c3e6ad32973cc4fe16d4d2a7a84",
+      "instance_hash": "2b1dcaed9eb8f3fb0c45cf5e033125fbd17b3fb5cd97979056b15fc3c434df8b",
+      "candidate_total": 26
+    }
+  ],
+  "all_valid": true
+}
