@@ -19,8 +19,8 @@ def _run(state,alg,limit):
     return out
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--output',required=True); ap.add_argument('--pilot',action='store_true'); ap.add_argument('--formal',action='store_true'); ap.add_argument('--worker-index',type=int,default=0); ap.add_argument('--worker-count',type=int,default=1); args=ap.parse_args(); root=Path(args.output); root.mkdir(parents=True,exist_ok=False)
-    cases=[('KG_MED_M02',101),('KG_MED_M06',103),('KG_MED_M08',105)] if args.pilot else list(ALL_CASES)
+    ap=argparse.ArgumentParser(); ap.add_argument('--output',required=True); ap.add_argument('--pilot',action='store_true'); ap.add_argument('--diagnostic',action='store_true'); ap.add_argument('--formal',action='store_true'); ap.add_argument('--worker-index',type=int,default=0); ap.add_argument('--worker-count',type=int,default=1); args=ap.parse_args(); root=Path(args.output); root.mkdir(parents=True,exist_ok=False)
+    cases=[('KG_MED_M02',101),('KG_MED_M06',103),('KG_MED_M08',105)] if args.pilot else ([('KG_MED_M02',101),('KG_MED_M04',102),('KG_MED_M06',103),('KG_MED_M08',105)] if args.diagnostic else list(ALL_CASES))
     limit=20.0 if args.pilot else 180.0; rows=[]
     if args.formal and args.worker_count>1:
         cases=[case for idx,case in enumerate(cases) if idx % args.worker_count == args.worker_index]

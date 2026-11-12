@@ -1,7 +1,7 @@
 import unittest
 import random
 from j_rqs.ga_scheduler import GAConfig
-from j_rqs.metaheuristic_decoder import random_individual, decode, signature
+from j_rqs.metaheuristic_decoder import random_individual, decode, signature, encode_solution
 from j_rqs.phase5_generator import load_instance
 from j_rqs.phase5_experiments import load_shared_initial
 from j_rqs.kg_alns_b2_random_cpsat_40cases import INPUT_ROOT
@@ -28,10 +28,19 @@ class GAVNSTests(unittest.TestCase):
         self.assertEqual(GAConfig().crossover_probability,0.8)
 
     def test_reencode_preserves_solution_semantics(self):
-        ind=random_individual(self.bundle.instance,random.Random(3),self.initial)
+        ind=encode_solution(self.bundle.instance,self.initial)
         sol=decode(self.bundle.instance,ind)
         self.assertIsNotNone(sol)
         self.assertFalse(validate_recovery_solution(self.bundle.instance,sol))
+        self.assertEqual(sol.route_of_job,self.initial.route_of_job)
+        self.assertEqual(sol.assignment,self.initial.assignment)
+        self.assertEqual(sol.recovered,self.initial.recovered)
+        self.assertEqual((sol.reported_makespan,sol.reported_recovery_count),(self.initial.reported_makespan,self.initial.reported_recovery_count))
+
+    def test_ga_elite_encoder_keeps_reference(self):
+        ind=encode_solution(self.bundle.instance,self.initial)
+        self.assertIsNotNone(ind.reference_solution)
+        self.assertEqual(decode(self.bundle.instance,ind),self.initial)
 
     def test_n2_and_n4_are_distinct_operations(self):
         ind=random_individual(self.bundle.instance,random.Random(4),self.initial)
