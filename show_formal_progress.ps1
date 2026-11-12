@@ -13,7 +13,7 @@ $rows = @(Get-Content -LiteralPath $runs | Where-Object { $_.Trim() } | ForEach-
 $valid = @($rows | Where-Object { $_.validation_ok -eq $true -and $_.budget_ok -eq $true }).Count
 $unique = @($rows.run_id | Sort-Object -Unique).Count
 $byAlgorithm = $rows | Group-Object algorithm | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Count)" }
-Write-Output ("completed={0} unique={1} valid={2} total=184" -f $rows.Count, $unique, $valid)
+Write-Output ("completed={0} unique={1} valid={2} remaining={3} total=184" -f $rows.Count, $unique, $valid, (184 - $unique))
 Write-Output ($byAlgorithm -join " ")
 $state = Join-Path $ProjectRoot (Join-Path $Output "runner_state.json")
 if (Test-Path $state) { Get-Content $state }
