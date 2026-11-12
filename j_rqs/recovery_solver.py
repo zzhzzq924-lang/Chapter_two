@@ -199,6 +199,9 @@ def solve_recovery_instance(
     interval_by_machine: dict[int, list] = {
         machine.machine_id: [] for machine in instance.machines
     }
+    interval_by_job: dict[int, list] = {
+        job.job_id: [] for job in instance.jobs
+    }
     recovery_users: dict[tuple[str, int], list[cp_model.IntVar]] = {}
 
     for job in instance.jobs:
@@ -250,13 +253,13 @@ def solve_recovery_instance(
                     )
                     x[key][int(machine_id)] = assign
                     weighted_duration.append(int(processing_time) * assign)
-                    interval_by_machine[int(machine_id)].append(
-                        model.NewOptionalFixedSizeIntervalVar(
-                            start[key], int(processing_time), assign,
-                            f"iv_j{job.job_id}_{route.route_id}_"
-                            f"o{operation.index}_m{machine_id}",
-                        )
+                    interval = model.NewOptionalFixedSizeIntervalVar(
+                        start[key], int(processing_time), assign,
+                        f"iv_j{job.job_id}_{route.route_id}_"
+                        f"o{operation.index}_m{machine_id}",
                     )
+                    interval_by_machine[int(machine_id)].append(interval)
+                    interval_by_job[job.job_id].append(interval)
                     if instance.is_currently_qualified(
                             operation.category_id, int(machine_id)):
                         pass  # a = 1: no recovery needed
@@ -335,6 +338,14 @@ def solve_recovery_instance(
                 )
 
     for machine_id, intervals in interval_by_machine.items():
+        if intervals:
+            model.AddNoOverlap(intervals)
+
+    # A physical workpiece cannot be processed by two of its operations at
+    # the same time, even when the route only specifies a partial order and
+    # the operations use different machines.  Optional intervals ensure that
+    # non-selected routes do not constrain the chosen route.
+    for job_id, intervals in interval_by_job.items():
         if intervals:
             model.AddNoOverlap(intervals)
 

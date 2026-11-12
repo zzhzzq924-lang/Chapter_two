@@ -66,6 +66,7 @@ class _ScheduleState:
     recovered: set[Pair]
     machine_load: dict[int, int]
     machine_intervals: dict[int, list[tuple[int, int, OperationKey]]]
+    job_intervals: dict[int, list[tuple[int, int, OperationKey]]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -333,12 +334,15 @@ class _CDRBuilder:
         operation: RecoveryOperation,
         state: _ScheduleState,
         predecessor_ready: int,
+        job_id: int,
     ) -> list[int]:
         candidates = self._legal_machines(operation, state.recovered)
 
         def start(machine_id: int) -> int:
+            occupied = list(state.machine_intervals[machine_id])
+            occupied.extend(state.job_intervals.get(job_id, ()))
             return self._earliest_feasible_start(
-                state.machine_intervals[machine_id], predecessor_ready,
+                occupied, predecessor_ready,
                 operation.processing_time(machine_id),
             )
 
@@ -368,6 +372,7 @@ class _CDRBuilder:
             scheduled=set(), assignment={}, starts={}, ends={}, recovered=set(),
             machine_load={machine.machine_id: 0 for machine in self.instance.machines},
             machine_intervals={machine.machine_id: [] for machine in self.instance.machines},
+            job_intervals={job.job_id: [] for job in self.instance.jobs},
         )
         schedule_nodes = 0
         backtracks = 0
@@ -400,14 +405,15 @@ class _CDRBuilder:
             })
             operation_log_index = len(operation_decisions) - 1
             for machine_id in self._machine_order(
-                operation, state, predecessor_ready
+                operation, state, predecessor_ready, key[0]
             ):
                 status, pair = self._pair_for(operation, machine_id)
                 if status is QualificationStatus.UNAVAILABLE:
                     continue
                 old_recovered = set(state.recovered)
                 start = self._earliest_feasible_start(
-                    state.machine_intervals[machine_id], predecessor_ready,
+                    list(state.machine_intervals[machine_id])
+                    + list(state.job_intervals.get(key[0], ())), predecessor_ready,
                     operation.processing_time(machine_id),
                 )
                 end = start + operation.processing_time(machine_id)
@@ -419,6 +425,8 @@ class _CDRBuilder:
                 state.machine_load[machine_id] += operation.processing_time(machine_id)
                 state.machine_intervals[machine_id].append(interval)
                 state.machine_intervals[machine_id].sort()
+                state.job_intervals[key[0]].append(interval)
+                state.job_intervals[key[0]].sort()
                 if status is QualificationStatus.RECOVERABLE:
                     state.recovered.add(pair)
                 machine_decisions.append({
@@ -440,6 +448,7 @@ class _CDRBuilder:
                 state.recovered.update(old_recovered)
                 state.machine_load[machine_id] -= operation.processing_time(machine_id)
                 state.machine_intervals[machine_id].remove(interval)
+                state.job_intervals[key[0]].remove(interval)
                 del machine_decisions[machine_log_index:]
             del operation_decisions[operation_log_index:]
             return False

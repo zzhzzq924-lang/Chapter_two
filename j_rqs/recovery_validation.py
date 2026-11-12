@@ -207,6 +207,26 @@ def validate_recovery_solution(
                     f"at {solution.starts[cur_key]}",
                 )
 
+    # A physical workpiece cannot be processed by two operations at once,
+    # independently of whether the route DAG orders those operations.
+    by_job: dict[int, list[tuple[int, int, OperationKey, int]]] = {}
+    for key, machine_id in solution.assignment.items():
+        job_id, _, _ = key
+        by_job.setdefault(job_id, []).append(
+            (int(solution.starts[key]), end_at[key], key, int(machine_id))
+        )
+    for job_id, intervals in sorted(by_job.items()):
+        ordered = sorted(intervals)
+        for left, right in zip(ordered, ordered[1:]):
+            if left[1] > right[0]:
+                add(
+                    "JOB_OPERATION_OVERLAP",
+                    f"job_id={job_id}, route_id={left[2][1]}, "
+                    f"O{left[2][2]}/M{left[3]} [{left[0]},{left[1]}) and "
+                    f"O{right[2][2]}/M{right[3]} "
+                    f"[{right[0]},{right[1]}) overlap",
+                )
+
     by_machine: dict[int, list[tuple[int, int, OperationKey]]] = {}
     for key, machine_id in solution.assignment.items():
         by_machine.setdefault(int(machine_id), []).append(
