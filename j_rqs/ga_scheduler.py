@@ -31,7 +31,12 @@ def _mutate(ind, instance, rng, cfg):
         if rng.random() < cfg.machine_mutation_probability:
             m = list(machines); rng.shuffle(m); ind.machine_gene[key] = tuple(m); n += 1
         if rng.random() < cfg.qualification_mutation_probability:
-            m = list(ind.machine_gene[key]); rng.shuffle(m); ind.machine_gene[key] = tuple(m); n += 1
+            op=instance.job(key[0]).route(key[1]).operation(key[2]); m=list(ind.machine_gene[key])
+            qualified=[x for x in m if instance.is_currently_qualified(op.category_id,x)]
+            recoverable=[x for x in m if instance.is_recoverable(op.category_id,x)]
+            target=(recoverable or qualified)
+            if target:
+                chosen=rng.choice(target); m.remove(chosen); m.insert(0,chosen); ind.machine_gene[key]=tuple(m); n += 1
     for key in ind.priority_gene:
         if rng.random() < cfg.priority_mutation_probability:
             ind.priority_gene[key] = rng.random(); n += 1
@@ -50,12 +55,13 @@ def _cross(a, b, instance, rng):
 def run_ga(instance: RecoveryInstance, initial_solution: RecoverySolution, config: GAConfig) -> dict:
     rng = random.Random(config.seed); started = time.perf_counter(); trace=[]
     population=[random_individual(instance,rng,initial_solution)] + [random_individual(instance,rng) for _ in range(config.population_size-1)]
-    best=initial_solution; best_key=_key(instance,best); generations=0; crossovers=mutations=updates=0; decoded=set(); feasible=0
+    best=initial_solution; best_key=_key(instance,best); generations=0; crossovers=mutations=updates=0; decoded=set(); feasible=0; candidate_total=0
     while time.perf_counter()-started < config.time_limit_s:
         scored=[]
         for ind in population:
             if time.perf_counter()-started >= config.time_limit_s: break
             sol=decode(instance,ind)
+            candidate_total += 1
             if sol is None: continue
             issues=validate_recovery_solution(instance,sol)
             if issues: continue
@@ -70,4 +76,4 @@ def run_ga(instance: RecoveryInstance, initial_solution: RecoverySolution, confi
             a,b=select(),select(); child=_cross(a,b,instance,rng) if rng.random()<config.crossover_probability else a.clone(); crossovers += 1; mutations += _mutate(child,instance,rng,config); new.append(child)
         population=new; generations += 1
     elapsed=time.perf_counter()-started
-    return {"status":"FEASIBLE" if best else "NO_SOLUTION","solution":best,"elapsed_s":elapsed,"iterations":generations,"generations":generations,"crossover_count":crossovers,"mutation_count":mutations,"feasible_offspring":feasible,"feasible_offspring_rate":(feasible/(generations*config.population_size) if generations else 0.0),"unique_genotypes":len({signature(decode(instance,i)) for i in population if decode(instance,i)}),"unique_decoded_solutions":len(decoded),"best_updates":updates,"trace":trace,"config":config.__dict__}
+    return {"status":"FEASIBLE" if best else "NO_SOLUTION","solution":best,"elapsed_s":elapsed,"iterations":generations,"generations":generations,"crossover_count":crossovers,"mutation_count":mutations,"candidate_total":candidate_total,"feasible_offspring":feasible,"feasible_offspring_rate":(feasible/candidate_total if candidate_total else 0.0),"unique_genotypes":len({signature(decode(instance,i)) for i in population if decode(instance,i)}),"unique_decoded_solutions":len(decoded),"best_updates":updates,"trace":trace,"config":config.__dict__}

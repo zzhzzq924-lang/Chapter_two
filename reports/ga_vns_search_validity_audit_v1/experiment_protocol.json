@@ -1,0 +1,9 @@
+{
+  "schema": "GAVNSSearchValidityAudit/v1",
+  "cases": [["KG_MED_M02", 101], ["KG_MED_M06", 103], ["KG_MED_M08", 105]],
+  "algorithms": ["GA", "VNS"],
+  "time_limit_s": 20.0,
+  "workers": 1,
+  "historical_reference": "PR #22; not overwritten",
+  "formal_80_case_run": false
+}

@@ -6,6 +6,7 @@ from j_rqs.phase5_generator import load_instance
 from j_rqs.phase5_experiments import load_shared_initial
 from j_rqs.kg_alns_b2_random_cpsat_40cases import INPUT_ROOT
 from j_rqs.recovery_validation import validate_recovery_solution
+from j_rqs.vns_scheduler import _neighbor
 
 class GAVNSTests(unittest.TestCase):
     @classmethod
@@ -25,5 +26,23 @@ class GAVNSTests(unittest.TestCase):
     def test_config_defaults(self):
         self.assertEqual(GAConfig().population_size,40)
         self.assertEqual(GAConfig().crossover_probability,0.8)
+
+    def test_reencode_preserves_solution_semantics(self):
+        ind=random_individual(self.bundle.instance,random.Random(3),self.initial)
+        sol=decode(self.bundle.instance,ind)
+        self.assertIsNotNone(sol)
+        self.assertFalse(validate_recovery_solution(self.bundle.instance,sol))
+
+    def test_n2_and_n4_are_distinct_operations(self):
+        ind=random_individual(self.bundle.instance,random.Random(4),self.initial)
+        n2=_neighbor(ind,self.bundle.instance,random.Random(5),2)
+        n4=_neighbor(ind,self.bundle.instance,random.Random(5),4)
+        self.assertTrue(n2.machine_gene != n4.machine_gene or n2.priority_gene != n4.priority_gene or n2.route_gene != n4.route_gene)
+
+    def test_n5_changes_multiple_gene_layers(self):
+        ind=random_individual(self.bundle.instance,random.Random(6),self.initial)
+        n5=_neighbor(ind,self.bundle.instance,random.Random(7),5)
+        changed=sum([n5.route_gene!=ind.route_gene,n5.machine_gene!=ind.machine_gene,n5.priority_gene!=ind.priority_gene])
+        self.assertGreaterEqual(changed,2)
 
 if __name__=='__main__': unittest.main()

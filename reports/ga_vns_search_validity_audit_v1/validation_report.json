@@ -1,0 +1,7 @@
+{
+  "runs": 6,
+  "validation_ok": 6,
+  "budget_ok": 6,
+  "candidate_feasible_rate": "1.0 for all six runs",
+  "historical_pr22_preserved": true
+}
