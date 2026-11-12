@@ -22,9 +22,14 @@ $state | ConvertTo-Json | Set-Content -LiteralPath $statePath -Encoding UTF8
 try {
     & python -B -m j_rqs.job_nooverlap_formal_7algorithms --output $Output 2>&1 | Tee-Object -FilePath $logPath -Append
     $exitCode = $LASTEXITCODE
+    if ($exitCode -eq 0) {
+        & python -B -m j_rqs.job_nooverlap_formal_acceptance --project-root $ProjectRoot --output $Output 2>&1 | Tee-Object -FilePath (Join-Path $outPath "acceptance.log") -Append
+        $acceptanceCode = $LASTEXITCODE
+        if ($acceptanceCode -ne 0) { $exitCode = $acceptanceCode }
+    }
     $state.finished_at = (Get-Date).ToString("o")
     $state.exit_code = $exitCode
-    $state.status = if ($exitCode -eq 0) { "COMPLETED" } else { "FAILED" }
+    $state.status = if ($exitCode -eq 0) { "COMPLETED" } else { "FAILED_OR_ACCEPTANCE_INCOMPLETE" }
     $state | ConvertTo-Json | Set-Content -LiteralPath $statePath -Encoding UTF8
     exit $exitCode
 }
