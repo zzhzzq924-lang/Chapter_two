@@ -18,6 +18,7 @@ from .phase5_generator import instance_hash, load_instance
 from .process_knowledge_graph import ProcessKnowledgeGraph
 from .recovery_solver import RecoveryScenario, RecoverySolverConfig, solve_recovery_instance
 from .recovery_validation import recompute_recovery_metrics, validate_recovery_solution
+from .recovery_model import RecoverySolution
 from .vns_scheduler import run_vns
 
 INPUT = Path("work/phase6_medium_benchmark_v1")
@@ -39,8 +40,59 @@ def atomic_json(path: Path, payload: Any) -> None:
     finally:
         if os.path.exists(name): os.unlink(name)
 
-def key(instance_id: str, seed: int, algorithm: str) -> str:
+def key(instance_id: str, seed: int | None, algorithm: str) -> str:
+    if algorithm in CDR:
+        return f"{instance_id}|deterministic|{algorithm}"
     return f"{instance_id}|seed{seed}|{algorithm}"
+
+def solution_from_signature(row: dict[str, Any]) -> RecoverySolution | None:
+    sig = row.get("signature")
+    if not sig or len(sig) != 4:
+        return None
+    routes = {int(k): v for k, v in sig[0]}
+    assignment = {tuple(k): int(v) for k, v in sig[1]}
+    starts = {tuple(k): int(v) for k, v in sig[2]}
+    recovered = frozenset(tuple(x) for x in sig[3])
+    return RecoverySolution(routes, recovered, assignment, starts,
+                            int(row["cmax"]), int(row["recovery_count"]),
+                            "formal_record_reconstruction")
+
+def load_and_normalize_rows(root: Path) -> dict[str, dict[str, Any]]:
+    path = root / "runs.jsonl"
+    if not path.exists():
+        return {}
+    raw = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    cdr_groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    kept: dict[str, dict[str, Any]] = {}
+    for row in raw:
+        if row.get("algorithm") in CDR:
+            cdr_groups.setdefault((row["instance_id"], row["algorithm"]), []).append(row)
+        else:
+            kept[row["run_id"]] = row
+    duplicates = {f"{i}|{a}": [r["run_id"] for r in rs] for (i, a), rs in cdr_groups.items() if len(rs) > 1}
+    if duplicates:
+        backup = root / "runs_pre_cdr_dedupe.jsonl"
+        if not backup.exists():
+            backup.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        manifest = {"duplicates": duplicates, "policy": "retain first validated deterministic row per instance/operator", "backup": backup.name}
+        atomic_json(root / "cdr_dedupe_manifest.json", manifest)
+    for (instance_id, algorithm), rows in cdr_groups.items():
+        row = dict(rows[0]); row["run_id"] = key(instance_id, None, algorithm); row["seed"] = None; row["deterministic"] = True
+        kept[row["run_id"]] = row
+    if duplicates:
+        ordered = sorted(kept.values(), key=lambda r: r["run_id"])
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in ordered), encoding="utf-8")
+    return kept
+
+def ensure_solution_artifacts(root: Path, rows: dict[str, dict[str, Any]]) -> None:
+    sol_dir = root / "solutions"; sol_dir.mkdir(parents=True, exist_ok=True)
+    for run_id, row in rows.items():
+        target = sol_dir / f"{run_id.replace('|', '_')}.json"
+        if target.exists() or row.get("algorithm") in CDR and row.get("signature") is None:
+            continue
+        sol = solution_from_signature(row)
+        if sol is not None:
+            atomic_json(target, {"run_id": run_id, "source": "reconstructed_from_record_signature", "solution": solution_to_dict(sol)})
 
 def validate(instance, solution):
     issues = validate_recovery_solution(instance, solution) if solution else ("MISSING_SOLUTION",)
@@ -132,11 +184,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(); parser.add_argument("--output", default="work/job_nooverlap_v2_formal_7algorithms"); parser.add_argument("--initial-only", action="store_true")
     args = parser.parse_args(); root = Path(args.output); root.mkdir(parents=True, exist_ok=True)
     rows_path = root / "runs.jsonl"; initial_dir = root / "initial_solutions"; trace_dir = root / "traces"; initial_dir.mkdir(exist_ok=True); trace_dir.mkdir(exist_ok=True)
-    existing = {}
-    if rows_path.exists():
-        for line in rows_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line); existing[row["run_id"]] = row
+    existing = load_and_normalize_rows(root)
+    ensure_solution_artifacts(root, existing)
     protocol = {"schema": "JOB_NONOVERLAP_FORMAL_7ALG/1", "git_head": "5bd34d6b2dc25543a9cd0a50fac426c76b2e96fb", "python": sys.version, "platform": platform.platform(), "instances": INSTANCES, "seeds": SEEDS, "algorithms": [*CDR, *OPTIMIZERS], "initial_time_limit_s": 20.0, "formal_time_limit_s": 180.0, "repair_time_limit_s": 2.0, "workers": 1}
     atomic_json(root / "experiment_protocol.json", protocol)
     initial_cache = {}
@@ -159,10 +208,24 @@ def main() -> None:
             initial_cache[ikey] = (initial, graph, initial_meta)
     if args.initial_only:
         print(json.dumps({"initial_solutions": len(initial_cache)}, ensure_ascii=False)); return
+    # CDR2/3/4 are deterministic: one run per instance, independent of seed.
+    for instance_id in INSTANCES:
+        initial, graph, meta = initial_cache[f"{instance_id}|seed{SEEDS[0]}"]
+        for algorithm in CDR:
+            run_id = key(instance_id, None, algorithm)
+            if run_id in existing: continue
+            started = time.perf_counter(); out = construct_cdr(meta["instance"], algorithm)
+            solution = out.solution
+            details = {"status": out.status, "search_time_s": time.perf_counter() - started, "backtracks": out.backtracks}
+            row = make_row(instance_id, None, algorithm, meta, solution, details); row["run_id"] = run_id; row["seed"] = None; row["deterministic"] = True
+            with rows_path.open("a", encoding="utf-8") as handle: handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+            atomic_json(root / "traces" / f"{run_id.replace('|', '_')}.json", {"algorithm": algorithm, "trace": [], "weight_history": [], "operator_stats": {}, "final_weights": {}})
+            atomic_json(root / "solutions" / f"{run_id.replace('|', '_')}.json", {"run_id": run_id, "source": "fresh_deterministic_run", "solution": solution_to_dict(solution) if solution else None})
+            existing[run_id] = row
     for cache_key, (initial, graph, meta) in initial_cache.items():
         instance_id, seed_text = cache_key.split("|seed", 1)
         seed = int(seed_text)
-        for algorithm in [*CDR, *OPTIMIZERS]:
+        for algorithm in OPTIMIZERS:
             run_id = key(instance_id, seed, algorithm)
             if run_id in existing: continue
             started = time.perf_counter()
@@ -173,6 +236,7 @@ def main() -> None:
             row = make_row(instance_id, seed, algorithm, meta, solution, details)
             with rows_path.open("a", encoding="utf-8") as handle: handle.write(json.dumps(row, ensure_ascii=False) + "\n")
             atomic_json(trace_dir / f"{run_id.replace('|', '_')}.json", {"algorithm": algorithm, "trace": details.get("trace", []), "weight_history": details.get("weight_history", []), "operator_stats": details.get("operator_stats", {}), "final_weights": details.get("final_weights", {})})
+            atomic_json(root / "solutions" / f"{run_id.replace('|', '_')}.json", {"run_id": run_id, "source": "fresh_formal_run", "solution": solution_to_dict(solution) if solution else None})
             existing[run_id] = row
     print(json.dumps({"records": len(existing), "output": str(root)}, ensure_ascii=False))
 
