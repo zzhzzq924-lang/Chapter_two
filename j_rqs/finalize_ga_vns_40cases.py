@@ -55,6 +55,8 @@ def main():
             for entry in trace:
                 if float(entry.get('time_s',0.0))>p: break
                 cmax=entry.get('cmax',cmax); rec=entry.get('recovery_count',rec); last_t=float(entry.get('time_s',last_t)); source='trace_best_so_far'
+            if cmax is None and r.get('initial_cmax') not in (None, ''):
+                cmax=r.get('initial_cmax'); rec=r.get('initial_recovery_count'); source='initial_solution_best_so_far'
             cps.append({'instance_id':r['instance_id'],'seed':r['seed'],'algorithm':r['algorithm'],'checkpoint_s':p,'cmax':cmax,'recovery_count':rec,'source':source})
     with (root/'convergence_checkpoints.csv').open('w',encoding='utf-8',newline='') as h:
         w=csv.DictWriter(h,fieldnames=list(cps[0])); w.writeheader(); w.writerows(cps)
