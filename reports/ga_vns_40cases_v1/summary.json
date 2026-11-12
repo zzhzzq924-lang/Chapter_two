@@ -1,0 +1,24 @@
+{
+  "run_count": 80,
+  "by_algorithm": {
+    "GA": {
+      "runs": 40,
+      "valid": 40,
+      "mean_cmax": 54.95,
+      "mean_recovery_count": 3,
+      "mean_elapsed_s": 180.0021504225042
+    },
+    "VNS": {
+      "runs": 40,
+      "valid": 40,
+      "mean_cmax": 54.475,
+      "mean_recovery_count": 2.85,
+      "mean_elapsed_s": 180.00263240000203
+    }
+  },
+  "GA_vs_VNS": {
+    "A_WIN": 1,
+    "B_WIN": 13,
+    "TIE": 26
+  }
+}
