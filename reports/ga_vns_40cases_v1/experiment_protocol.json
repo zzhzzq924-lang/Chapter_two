@@ -1,0 +1,12 @@
+{
+  "schema": "GAVNS40/v1",
+  "git_baseline": "cbe95b4575d7875114a2c1baf08e70f5c77b852f",
+  "algorithms": [
+    "GA",
+    "VNS"
+  ],
+  "run_count": 80,
+  "time_limit_s": 180.0,
+  "workers": 1,
+  "source_initials": "work/phase6_medium_benchmark_v1"
+}
