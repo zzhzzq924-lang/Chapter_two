@@ -7,8 +7,14 @@ from .recovery_validation import validate_recovery_solution
 def main():
     root=Path('work/ga_vns_40cases_v1'); root.mkdir(exist_ok=True)
     rows=[]
+    raw_by_key={}
     for p in sorted(Path('work').glob('ga_vns_40cases_v1_w*/results.csv')):
         rows.extend(csv.DictReader(p.open(encoding='utf-8')))
+        rawp=p.parent/'raw_runs.jsonl'
+        if rawp.exists():
+            for line in rawp.read_text(encoding='utf-8').splitlines():
+                if line.strip():
+                    rr=json.loads(line); raw_by_key[(rr['instance_id'],int(rr['seed']),rr['algorithm'])]=rr
     if len(rows)!=80: raise RuntimeError(f'expected 80, got {len(rows)}')
     keys=[(r['instance_id'],int(r['seed']),r['algorithm']) for r in rows]
     if len(set(keys))!=80: raise RuntimeError('duplicate run keys')
@@ -42,7 +48,14 @@ def main():
         w=csv.DictWriter(h,fieldnames=list(ist[0])); w.writeheader(); w.writerows(ist)
     cps=[]
     for r in rows:
-        for p in (60,120,180): cps.append({'instance_id':r['instance_id'],'seed':r['seed'],'algorithm':r['algorithm'],'checkpoint_s':p,'cmax':None,'recovery_count':None,'source':'N/A_TRACE_NOT_EXPORTED'})
+        rr=raw_by_key.get((r['instance_id'],int(r['seed']),r['algorithm']),{})
+        trace=rr.get('trace') or []
+        for p in (60,120,180):
+            cmax=rec=None; source='N/A_TRACE_NOT_EXPORTED'; last_t=0.0
+            for entry in trace:
+                if float(entry.get('time_s',0.0))>p: break
+                cmax=entry.get('cmax',cmax); rec=entry.get('recovery_count',rec); last_t=float(entry.get('time_s',last_t)); source='trace_best_so_far'
+            cps.append({'instance_id':r['instance_id'],'seed':r['seed'],'algorithm':r['algorithm'],'checkpoint_s':p,'cmax':cmax,'recovery_count':rec,'source':source})
     with (root/'convergence_checkpoints.csv').open('w',encoding='utf-8',newline='') as h:
         w=csv.DictWriter(h,fieldnames=list(cps[0])); w.writeheader(); w.writerows(cps)
     stats={}
