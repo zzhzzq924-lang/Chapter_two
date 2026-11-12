@@ -23,7 +23,7 @@ def _key(instance, sol):
     return (sol.reported_makespan, sol.reported_recovery_count)
 
 def _mutate(ind, instance, rng, cfg):
-    ind.reference_solution = None
+    ind.start_gene = None
     n = 0
     for j in ind.route_gene:
         if rng.random() < cfg.route_mutation_probability:
@@ -45,7 +45,7 @@ def _mutate(ind, instance, rng, cfg):
 
 def _cross(a, b, instance, rng):
     child = a.clone()
-    child.reference_solution = None
+    child.start_gene = None
     for j in child.route_gene:
         if rng.random() < .5: child.route_gene[j] = b.route_gene[j]
     for k in child.machine_gene:
