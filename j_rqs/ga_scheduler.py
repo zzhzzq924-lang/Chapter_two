@@ -2,7 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 import random, time
-from .metaheuristic_decoder import Individual, decode, random_individual, signature
+from .metaheuristic_decoder import Individual, decode, random_individual, signature, encode_solution
 from .recovery_model import RecoveryInstance, RecoverySolution
 from .recovery_validation import recompute_recovery_metrics, validate_recovery_solution
 
@@ -23,6 +23,7 @@ def _key(instance, sol):
     return (sol.reported_makespan, sol.reported_recovery_count)
 
 def _mutate(ind, instance, rng, cfg):
+    ind.reference_solution = None
     n = 0
     for j in ind.route_gene:
         if rng.random() < cfg.route_mutation_probability:
@@ -44,6 +45,7 @@ def _mutate(ind, instance, rng, cfg):
 
 def _cross(a, b, instance, rng):
     child = a.clone()
+    child.reference_solution = None
     for j in child.route_gene:
         if rng.random() < .5: child.route_gene[j] = b.route_gene[j]
     for k in child.machine_gene:
@@ -55,7 +57,7 @@ def _cross(a, b, instance, rng):
 def run_ga(instance: RecoveryInstance, initial_solution: RecoverySolution, config: GAConfig) -> dict:
     rng = random.Random(config.seed); started = time.perf_counter(); trace=[]
     population=[random_individual(instance,rng,initial_solution)] + [random_individual(instance,rng) for _ in range(config.population_size-1)]
-    best=initial_solution; best_key=_key(instance,best); generations=0; crossovers=mutations=updates=0; decoded=set(); feasible=0; candidate_total=0
+    best=initial_solution; best_key=_key(instance,best); best_individual=encode_solution(instance,initial_solution); generations=0; crossovers=mutations=updates=0; decoded=set(); feasible=0; candidate_total=0
     while time.perf_counter()-started < config.time_limit_s:
         scored=[]
         for ind in population:
@@ -67,9 +69,9 @@ def run_ga(instance: RecoveryInstance, initial_solution: RecoverySolution, confi
             if issues: continue
             feasible += 1; decoded.add(signature(sol)); scored.append(( _key(instance,sol), ind, sol))
             if _key(instance,sol) < best_key:
-                best,best_key=sol,_key(instance,sol); updates+=1; trace.append({"time_s":time.perf_counter()-started,"cmax":best_key[0],"recovery_count":best_key[1],"generation":generations})
+                best,best_key=sol,_key(instance,sol); best_individual=encode_solution(instance,sol); updates+=1; trace.append({"time_s":time.perf_counter()-started,"cmax":best_key[0],"recovery_count":best_key[1],"generation":generations})
         if not scored: break
-        scored.sort(key=lambda x:x[0]); elites=[x[1].clone() for x in scored[:config.elite_count]]
+        scored.sort(key=lambda x:x[0]); elites=[best_individual.clone()]+[x[1].clone() for x in scored[:max(0,config.elite_count-1)]]
         def select(): return min((rng.choice(scored) for _ in range(config.tournament_size)), key=lambda x:x[0])[1]
         new=elites
         while len(new)<config.population_size and time.perf_counter()-started < config.time_limit_s:

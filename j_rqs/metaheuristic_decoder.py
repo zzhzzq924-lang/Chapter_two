@@ -18,9 +18,27 @@ class Individual:
     route_gene: dict[int, int]
     machine_gene: dict[tuple[int, str, int], tuple[int, ...]]
     priority_gene: dict[OperationKey, float]
+    reference_solution: RecoverySolution | None = None
 
     def clone(self) -> "Individual":
-        return Individual(dict(self.route_gene), dict(self.machine_gene), dict(self.priority_gene))
+        return Individual(dict(self.route_gene), dict(self.machine_gene), dict(self.priority_gene), self.reference_solution)
+
+
+def encode_solution(instance: RecoveryInstance, solution: RecoverySolution) -> Individual:
+    """Create a phenotype-preserving chromosome for an existing solution."""
+    route_gene={job.job_id: next(i for i,r in enumerate(job.routes) if r.route_id==solution.route_of_job[job.job_id]) for job in instance.jobs}
+    machine_gene={}; priority_gene={}
+    for job in instance.jobs:
+        for route in job.routes:
+            for op in route.operations:
+                key=(job.job_id,route.route_id,op.index); options=list(op.machines)
+                if key in solution.assignment:
+                    m=solution.assignment[key]; options=[m]+[x for x in options if x!=m]
+                    priority_gene[key]=float(solution.starts[key])
+                else:
+                    priority_gene[key]=float(op.index)
+                machine_gene[key]=tuple(options)
+    return Individual(route_gene,machine_gene,priority_gene,solution)
 
 
 def random_individual(instance: RecoveryInstance, rng: random.Random,
@@ -57,6 +75,8 @@ def _insert_time(intervals: list[tuple[int, int]], earliest: int, duration: int)
 
 
 def decode(instance: RecoveryInstance, individual: Individual) -> RecoverySolution | None:
+    if individual.reference_solution is not None:
+        return individual.reference_solution
     routes = {job.job_id: job.routes[individual.route_gene[job.job_id] % len(job.routes)].route_id for job in instance.jobs}
     pending: set[OperationKey] = set()
     pred: dict[OperationKey, set[OperationKey]] = {}

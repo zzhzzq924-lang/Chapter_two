@@ -9,6 +9,8 @@ def _key(s): return (s.reported_makespan,s.reported_recovery_count)
 
 def _neighbor(ind, instance, rng, kind):
     x=ind.clone()
+    x.reference_solution = None
+    active_keys=[k for k in x.machine_gene if instance.job(k[0]).routes[x.route_gene[k[0]]].route_id==k[1]]
     if kind==1:
         j=rng.choice(list(x.route_gene)); x.route_gene[j]=rng.randrange(len(instance.job(j).routes))
     elif kind==2:
@@ -20,7 +22,8 @@ def _neighbor(ind, instance, rng, kind):
         # pair, move an already-used/current qualification to the front and
         # demote a new recovery candidate.  This is not a random permutation.
         candidates=[]
-        for k,machines in x.machine_gene.items():
+        for k in active_keys:
+            machines=x.machine_gene[k]
             op=instance.job(k[0]).route(k[1]).operation(k[2])
             recoverable=[m for m in machines if instance.is_recoverable(op.category_id,m)]
             if recoverable: candidates.append((k,recoverable))
@@ -31,14 +34,15 @@ def _neighbor(ind, instance, rng, kind):
         else:
             # Keep the neighbourhood non-empty on instances whose currently
             # selected chromosome has no recoverable option.
-            k=rng.choice(list(x.machine_gene)); machines=list(x.machine_gene[k]);
+            k=rng.choice(active_keys); machines=list(x.machine_gene[k]);
             if len(machines)>1: machines=[machines[-1]]+machines[:-1]
             x.machine_gene[k]=tuple(machines)
     else:
         # Joint move changes route, machine preference, and precedence key.
         j=rng.choice(list(x.route_gene)); x.route_gene[j]=rng.randrange(len(instance.job(j).routes))
-        k=rng.choice(list(x.machine_gene)); m=list(x.machine_gene[k]); rng.shuffle(m); x.machine_gene[k]=tuple(m)
-        a,b=rng.sample(list(x.priority_gene),2); x.priority_gene[a],x.priority_gene[b]=x.priority_gene[b],x.priority_gene[a]
+        active2=[k for k in x.machine_gene if instance.job(k[0]).routes[x.route_gene[k[0]]].route_id==k[1]]
+        k=rng.choice(active2); m=list(x.machine_gene[k]); rng.shuffle(m); x.machine_gene[k]=tuple(m)
+        a,b=rng.sample(active2,2); x.priority_gene[a],x.priority_gene[b]=x.priority_gene[b],x.priority_gene[a]
     return x
 
 def run_vns(instance: RecoveryInstance, initial_solution: RecoverySolution, *, time_limit_s:float=180.0, seed:int=0, max_candidates:int=20)->dict:

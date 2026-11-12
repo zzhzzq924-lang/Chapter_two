@@ -1,0 +1,28 @@
+{
+  "schema": "GAVNSFinalDiagnostic/v1",
+  "git_baseline": "7f20fc8326116c24982d1ed704c73c3836088c5d",
+  "cases": [
+    [
+      "KG_MED_M02",
+      101
+    ],
+    [
+      "KG_MED_M04",
+      102
+    ],
+    [
+      "KG_MED_M06",
+      103
+    ],
+    [
+      "KG_MED_M08",
+      105
+    ]
+  ],
+  "algorithms": [
+    "GA",
+    "VNS"
+  ],
+  "time_limit_s": 180.0,
+  "workers": 1
+}
