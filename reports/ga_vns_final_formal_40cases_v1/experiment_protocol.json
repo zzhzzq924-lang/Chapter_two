@@ -1,0 +1,51 @@
+{
+  "schema": "GAVNS_FINAL_FORMAL_40/v1",
+  "code_commit": "c00d31c65948425d76e0534f1ff7667665a5f893",
+  "algorithms": [
+    "GA",
+    "VNS"
+  ],
+  "instances": [
+    "KG_MED_M01",
+    "KG_MED_M02",
+    "KG_MED_M03",
+    "KG_MED_M04",
+    "KG_MED_M05",
+    "KG_MED_M06",
+    "KG_MED_M07",
+    "KG_MED_M08"
+  ],
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "time_limit_s": 180.0,
+  "workers": 1,
+  "repair_solver": "none",
+  "frozen_initial_root": "work/phase6_medium_benchmark_v1",
+  "worker_dirs": [
+    "work\\ga_vns_final_formal_40cases_w10",
+    "work\\ga_vns_final_formal_40cases_w11",
+    "work\\ga_vns_final_formal_40cases_w12",
+    "work\\ga_vns_final_formal_40cases_w13",
+    "work\\ga_vns_final_formal_40cases_w14",
+    "work\\ga_vns_final_formal_40cases_w15",
+    "work\\ga_vns_final_formal_40cases_w16",
+    "work\\ga_vns_final_formal_40cases_w17",
+    "work\\ga_vns_final_formal_40cases_w18",
+    "work\\ga_vns_final_formal_40cases_w19",
+    "work\\ga_vns_final_formal_40cases_w20_0",
+    "work\\ga_vns_final_formal_40cases_w20_1",
+    "work\\ga_vns_final_formal_40cases_w20_2",
+    "work\\ga_vns_final_formal_40cases_w20_3",
+    "work\\ga_vns_final_formal_40cases_w20_4",
+    "work\\ga_vns_final_formal_40cases_w20_5",
+    "work\\ga_vns_final_formal_40cases_w20_6",
+    "work\\ga_vns_final_formal_40cases_w20_7",
+    "work\\ga_vns_final_formal_40cases_w8",
+    "work\\ga_vns_final_formal_40cases_w9"
+  ]
+}

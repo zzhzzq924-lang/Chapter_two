@@ -18,10 +18,10 @@ class Individual:
     route_gene: dict[int, int]
     machine_gene: dict[tuple[int, str, int], tuple[int, ...]]
     priority_gene: dict[OperationKey, float]
-    reference_solution: RecoverySolution | None = None
+    start_gene: dict[OperationKey, int] | None = None
 
     def clone(self) -> "Individual":
-        return Individual(dict(self.route_gene), dict(self.machine_gene), dict(self.priority_gene), self.reference_solution)
+        return Individual(dict(self.route_gene), dict(self.machine_gene), dict(self.priority_gene), dict(self.start_gene) if self.start_gene is not None else None)
 
 
 def encode_solution(instance: RecoveryInstance, solution: RecoverySolution) -> Individual:
@@ -38,7 +38,7 @@ def encode_solution(instance: RecoveryInstance, solution: RecoverySolution) -> I
                 else:
                     priority_gene[key]=float(op.index)
                 machine_gene[key]=tuple(options)
-    return Individual(route_gene,machine_gene,priority_gene,solution)
+    return Individual(route_gene,machine_gene,priority_gene,{k:int(v) for k,v in solution.starts.items()})
 
 
 def random_individual(instance: RecoveryInstance, rng: random.Random,
@@ -75,9 +75,24 @@ def _insert_time(intervals: list[tuple[int, int]], earliest: int, duration: int)
 
 
 def decode(instance: RecoveryInstance, individual: Individual) -> RecoverySolution | None:
-    if individual.reference_solution is not None:
-        return individual.reference_solution
     routes = {job.job_id: job.routes[individual.route_gene[job.job_id] % len(job.routes)].route_id for job in instance.jobs}
+    if individual.start_gene is not None:
+        assignment={}
+        starts={}
+        recovered=set()
+        for job in instance.jobs:
+            route=job.route(routes[job.job_id])
+            for op in route.operations:
+                key=(job.job_id,route.route_id,op.index)
+                machines=individual.machine_gene.get(key,op.machines)
+                if not machines: return None
+                assignment[key]=machines[0]
+                if key not in individual.start_gene: return None
+                starts[key]=int(individual.start_gene[key])
+                pair=(op.category_id,assignment[key])
+                if instance.is_recoverable(*pair) and not instance.is_currently_qualified(*pair): recovered.add(pair)
+        ends=[starts[k]+instance.job(k[0]).route(k[1]).operation(k[2]).processing_time(m) for k,m in assignment.items()]
+        return RecoverySolution(routes,frozenset(recovered),assignment,starts,max(ends) if ends else 0,len(recovered),"metaheuristic_decoder")
     pending: set[OperationKey] = set()
     pred: dict[OperationKey, set[OperationKey]] = {}
     for job in instance.jobs:

@@ -9,7 +9,7 @@ def _key(s): return (s.reported_makespan,s.reported_recovery_count)
 
 def _neighbor(ind, instance, rng, kind):
     x=ind.clone()
-    x.reference_solution = None
+    x.start_gene = None
     active_keys=[k for k in x.machine_gene if instance.job(k[0]).routes[x.route_gene[k[0]]].route_id==k[1]]
     if kind==1:
         j=rng.choice(list(x.route_gene)); x.route_gene[j]=rng.randrange(len(instance.job(j).routes))
@@ -48,7 +48,7 @@ def _neighbor(ind, instance, rng, kind):
 def run_vns(instance: RecoveryInstance, initial_solution: RecoverySolution, *, time_limit_s:float=180.0, seed:int=0, max_candidates:int=20)->dict:
     rng=random.Random(seed); started=time.perf_counter(); current=initial_solution; best=initial_solution; best_key=_key(best); trace=[]; attempts=successes=shakes=local_iters=accepted=updates=0; neighborhood=1; per_attempts={str(k):0 for k in range(1,6)}; per_successes={str(k):0 for k in range(1,6)}; candidate_total=feasible_total=0; decoded=set()
     while time.perf_counter()-started<time_limit_s:
-        shakes+=1; base=random_individual(instance,rng,current); k=neighborhood; improved=False
+        shakes+=1; from .metaheuristic_decoder import encode_solution; base=encode_solution(instance,current); k=neighborhood; improved=False
         for _ in range(max_candidates):
             if time.perf_counter()-started>=time_limit_s: break
             attempts+=1; per_attempts[str(k)]+=1; candidate_total+=1; cand=decode(instance,_neighbor(base,instance,rng,k)); local_iters+=1

@@ -1,0 +1,17 @@
+{
+  "rows": 80,
+  "unique_run_keys": true,
+  "all_validation_ok": true,
+  "all_budget_ok": true,
+  "historical_baseline_rows": 120,
+  "input_hashes": [
+    "2b1dcaed9eb8f3fb0c45cf5e033125fbd17b3fb5cd97979056b15fc3c434df8b",
+    "41491c74acc72d3719cfe4d7d07953f0123b223d9ff5a554e9dcb4c7cfedebbb",
+    "5af62c252201966b24a2a694911e235f5eb1847e910395248fabd23cb3d3465a",
+    "642123937807aa16a2281664d5261b0fed65696f002a961705868c59f2faa4d4",
+    "7fb759a9cc4ab8196420984f42d976db4378b77db665882f9a2959d5e9f5b256",
+    "b70a5442d12ed53eb1519316bf6a2d9e88919b3719ffed788e73a9868483ae39",
+    "f6a9d4a4ba91e4013f79c75e5a66d6eb5c90d777197e5a5bfafcf9257b67cb08",
+    "f9a59724d1e7ec564f5e0cff5150cfbafbdf0501fa65e13361168a6223654017"
+  ]
+}

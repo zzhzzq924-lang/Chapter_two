@@ -1,0 +1,60 @@
+{
+  "run_count": 80,
+  "by_algorithm": {
+    "GA": {
+      "runs": 40,
+      "valid": 40,
+      "mean_cmax": 55,
+      "mean_recovery_count": 3,
+      "mean_elapsed_s": 180.01940863749914,
+      "total_best_updates": 2
+    },
+    "VNS": {
+      "runs": 40,
+      "valid": 40,
+      "mean_cmax": 54.35,
+      "mean_recovery_count": 2.85,
+      "mean_elapsed_s": 180.01237020749832,
+      "total_best_updates": 28
+    }
+  },
+  "historical_baseline_rows": 120,
+  "GA_vs_VNS": {
+    "GA_WIN": 0,
+    "VNS_WIN": 14,
+    "TIE": 26
+  },
+  "historical_comparisons": {
+    "GA_vs_KG-ALNS-B2": {
+      "GA_WIN": 0,
+      "VNS_WIN": 40,
+      "TIE": 0
+    },
+    "VNS_vs_KG-ALNS-B2": {
+      "GA_WIN": 40,
+      "VNS_WIN": 0,
+      "TIE": 0
+    },
+    "GA_vs_Random-ALNS": {
+      "GA_WIN": 0,
+      "VNS_WIN": 40,
+      "TIE": 0
+    },
+    "VNS_vs_Random-ALNS": {
+      "GA_WIN": 40,
+      "VNS_WIN": 0,
+      "TIE": 0
+    },
+    "GA_vs_CP-SAT": {
+      "GA_WIN": 0,
+      "VNS_WIN": 39,
+      "TIE": 1
+    },
+    "VNS_vs_CP-SAT": {
+      "GA_WIN": 39,
+      "VNS_WIN": 0,
+      "TIE": 1
+    }
+  },
+  "code_commit": "c00d31c65948425d76e0534f1ff7667665a5f893"
+}

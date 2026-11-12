@@ -39,8 +39,12 @@ class GAVNSTests(unittest.TestCase):
 
     def test_ga_elite_encoder_keeps_reference(self):
         ind=encode_solution(self.bundle.instance,self.initial)
-        self.assertIsNotNone(ind.reference_solution)
-        self.assertEqual(decode(self.bundle.instance,ind),self.initial)
+        self.assertIsNotNone(ind.start_gene)
+        decoded=decode(self.bundle.instance,ind)
+        self.assertEqual(decoded.route_of_job,self.initial.route_of_job)
+        self.assertEqual(decoded.assignment,self.initial.assignment)
+        self.assertEqual(decoded.starts,self.initial.starts)
+        self.assertEqual(decoded.recovered,self.initial.recovered)
 
     def test_n2_and_n4_are_distinct_operations(self):
         ind=random_individual(self.bundle.instance,random.Random(4),self.initial)
