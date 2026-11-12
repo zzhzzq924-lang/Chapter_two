@@ -1,0 +1,7 @@
+instance_id,seed,algorithm,cmax,recovery_count,candidate_total,feasible_candidates,feasible_rate,unique_decoded_solutions,best_updates,elapsed_s,validation_ok
+KG_MED_M02,101,GA,38,3,13190,13190,1.0,12532,0,20.0005613,True
+KG_MED_M02,101,VNS,38,2,14678,14678,1.0,3229,1,20.0001211,True
+KG_MED_M06,103,GA,65,3,6987,6987,1.0,6639,0,20.0028558,True
+KG_MED_M06,103,VNS,65,3,6961,6961,1.0,1977,0,20.0015839,True
+KG_MED_M08,105,GA,47,3,5723,5723,1.0,5437,0,20.0007611,True
+KG_MED_M08,105,VNS,47,3,6087,6087,1.0,1892,0,20.0020740,True
