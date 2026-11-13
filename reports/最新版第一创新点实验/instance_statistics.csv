@@ -1,0 +1,9 @@
+CDR2_count,CDR2_mean_cmax,CDR2_mean_recovery,CDR3_count,CDR3_mean_cmax,CDR3_mean_recovery,CDR4_count,CDR4_mean_cmax,CDR4_mean_recovery,CP-SAT_count,CP-SAT_mean_cmax,CP-SAT_mean_recovery,GA_count,GA_mean_cmax,GA_mean_recovery,KG-ALNS-B2_count,KG-ALNS-B2_mean_cmax,KG-ALNS-B2_mean_recovery,VNS_count,VNS_mean_cmax,VNS_mean_recovery,instance_id
+1,98,3,1,73,3,1,61,3,5,52.4,3,5,57.8,3,5,48.6,2.8,5,57.8,3,KG_MED_M01
+1,72,3,1,55,3,1,39,3,5,35,2,5,45,3,5,35.6,2,5,44.8,2.6,KG_MED_M02
+1,153,3,1,68,3,1,66,3,5,58.8,3,5,68.4,3,5,56.8,2.8,5,67.4,3,KG_MED_M03
+1,58,2,1,39,3,1,32,2,5,25.6,2.4,5,30.6,2.6,5,25.6,1.6,5,30.6,2.2,KG_MED_M04
+1,122,3,1,66,3,1,59,3,5,61.4,3,5,68.4,3,5,60.4,2.8,5,67.6,3,KG_MED_M05
+1,191,3,1,82,3,1,62,3,5,60.4,3,5,74,3,5,56.2,3,5,71.2,3,KG_MED_M06
+1,137,3,1,73,3,1,59,3,5,57.4,3,5,70.4,3,5,58,2.8,5,69.6,3,KG_MED_M07
+1,63,3,1,58,3,1,54,3,5,41,3,5,53.2,3,5,40.8,3,5,52.8,3,KG_MED_M08

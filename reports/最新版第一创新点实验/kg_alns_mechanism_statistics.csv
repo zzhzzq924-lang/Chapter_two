@@ -1,0 +1,8 @@
+best_updates,diversity_trigger_count,kg_joint_action_count,kg_joint_assignment_changes,kg_joint_recovery_changes,kg_joint_route_changes,operator,selection_count
+33,0,0,0,0,0,random,635
+33,0,0,0,0,0,critical_path,650
+27,0,0,0,0,0,bottleneck_machine,653
+25,0,0,0,0,0,qualification_shared,637
+42,0,0,0,0,0,recovery_budget,632
+27,0,0,0,0,0,fusion,640
+32,566,658,22,15,5,kg_joint,658

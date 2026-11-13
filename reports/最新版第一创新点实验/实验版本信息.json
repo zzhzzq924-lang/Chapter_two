@@ -1,0 +1,14 @@
+{
+  "archive_name": "最新版第一创新点实验",
+  "model": "新工件互斥模型",
+  "record_count": 184,
+  "solutions": 184,
+  "kg_trace_count": 40,
+  "initial_solution_count": 40,
+  "experiment_code_commit": "812a65560d930c1a9ffb852bbecc9694b7ea4b84",
+  "report_commit": "f36ae2d1a965ac8a59d072b5511a011d8f89b5d3",
+  "pr_url": "https://github.com/zzhzzq924-lang/Chapter_two/pull/27",
+  "runs_sha256": "4d636790a59d5088e9f96a0705102382c6a58bccdf50880a8390206bafcd027e",
+  "archive_file_count": 296,
+  "all_copied_hashes_identical": true
+}
