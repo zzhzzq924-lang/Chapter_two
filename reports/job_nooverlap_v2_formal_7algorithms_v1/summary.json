@@ -122,7 +122,7 @@
     }
   },
   "acceptance": {
-    "checked_at": "2026-11-12T23:31:52.177514+00:00",
+    "checked_at": "2026-11-13T04:57:38.382438+00:00",
     "actual_records": 184,
     "validated_records": 184,
     "algorithm_counts": {
@@ -137,11 +137,12 @@
     "expected_records": 184,
     "problems": [],
     "all_valid": true,
-    "git_commit": "bfb1f400dc5ae36ae223d090f40d831ccd748c8f",
+    "git_commit": "812a65560d930c1a9ffb852bbecc9694b7ea4b84",
+    "acceptance_code_commit": "b00cadb686deeb702a7c4c0873c71048f7ea8aa1",
     "result_file_sha256": {
       "runs_jsonl": "4d636790a59d5088e9f96a0705102382c6a58bccdf50880a8390206bafcd027e",
-      "experiment_protocol": "5d2651ac45a07238445069a69f7a8d4dbb9df342180c956870e68b2cbe8283ef"
+      "experiment_protocol": "796bcc8cf7513bdf58891e52d738be172f2478669d6f492975b2994efc906591"
     },
-    "completion_time": "2026-11-12T23:31:52.177514+00:00"
+    "completion_time": "2026-11-13T04:57:38.382438+00:00"
   }
 }

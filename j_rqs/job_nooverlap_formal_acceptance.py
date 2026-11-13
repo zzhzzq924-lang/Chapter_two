@@ -77,8 +77,9 @@ def main() -> int:
     else:
         problems.append("runner_state.json missing")
     result_files = [p for p in (runs_path, out / "experiment_protocol.json") if p.exists()]
+    protocol_payload = json.loads((out / "experiment_protocol.json").read_text(encoding="utf-8")) if (out / "experiment_protocol.json").exists() else {}
     manifest = {"runs_jsonl": sha256(runs_path) if runs_path.exists() else None, "experiment_protocol": sha256(out / "experiment_protocol.json") if (out / "experiment_protocol.json").exists() else None}
-    report = {"checked_at": datetime.now(timezone.utc).isoformat(), "actual_records": len(rows), "validated_records": validated, "algorithm_counts": counts, "expected_records": 184, "problems": problems, "all_valid": not problems and len(rows) == 184, "git_commit": git_head(root), "result_file_sha256": manifest}
+    report = {"checked_at": datetime.now(timezone.utc).isoformat(), "actual_records": len(rows), "validated_records": validated, "algorithm_counts": counts, "expected_records": 184, "problems": problems, "all_valid": not problems and len(rows) == 184, "git_commit": protocol_payload.get("git_head") or git_head(root), "acceptance_code_commit": git_head(root), "result_file_sha256": manifest}
     if report["all_valid"]:
         report["completion_time"] = report["checked_at"]
         (out / "FORMAL_EXPERIMENT_COMPLETED.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")

@@ -9,7 +9,7 @@
     "KG-ALNS-B2"
   ],
   "formal_time_limit_s": 180.0,
-  "git_head": "5bd34d6b2dc25543a9cd0a50fac426c76b2e96fb",
+  "git_head": "812a65560d930c1a9ffb852bbecc9694b7ea4b84",
   "initial_time_limit_s": 20.0,
   "instances": [
     "KG_MED_M01",
