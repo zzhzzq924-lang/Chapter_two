@@ -1,0 +1,147 @@
+{
+  "record_count": 184,
+  "algorithm_statistics": [
+    {
+      "algorithm": "CDR2",
+      "count": 8,
+      "mean_cmax": 111.75,
+      "min_cmax": 58,
+      "max_cmax": 191,
+      "stdev_cmax": 44.38397796502697,
+      "mean_recovery_count": 2.875,
+      "mean_search_time_s": 0.0196737249934813,
+      "validation_rate": 1.0
+    },
+    {
+      "algorithm": "CDR3",
+      "count": 8,
+      "mean_cmax": 64.25,
+      "min_cmax": 39,
+      "max_cmax": 82,
+      "stdev_cmax": 12.487493743742176,
+      "mean_recovery_count": 3,
+      "mean_search_time_s": 0.034145650006394135,
+      "validation_rate": 1.0
+    },
+    {
+      "algorithm": "CDR4",
+      "count": 8,
+      "mean_cmax": 54,
+      "min_cmax": 32,
+      "max_cmax": 66,
+      "stdev_cmax": 11.269427669584644,
+      "mean_recovery_count": 2.875,
+      "mean_search_time_s": 0.06391357499887818,
+      "validation_rate": 1.0
+    },
+    {
+      "algorithm": "CP-SAT",
+      "count": 40,
+      "mean_cmax": 49,
+      "min_cmax": 25,
+      "max_cmax": 66,
+      "stdev_cmax": 12.773018437315434,
+      "mean_recovery_count": 2.8,
+      "mean_search_time_s": 172.08915624750006,
+      "validation_rate": 1.0
+    },
+    {
+      "algorithm": "GA",
+      "count": 40,
+      "mean_cmax": 58.475,
+      "min_cmax": 28,
+      "max_cmax": 77,
+      "stdev_cmax": 14.166840685205717,
+      "mean_recovery_count": 2.95,
+      "mean_search_time_s": 180.76850481499932,
+      "validation_rate": 1.0
+    },
+    {
+      "algorithm": "VNS",
+      "count": 40,
+      "mean_cmax": 57.725,
+      "min_cmax": 28,
+      "max_cmax": 77,
+      "stdev_cmax": 13.658307911304387,
+      "mean_recovery_count": 2.85,
+      "mean_search_time_s": 180.15421046750052,
+      "validation_rate": 1.0
+    },
+    {
+      "algorithm": "KG-ALNS-B2",
+      "count": 40,
+      "mean_cmax": 47.75,
+      "min_cmax": 24,
+      "max_cmax": 64,
+      "stdev_cmax": 11.955647201218342,
+      "mean_recovery_count": 2.6,
+      "mean_search_time_s": 180.0347296125001,
+      "validation_rate": 1.0
+    }
+  ],
+  "kg_alns_trace_statistics": {
+    "calls": 658,
+    "action_CANDIDATE_VALID": 658,
+    "repair_OPTIMAL": 658,
+    "mask_APPLIED": 658,
+    "best_updates": 32,
+    "route_changes": 5,
+    "assignment_changes": 22,
+    "recovery_changes": 15
+  },
+  "operator_selection_counts": {
+    "critical_path": 650,
+    "recovery_budget": 632,
+    "qualification_shared": 637,
+    "random": 635,
+    "bottleneck_machine": 653,
+    "fusion": 640,
+    "kg_joint": 658
+  },
+  "operator_best_updates": {
+    "critical_path": 33,
+    "recovery_budget": 42,
+    "qualification_shared": 25,
+    "random": 33,
+    "bottleneck_machine": 27,
+    "fusion": 27,
+    "kg_joint": 32
+  },
+  "diversity_trigger_count": 566,
+  "pairwise_counts": {
+    "CP-SAT": {
+      "KG_WIN": 22,
+      "TIE": 4,
+      "CP-SAT_WIN": 14
+    },
+    "GA": {
+      "KG_WIN": 40
+    },
+    "VNS": {
+      "KG_WIN": 40
+    }
+  },
+  "acceptance": {
+    "checked_at": "2026-11-12T23:31:52.177514+00:00",
+    "actual_records": 184,
+    "validated_records": 184,
+    "algorithm_counts": {
+      "CDR2": 8,
+      "CDR3": 8,
+      "CDR4": 8,
+      "CP-SAT": 40,
+      "GA": 40,
+      "VNS": 40,
+      "KG-ALNS-B2": 40
+    },
+    "expected_records": 184,
+    "problems": [],
+    "all_valid": true,
+    "git_commit": "bfb1f400dc5ae36ae223d090f40d831ccd748c8f",
+    "result_file_sha256": {
+      "runs_jsonl": "4d636790a59d5088e9f96a0705102382c6a58bccdf50880a8390206bafcd027e",
+      "experiment_protocol": "5d2651ac45a07238445069a69f7a8d4dbb9df342180c956870e68b2cbe8283ef"
+    },
+    "completion_time": "2026-11-12T23:31:52.177514+00:00"
+  }
+}

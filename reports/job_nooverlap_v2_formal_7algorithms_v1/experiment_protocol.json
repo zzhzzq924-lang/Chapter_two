@@ -1,0 +1,36 @@
+{
+  "algorithms": [
+    "CDR2",
+    "CDR3",
+    "CDR4",
+    "CP-SAT",
+    "GA",
+    "VNS",
+    "KG-ALNS-B2"
+  ],
+  "formal_time_limit_s": 180.0,
+  "git_head": "5bd34d6b2dc25543a9cd0a50fac426c76b2e96fb",
+  "initial_time_limit_s": 20.0,
+  "instances": [
+    "KG_MED_M01",
+    "KG_MED_M02",
+    "KG_MED_M03",
+    "KG_MED_M04",
+    "KG_MED_M05",
+    "KG_MED_M06",
+    "KG_MED_M07",
+    "KG_MED_M08"
+  ],
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "repair_time_limit_s": 2.0,
+  "schema": "JOB_NONOVERLAP_FORMAL_7ALG/1",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "workers": 1
+}

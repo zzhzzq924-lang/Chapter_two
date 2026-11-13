@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-12T23:31:52.177514+00:00",
+  "actual_records": 184,
+  "validated_records": 184,
+  "algorithm_counts": {
+    "CDR2": 8,
+    "CDR3": 8,
+    "CDR4": 8,
+    "CP-SAT": 40,
+    "GA": 40,
+    "VNS": 40,
+    "KG-ALNS-B2": 40
+  },
+  "expected_records": 184,
+  "problems": [],
+  "all_valid": true,
+  "git_commit": "bfb1f400dc5ae36ae223d090f40d831ccd748c8f",
+  "result_file_sha256": {
+    "runs_jsonl": "4d636790a59d5088e9f96a0705102382c6a58bccdf50880a8390206bafcd027e",
+    "experiment_protocol": "5d2651ac45a07238445069a69f7a8d4dbb9df342180c956870e68b2cbe8283ef"
+  },
+  "completion_time": "2026-11-12T23:31:52.177514+00:00"
+}
