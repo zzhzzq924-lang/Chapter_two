@@ -1,0 +1,38 @@
+[
+  {
+    "category_id": "TURNING",
+    "family": "TURNING",
+    "feature_class": "SOURCE_OPERATION_TYPE",
+    "description": "Source operation type: turning"
+  },
+  {
+    "category_id": "DRILLING",
+    "family": "DRILLING",
+    "feature_class": "SOURCE_OPERATION_TYPE",
+    "description": "Source operation type: drilling"
+  },
+  {
+    "category_id": "CUTOFF",
+    "family": "CUTOFF",
+    "feature_class": "SOURCE_OPERATION_TYPE",
+    "description": "Source operation type: cutoff"
+  },
+  {
+    "category_id": "MILLING",
+    "family": "MILLING",
+    "feature_class": "SOURCE_OPERATION_TYPE",
+    "description": "Source operation type: milling"
+  },
+  {
+    "category_id": "BORING",
+    "family": "BORING",
+    "feature_class": "SOURCE_OPERATION_TYPE",
+    "description": "Source operation type: boring"
+  },
+  {
+    "category_id": "REAMING",
+    "family": "REAMING",
+    "feature_class": "SOURCE_OPERATION_TYPE",
+    "description": "Source operation type: reaming"
+  }
+]

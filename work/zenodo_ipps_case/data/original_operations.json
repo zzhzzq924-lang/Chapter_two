@@ -1,0 +1,2842 @@
+{
+  "jobs": {
+    "1": [
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F1",
+        "operation_id": "o1",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          1
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "30.4",
+          "24.6",
+          "29.4"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "30.4"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "24.6"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 1,
+              "seconds": "29.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t1=[30.4, 24.6, 29.4]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F2",
+        "operation_id": "o2",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          3
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "22.3",
+          "17.0",
+          "18.6"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "22.3"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "17.0"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 3,
+              "seconds": "18.6"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t2=[22.3, 17.0, 18.6]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F3",
+        "operation_id": "o3",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          1,
+          2
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "15.8",
+          "17.3",
+          "11.2",
+          "12.3",
+          "12.6",
+          "13.9"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "15.8"
+            },
+            {
+              "tool_id": 2,
+              "seconds": "17.3"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "11.2"
+            },
+            {
+              "tool_id": 2,
+              "seconds": "12.3"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 1,
+              "seconds": "12.6"
+            },
+            {
+              "tool_id": 2,
+              "seconds": "13.9"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t3=[15.8, 17.3, 11.2, 12.3, 12.6, 13.9]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F3",
+        "operation_id": "o4",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          3,
+          4
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "8.8",
+          "7.5",
+          "6.4",
+          "5.5",
+          "7.2",
+          "6.1"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "8.8"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "7.5"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "6.4"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "5.5"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 3,
+              "seconds": "7.2"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "6.1"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t4=[8.8, 7.5, 6.4, 5.5, 7.2, 6.1]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F4",
+        "operation_id": "o5",
+        "operation_type": "drilling",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          20
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "36.0",
+          "24.2",
+          "32.2"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 20,
+              "seconds": "36.0"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 20,
+              "seconds": "24.2"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 20,
+              "seconds": "32.2"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t5=[36.0, 24.2, 32.2]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F4",
+        "operation_id": "o6",
+        "operation_type": "drilling",
+        "machine_ids": [
+          7,
+          8
+        ],
+        "tool_ids": [
+          20
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "32.2",
+          "28.8"
+        ],
+        "machine_tool_times": {
+          "7": [
+            {
+              "tool_id": 20,
+              "seconds": "32.2"
+            }
+          ],
+          "8": [
+            {
+              "tool_id": 20,
+              "seconds": "28.8"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t6=[32.2, 28.8]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F5",
+        "operation_id": "o11",
+        "operation_type": "drilling",
+        "machine_ids": [
+          7,
+          8
+        ],
+        "tool_ids": [
+          22
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "3.2",
+          "2.7"
+        ],
+        "machine_tool_times": {
+          "7": [
+            {
+              "tool_id": 22,
+              "seconds": "3.2"
+            }
+          ],
+          "8": [
+            {
+              "tool_id": 22,
+              "seconds": "2.7"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t11=[3.2, 2.7]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F6",
+        "operation_id": "o10",
+        "operation_type": "drilling",
+        "machine_ids": [
+          7,
+          8
+        ],
+        "tool_ids": [
+          21
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "2.8",
+          "3.0"
+        ],
+        "machine_tool_times": {
+          "7": [
+            {
+              "tool_id": 21,
+              "seconds": "2.8"
+            }
+          ],
+          "8": [
+            {
+              "tool_id": 21,
+              "seconds": "3.0"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t10=[2.8, 3.0]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F7",
+        "operation_id": "o7",
+        "operation_type": "cutoff",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          15
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "82.8",
+          "52.7",
+          "61.4"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 15,
+              "seconds": "82.8"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 15,
+              "seconds": "52.7"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 15,
+              "seconds": "61.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t7=[82.8, 52.7, 61.4]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F7",
+        "operation_id": "o8",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          4
+        ],
+        "tool_access_direction": "–x, +z",
+        "processing_times_seconds": [
+          "28.8",
+          "16.0",
+          "23.9"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 4,
+              "seconds": "28.8"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 4,
+              "seconds": "16.0"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 4,
+              "seconds": "23.9"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t8=[28.8, 16.0, 23.9]"
+        }
+      },
+      {
+        "job_id": 1,
+        "source_job": "JOB 1",
+        "feature_id": "F7",
+        "operation_id": "o9",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          6,
+          7
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, +z",
+        "processing_times_seconds": [
+          "4.1",
+          "4.9",
+          "4.3",
+          "5.1",
+          "4.7",
+          "5.6"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 6,
+              "seconds": "4.1"
+            },
+            {
+              "tool_id": 7,
+              "seconds": "4.9"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 6,
+              "seconds": "4.3"
+            },
+            {
+              "tool_id": 7,
+              "seconds": "5.1"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 6,
+              "seconds": "4.7"
+            },
+            {
+              "tool_id": 7,
+              "seconds": "5.6"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_1.pdf",
+          "page": 1,
+          "time_label": "t9=[4.1, 4.9, 4.3, 5.1, 4.7, 5.6]"
+        }
+      }
+    ],
+    "2": [
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F1",
+        "operation_id": "o1",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          1
+        ],
+        "tool_access_direction": "–x, +z",
+        "processing_times_seconds": [
+          "9.8",
+          "6.9",
+          "10.32"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "9.8"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "6.9"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 1,
+              "seconds": "10.32"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t1=[9.8, 6.9, 10.32]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F1",
+        "operation_id": "o9",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          7
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, +z",
+        "processing_times_seconds": [
+          "19.5",
+          "16.3",
+          "17.1"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 7,
+              "seconds": "19.5"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 7,
+              "seconds": "16.3"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 7,
+              "seconds": "17.1"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t9=[19.5, 16.3, 17.1]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F2",
+        "operation_id": "o2",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          3
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "20.5",
+          "16.9",
+          "21.1"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "20.5"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "16.9"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 3,
+              "seconds": "21.1"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t2=[20.5, 16.9, 21.1]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F2",
+        "operation_id": "o10",
+        "operation_type": "milling",
+        "machine_ids": [
+          5,
+          6
+        ],
+        "tool_ids": [
+          6
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "86.89",
+          "86.97"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 6,
+              "seconds": "86.89"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 6,
+              "seconds": "86.97"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t10=[86.89, 86.97]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F3",
+        "operation_id": "o3",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          3,
+          4
+        ],
+        "tool_access_direction": "+z",
+        "processing_times_seconds": [
+          "0.8",
+          "0.5",
+          "0.5",
+          "0.3",
+          "0.9",
+          "0.5"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "0.8"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "0.5"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "0.5"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "0.3"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 3,
+              "seconds": "0.9"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "0.5"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t3=[0.8, 0.5,  0.5, 0.3, 0.9, 0.5]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F3",
+        "operation_id": "o11",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          9
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, +z",
+        "processing_times_seconds": [
+          "1.0",
+          "0.7",
+          "0.8"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 9,
+              "seconds": "1.0"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 9,
+              "seconds": "0.7"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 9,
+              "seconds": "0.8"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t11=[1.0, 0.7, 0.8]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F4",
+        "operation_id": "o4",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          2
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "8.6",
+          "6.1",
+          "9.1"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 2,
+              "seconds": "8.6"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 2,
+              "seconds": "6.1"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 2,
+              "seconds": "9.1"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t4=[8.6, 6.1, 9.1]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F4",
+        "operation_id": "o12",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          8
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, –z",
+        "processing_times_seconds": [
+          "15.8",
+          "13.2",
+          "14.1"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 8,
+              "seconds": "15.8"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 8,
+              "seconds": "13.2"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 8,
+              "seconds": "14.1"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t12=[15.8, 13.2, 14.1]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F5",
+        "operation_id": "o5",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          3
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "2.6",
+          "1.9",
+          "3.4"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "2.6"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "1.9"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 3,
+              "seconds": "3.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t5=[2.6, 1.9, 3.4]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F5",
+        "operation_id": "o13",
+        "operation_type": "milling",
+        "machine_ids": [
+          5,
+          6
+        ],
+        "tool_ids": [
+          7,
+          9
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "74.62",
+          "81.34",
+          "74.75",
+          "81.48"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 7,
+              "seconds": "74.62"
+            },
+            {
+              "tool_id": 9,
+              "seconds": "81.34"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 7,
+              "seconds": "74.75"
+            },
+            {
+              "tool_id": 9,
+              "seconds": "81.48"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t13=[74.62, 81.34, 74.75, 81.48]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F6",
+        "operation_id": "o6",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          4
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "0.8",
+          "0.6",
+          "0.9"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 4,
+              "seconds": "0.8"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 4,
+              "seconds": "0.6"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 4,
+              "seconds": "0.9"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t6=[0.8, 0.6, 0.9]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F6",
+        "operation_id": "o14",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          6
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, –z",
+        "processing_times_seconds": [
+          "1.0",
+          "0.7",
+          "0.8"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 6,
+              "seconds": "1.0"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 6,
+              "seconds": "0.7"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 6,
+              "seconds": "0.8"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t14=[1.0, 0.7, 0.8]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F7",
+        "operation_id": "o7",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          2,
+          3
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "0.8",
+          "0.5",
+          "0.5",
+          "0.3",
+          "0.9",
+          "0.5"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 2,
+              "seconds": "0.8"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "0.5"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 2,
+              "seconds": "0.5"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "0.3"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 2,
+              "seconds": "0.9"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "0.5"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t7=[0.8, 0.5,  0.5, 0.3, 0.9, 0.5]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F7",
+        "operation_id": "o15",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          7
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, –z",
+        "processing_times_seconds": [
+          "1.0",
+          "0.7",
+          "0.8"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 7,
+              "seconds": "1.0"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 7,
+              "seconds": "0.7"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 7,
+              "seconds": "0.8"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t15=[1.0, 0.7, 0.8]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F8",
+        "operation_id": "o8",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          1
+        ],
+        "tool_access_direction": "–x",
+        "processing_times_seconds": [
+          "3.0",
+          "2.1",
+          "3.66"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "3.0"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "2.1"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 1,
+              "seconds": "3.66"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t8=[3.0, 2.1, 3.66]"
+        }
+      },
+      {
+        "job_id": 2,
+        "source_job": "JOB 2",
+        "feature_id": "F8",
+        "operation_id": "o16",
+        "operation_type": "milling",
+        "machine_ids": [
+          5,
+          6
+        ],
+        "tool_ids": [
+          6,
+          7
+        ],
+        "tool_access_direction": "+x, –x, +y, –y",
+        "processing_times_seconds": [
+          "7.019",
+          "7.413",
+          "7.03",
+          "7.424"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 6,
+              "seconds": "7.019"
+            },
+            {
+              "tool_id": 7,
+              "seconds": "7.413"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 6,
+              "seconds": "7.03"
+            },
+            {
+              "tool_id": 7,
+              "seconds": "7.424"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_2.pdf",
+          "page": 1,
+          "time_label": "t16=[7.019, 7.413, 7.03, 7.424]"
+        }
+      }
+    ],
+    "3": [
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F1",
+        "operation_id": "o1",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          1
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "11.9",
+          "5.9"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "11.9"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "5.9"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t1=[11.9, 5.9]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F1",
+        "operation_id": "o8",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5
+        ],
+        "tool_ids": [
+          7
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, –z",
+        "processing_times_seconds": [
+          "15.0",
+          "10.2"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 7,
+              "seconds": "15.0"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 7,
+              "seconds": "10.2"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t8=[15.0, 10.2]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F2",
+        "operation_id": "o2",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          2
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "38.4",
+          "19.9"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 2,
+              "seconds": "38.4"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 2,
+              "seconds": "19.9"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t2=[38.4, 19.9]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F3",
+        "operation_id": "o3",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          1,
+          2
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "0.5",
+          "0.8",
+          "0.3",
+          "0.5"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "0.5"
+            },
+            {
+              "tool_id": 2,
+              "seconds": "0.8"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "0.3"
+            },
+            {
+              "tool_id": 2,
+              "seconds": "0.5"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t3=[0.5, 0.8, 0.3, 0.5]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F4",
+        "operation_id": "o4",
+        "operation_type": "drilling",
+        "machine_ids": [
+          5,
+          7
+        ],
+        "tool_ids": [
+          25
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "91.2",
+          "133.9"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 25,
+              "seconds": "91.2"
+            }
+          ],
+          "7": [
+            {
+              "tool_id": 25,
+              "seconds": "133.9"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t4=[91.2, 133.9]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F4",
+        "operation_id": "o5",
+        "operation_type": "boring",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          5
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "17.2",
+          "10.3"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 5,
+              "seconds": "17.2"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 5,
+              "seconds": "10.3"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t5=[17.2, 10.3]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F4",
+        "operation_id": "o9",
+        "operation_type": "reaming",
+        "machine_ids": [
+          5,
+          7
+        ],
+        "tool_ids": [
+          36
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "39.2",
+          "42.2"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 36,
+              "seconds": "39.2"
+            }
+          ],
+          "7": [
+            {
+              "tool_id": 36,
+              "seconds": "42.2"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t9=[39.2, 42.2]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F5",
+        "operation_id": "o6",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          3,
+          4
+        ],
+        "tool_access_direction": "–x, +z",
+        "processing_times_seconds": [
+          "11.9",
+          "10.1",
+          "5.9",
+          "5.0"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "11.9"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "10.1"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "5.9"
+            },
+            {
+              "tool_id": 4,
+              "seconds": "5.0"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t6=[11.9, 10.1, 5.9, 5.0]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F5",
+        "operation_id": "o10",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5
+        ],
+        "tool_ids": [
+          8,
+          9
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, +z",
+        "processing_times_seconds": [
+          "15.0",
+          "16.2",
+          "10.2",
+          "11.0"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 8,
+              "seconds": "15.0"
+            },
+            {
+              "tool_id": 9,
+              "seconds": "16.2"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 8,
+              "seconds": "10.2"
+            },
+            {
+              "tool_id": 9,
+              "seconds": "11.0"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t10=[15.0, 16.2, 10.2, 11.0]"
+        }
+      },
+      {
+        "job_id": 3,
+        "source_job": "JOB 7",
+        "feature_id": "F6",
+        "operation_id": "o7",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5
+        ],
+        "tool_ids": [
+          8
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, +z, –z",
+        "processing_times_seconds": [
+          "11.3",
+          "7.7"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 8,
+              "seconds": "11.3"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 8,
+              "seconds": "7.7"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_7.pdf",
+          "page": 1,
+          "time_label": "t7=[11.3, 7.7]"
+        }
+      }
+    ],
+    "4": [
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F1",
+        "operation_id": "o1",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          3
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "13.7",
+          "10.0"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "13.7"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "10.0"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t1=[13.7, 10.0]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F1",
+        "operation_id": "o9",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5
+        ],
+        "tool_ids": [
+          8,
+          9
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, –z",
+        "processing_times_seconds": [
+          "19.5",
+          "23.6",
+          "14.4",
+          "17.4"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 8,
+              "seconds": "19.5"
+            },
+            {
+              "tool_id": 9,
+              "seconds": "23.6"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 8,
+              "seconds": "14.4"
+            },
+            {
+              "tool_id": 9,
+              "seconds": "17.4"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t9=[19.5, 23.6, 14.4, 17.4]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F2",
+        "operation_id": "o2",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "14.3",
+          "17.8",
+          "15.3",
+          "9.2",
+          "11.4",
+          "9.8"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "14.3"
+            },
+            {
+              "tool_id": 2,
+              "seconds": "17.8"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "15.3"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "9.2"
+            },
+            {
+              "tool_id": 2,
+              "seconds": "11.4"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "9.8"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t2=[14.3, 17.8, 15.3, 9.2, 11.4, 9.8]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F3",
+        "operation_id": "o3",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          2
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "1.4",
+          "0.8"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 2,
+              "seconds": "1.4"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 2,
+              "seconds": "0.8"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t3=[1.4, 0.8]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F4",
+        "operation_id": "o4",
+        "operation_type": "drilling",
+        "machine_ids": [
+          5,
+          7
+        ],
+        "tool_ids": [
+          26
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "58.7",
+          "80.3"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 26,
+              "seconds": "58.7"
+            }
+          ],
+          "7": [
+            {
+              "tool_id": 26,
+              "seconds": "80.3"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t4=[58.7, 80.3]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F4",
+        "operation_id": "o5",
+        "operation_type": "boring",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          5
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "14.4",
+          "8.2"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 5,
+              "seconds": "14.4"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 5,
+              "seconds": "8.2"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t5=[14.4, 8.2]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F4",
+        "operation_id": "o10",
+        "operation_type": "reaming",
+        "machine_ids": [
+          5,
+          7
+        ],
+        "tool_ids": [
+          24
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "23.5",
+          "25.4"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 24,
+              "seconds": "23.5"
+            }
+          ],
+          "7": [
+            {
+              "tool_id": 24,
+              "seconds": "25.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t10=[23.5, 25.4]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F5",
+        "operation_id": "o6",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          2
+        ],
+        "tool_access_direction": "–x, +z",
+        "processing_times_seconds": [
+          "7.7",
+          "4.6"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 2,
+              "seconds": "7.7"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 2,
+              "seconds": "4.6"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t6=[7.7, 4.6]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F5",
+        "operation_id": "o11",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5
+        ],
+        "tool_ids": [
+          8
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, +z",
+        "processing_times_seconds": [
+          "19.5",
+          "14.4"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 8,
+              "seconds": "19.5"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 8,
+              "seconds": "14.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t11=[19.5, 14.4]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F6",
+        "operation_id": "o7",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2
+        ],
+        "tool_ids": [
+          4
+        ],
+        "tool_access_direction": "+z",
+        "processing_times_seconds": [
+          "1.4",
+          "0.8"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 4,
+              "seconds": "1.4"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 4,
+              "seconds": "0.8"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t7=[1.4, 0.8]"
+        }
+      },
+      {
+        "job_id": 4,
+        "source_job": "JOB 8",
+        "feature_id": "F7",
+        "operation_id": "o8",
+        "operation_type": "drilling",
+        "machine_ids": [
+          5,
+          7
+        ],
+        "tool_ids": [
+          21
+        ],
+        "tool_access_direction": "+x, –x, +y, –y",
+        "processing_times_seconds": [
+          "43.5",
+          "50.0"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 21,
+              "seconds": "43.5"
+            }
+          ],
+          "7": [
+            {
+              "tool_id": 21,
+              "seconds": "50.0"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_8.pdf",
+          "page": 1,
+          "time_label": "t8=[43.5, 50.0]"
+        }
+      }
+    ],
+    "5": [
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F1",
+        "operation_id": "o1",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          1
+        ],
+        "tool_access_direction": "–x, –z",
+        "processing_times_seconds": [
+          "46.8",
+          "21.6",
+          "49.8"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "46.8"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "21.6"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 1,
+              "seconds": "49.8"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t1=[46.8, 21.6, 49.8]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F1",
+        "operation_id": "o6",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          6
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, –z",
+        "processing_times_seconds": [
+          "58.8",
+          "47.4",
+          "48.6"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 6,
+              "seconds": "58.8"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 6,
+              "seconds": "47.4"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 6,
+              "seconds": "48.6"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t6=[58.8, 47.4, 48.6]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F2",
+        "operation_id": "o2",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          4
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "93.6",
+          "63.0",
+          "96.0"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 4,
+              "seconds": "93.6"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 4,
+              "seconds": "63.0"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 4,
+              "seconds": "96.0"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t2=[93.6, 63.0, 96.0]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F2",
+        "operation_id": "o7",
+        "operation_type": "milling",
+        "machine_ids": [
+          5,
+          6
+        ],
+        "tool_ids": [
+          8
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "307.4",
+          "312.2"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 8,
+              "seconds": "307.4"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 8,
+              "seconds": "312.2"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t7=[307.4, 312.2]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F3",
+        "operation_id": "o3",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          2
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "48.1",
+          "33.4",
+          "53.4"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 2,
+              "seconds": "48.1"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 2,
+              "seconds": "33.4"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 2,
+              "seconds": "53.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t3=[48.1, 33.4, 53.4]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F3",
+        "operation_id": "o8",
+        "operation_type": "milling",
+        "machine_ids": [
+          5,
+          6
+        ],
+        "tool_ids": [
+          7,
+          8
+        ],
+        "tool_access_direction": "–z",
+        "processing_times_seconds": [
+          "134.0",
+          "283.2",
+          "273.8",
+          "285.8"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 7,
+              "seconds": "134.0"
+            },
+            {
+              "tool_id": 8,
+              "seconds": "283.2"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 7,
+              "seconds": "273.8"
+            },
+            {
+              "tool_id": 8,
+              "seconds": "285.8"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t8=[134.0, 283.2, 273.8, 285.8]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F4",
+        "operation_id": "o4",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          1,
+          3
+        ],
+        "tool_access_direction": "–x, +z",
+        "processing_times_seconds": [
+          "65.4",
+          "79.2",
+          "46.8",
+          "56.4",
+          "77.4",
+          "93.6"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 1,
+              "seconds": "65.4"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "79.2"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 1,
+              "seconds": "46.8"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "56.4"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 1,
+              "seconds": "77.4"
+            },
+            {
+              "tool_id": 3,
+              "seconds": "93.6"
+            }
+          ]
+        },
+        "mapping_status": "machine_major_order_inferred",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t4=[65.4, 79.2, 46.8, 56.4, 77.4, 93.6]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F4",
+        "operation_id": "o9",
+        "operation_type": "milling",
+        "machine_ids": [
+          4,
+          5,
+          6
+        ],
+        "tool_ids": [
+          9
+        ],
+        "tool_access_direction": "+x, –x, +y, –y, +z",
+        "processing_times_seconds": [
+          "46.8",
+          "35.4",
+          "36.6"
+        ],
+        "machine_tool_times": {
+          "4": [
+            {
+              "tool_id": 9,
+              "seconds": "46.8"
+            }
+          ],
+          "5": [
+            {
+              "tool_id": 9,
+              "seconds": "35.4"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 9,
+              "seconds": "36.6"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t9=[46.8, 35.4, 36.6]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F5",
+        "operation_id": "o5",
+        "operation_type": "turning",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          3
+        ],
+        "tool_access_direction": "+z",
+        "processing_times_seconds": [
+          "60.6",
+          "44.4",
+          "71.4"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 3,
+              "seconds": "60.6"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 3,
+              "seconds": "44.4"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 3,
+              "seconds": "71.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t5=[60.6, 44.4, 71.4]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F5",
+        "operation_id": "o10",
+        "operation_type": "milling",
+        "machine_ids": [
+          5,
+          6
+        ],
+        "tool_ids": [
+          7
+        ],
+        "tool_access_direction": "+z",
+        "processing_times_seconds": [
+          "403.6",
+          "406.4"
+        ],
+        "machine_tool_times": {
+          "5": [
+            {
+              "tool_id": 7,
+              "seconds": "403.6"
+            }
+          ],
+          "6": [
+            {
+              "tool_id": 7,
+              "seconds": "406.4"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t10=[403.6, 406.4]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F6",
+        "operation_id": "o11",
+        "operation_type": "drilling",
+        "machine_ids": [
+          7
+        ],
+        "tool_ids": [
+          34
+        ],
+        "tool_access_direction": "+z, –z",
+        "processing_times_seconds": [
+          "316.2"
+        ],
+        "machine_tool_times": {
+          "7": [
+            {
+              "tool_id": 34,
+              "seconds": "316.2"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t11=[316.2]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F7",
+        "operation_id": "o12",
+        "operation_type": "boring",
+        "machine_ids": [
+          1,
+          2,
+          3
+        ],
+        "tool_ids": [
+          5
+        ],
+        "tool_access_direction": "+z",
+        "processing_times_seconds": [
+          "21.6",
+          "19.8",
+          "24.6"
+        ],
+        "machine_tool_times": {
+          "1": [
+            {
+              "tool_id": 5,
+              "seconds": "21.6"
+            }
+          ],
+          "2": [
+            {
+              "tool_id": 5,
+              "seconds": "19.8"
+            }
+          ],
+          "3": [
+            {
+              "tool_id": 5,
+              "seconds": "24.6"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t12=[21.6, 19.8, 24.6]"
+        }
+      },
+      {
+        "job_id": 5,
+        "source_job": "JOB 10",
+        "feature_id": "F7",
+        "operation_id": "o13",
+        "operation_type": "reaming",
+        "machine_ids": [
+          7
+        ],
+        "tool_ids": [
+          35
+        ],
+        "tool_access_direction": "+z",
+        "processing_times_seconds": [
+          "156.3"
+        ],
+        "machine_tool_times": {
+          "7": [
+            {
+              "tool_id": 35,
+              "seconds": "156.3"
+            }
+          ]
+        },
+        "mapping_status": "one_time_per_machine",
+        "source": {
+          "file": "job_10.pdf",
+          "page": 1,
+          "time_label": "t13=[156.3]"
+        }
+      }
+    ]
+  },
+  "source_manifest": [
+    {
+      "file": "job_1.pdf",
+      "bytes": 523847,
+      "md5": "6a83caacedfeea45401b20d7d7cfa218",
+      "sha256": "99ed252de0f18cadb9bde2b63ca2879e193fa80daf2454b61bdd2934a97e1f5f"
+    },
+    {
+      "file": "job_2.pdf",
+      "bytes": 517000,
+      "md5": "c81355bdd022be050a6f71c5d9bee629",
+      "sha256": "5570032158d85d36a17617c6966612afa4a2ccf672e3451803a5b93fa27e1d65"
+    },
+    {
+      "file": "job_7.pdf",
+      "bytes": 551791,
+      "md5": "1ea899edb4778ce9106dded435e78abb",
+      "sha256": "f7e29746a2ba906a18b9a6469861af0c3311075b46c4a4ec2e58a029d8cb6088"
+    },
+    {
+      "file": "job_8.pdf",
+      "bytes": 554403,
+      "md5": "6c4086187c6b7c3e88783b6781cad53c",
+      "sha256": "c65c9b9c4fcc437e5574370393b79a23489ca32dc5bbdab4a44bf5f2a79ac3d6"
+    },
+    {
+      "file": "job_10.pdf",
+      "bytes": 516595,
+      "md5": "2b6097560c1e020c57c1ca5d8fc93d50",
+      "sha256": "6b64381883d2741b21d6981afc8b28df059515b85dac31b631f9bf41cfc8f998"
+    },
+    {
+      "file": "Alternative Machines and Tools.pdf",
+      "bytes": 64557,
+      "md5": "b3ce537318ae5ae2258cce430dbe026d",
+      "sha256": "eeba48a25953628c12bada983c14f5b7da948f84913afab9ecd5363b9b9f5cdd"
+    }
+  ]
+}

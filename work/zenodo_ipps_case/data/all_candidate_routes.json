@@ -1,0 +1,1338 @@
+{
+  "1": [
+    {
+      "route_id": "R01",
+      "label": "Zenodo source route 1",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o7",
+        "o8",
+        "o10",
+        "o11"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ],
+        [
+          "o8",
+          "o10"
+        ],
+        [
+          "o8",
+          "o11"
+        ]
+      ],
+      "choices": {
+        "OR1": "o5",
+        "OR2": "o8"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R02",
+      "label": "Zenodo source route 2",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o7",
+        "o9",
+        "o10",
+        "o11"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o7"
+        ],
+        [
+          "o7",
+          "o9"
+        ],
+        [
+          "o9",
+          "o10"
+        ],
+        [
+          "o9",
+          "o11"
+        ]
+      ],
+      "choices": {
+        "OR1": "o5",
+        "OR2": "o9"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R03",
+      "label": "Zenodo source route 3",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o6",
+        "o7",
+        "o8",
+        "o10",
+        "o11"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ],
+        [
+          "o8",
+          "o10"
+        ],
+        [
+          "o8",
+          "o11"
+        ]
+      ],
+      "choices": {
+        "OR1": "o6",
+        "OR2": "o8"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R04",
+      "label": "Zenodo source route 4",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o6",
+        "o7",
+        "o9",
+        "o10",
+        "o11"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o9"
+        ],
+        [
+          "o9",
+          "o10"
+        ],
+        [
+          "o9",
+          "o11"
+        ]
+      ],
+      "choices": {
+        "OR1": "o6",
+        "OR2": "o9"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    }
+  ],
+  "2": [
+    {
+      "route_id": "R01",
+      "label": "Zenodo source route 1",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R02",
+      "label": "Zenodo source route 2",
+      "operations": [
+        "o9",
+        "o10",
+        "o11",
+        "o12",
+        "o13",
+        "o14",
+        "o15",
+        "o16"
+      ],
+      "precedences": [
+        [
+          "o9",
+          "o10"
+        ],
+        [
+          "o10",
+          "o11"
+        ],
+        [
+          "o11",
+          "o12"
+        ],
+        [
+          "o12",
+          "o13"
+        ],
+        [
+          "o13",
+          "o14"
+        ],
+        [
+          "o14",
+          "o15"
+        ],
+        [
+          "o15",
+          "o16"
+        ]
+      ],
+      "choices": {
+        "OR1": "o9"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    }
+  ],
+  "3": [
+    {
+      "route_id": "R01",
+      "label": "Zenodo source route 1",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o5",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R02",
+      "label": "Zenodo source route 2",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o10",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o10"
+        ],
+        [
+          "o10",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o5",
+        "OR3": "o10"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R03",
+      "label": "Zenodo source route 3",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o9",
+        "o6",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o9"
+        ],
+        [
+          "o9",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o9",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R04",
+      "label": "Zenodo source route 4",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o9",
+        "o10",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o9"
+        ],
+        [
+          "o9",
+          "o10"
+        ],
+        [
+          "o10",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o9",
+        "OR3": "o10"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R05",
+      "label": "Zenodo source route 5",
+      "operations": [
+        "o8",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o8",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o8",
+        "OR2": "o5",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R06",
+      "label": "Zenodo source route 6",
+      "operations": [
+        "o8",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o10",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o8",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o10"
+        ],
+        [
+          "o10",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o8",
+        "OR2": "o5",
+        "OR3": "o10"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R07",
+      "label": "Zenodo source route 7",
+      "operations": [
+        "o8",
+        "o2",
+        "o3",
+        "o4",
+        "o9",
+        "o6",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o8",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o9"
+        ],
+        [
+          "o9",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o8",
+        "OR2": "o9",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R08",
+      "label": "Zenodo source route 8",
+      "operations": [
+        "o8",
+        "o2",
+        "o3",
+        "o4",
+        "o9",
+        "o10",
+        "o7"
+      ],
+      "precedences": [
+        [
+          "o8",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o9"
+        ],
+        [
+          "o9",
+          "o10"
+        ],
+        [
+          "o10",
+          "o7"
+        ]
+      ],
+      "choices": {
+        "OR1": "o8",
+        "OR2": "o9",
+        "OR3": "o10"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    }
+  ],
+  "4": [
+    {
+      "route_id": "R01",
+      "label": "Zenodo source route 1",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o5",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R02",
+      "label": "Zenodo source route 2",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o11",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o11"
+        ],
+        [
+          "o11",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o5",
+        "OR3": "o11"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R03",
+      "label": "Zenodo source route 3",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o10",
+        "o6",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o10"
+        ],
+        [
+          "o10",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o10",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R04",
+      "label": "Zenodo source route 4",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o10",
+        "o11",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o10"
+        ],
+        [
+          "o10",
+          "o11"
+        ],
+        [
+          "o11",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o10",
+        "OR3": "o11"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R05",
+      "label": "Zenodo source route 5",
+      "operations": [
+        "o9",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o9",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o9",
+        "OR2": "o5",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R06",
+      "label": "Zenodo source route 6",
+      "operations": [
+        "o9",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o11",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o9",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o11"
+        ],
+        [
+          "o11",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o9",
+        "OR2": "o5",
+        "OR3": "o11"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R07",
+      "label": "Zenodo source route 7",
+      "operations": [
+        "o9",
+        "o2",
+        "o3",
+        "o4",
+        "o10",
+        "o6",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o9",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o10"
+        ],
+        [
+          "o10",
+          "o6"
+        ],
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o9",
+        "OR2": "o10",
+        "OR3": "o6"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R08",
+      "label": "Zenodo source route 8",
+      "operations": [
+        "o9",
+        "o2",
+        "o3",
+        "o4",
+        "o10",
+        "o11",
+        "o7",
+        "o8"
+      ],
+      "precedences": [
+        [
+          "o9",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o10"
+        ],
+        [
+          "o10",
+          "o11"
+        ],
+        [
+          "o11",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ]
+      ],
+      "choices": {
+        "OR1": "o9",
+        "OR2": "o10",
+        "OR3": "o11"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    }
+  ],
+  "5": [
+    {
+      "route_id": "R01",
+      "label": "Zenodo source route 1",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o11",
+        "o12"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o11"
+        ],
+        [
+          "o11",
+          "o12"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o12"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R02",
+      "label": "Zenodo source route 2",
+      "operations": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o11",
+        "o13"
+      ],
+      "precedences": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o2",
+          "o3"
+        ],
+        [
+          "o3",
+          "o4"
+        ],
+        [
+          "o4",
+          "o5"
+        ],
+        [
+          "o5",
+          "o11"
+        ],
+        [
+          "o11",
+          "o13"
+        ]
+      ],
+      "choices": {
+        "OR1": "o1",
+        "OR2": "o13"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R03",
+      "label": "Zenodo source route 3",
+      "operations": [
+        "o6",
+        "o7",
+        "o8",
+        "o9",
+        "o10",
+        "o11",
+        "o12"
+      ],
+      "precedences": [
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ],
+        [
+          "o8",
+          "o9"
+        ],
+        [
+          "o9",
+          "o10"
+        ],
+        [
+          "o10",
+          "o11"
+        ],
+        [
+          "o11",
+          "o12"
+        ]
+      ],
+      "choices": {
+        "OR1": "o6",
+        "OR2": "o12"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    },
+    {
+      "route_id": "R04",
+      "label": "Zenodo source route 4",
+      "operations": [
+        "o6",
+        "o7",
+        "o8",
+        "o9",
+        "o10",
+        "o11",
+        "o13"
+      ],
+      "precedences": [
+        [
+          "o6",
+          "o7"
+        ],
+        [
+          "o7",
+          "o8"
+        ],
+        [
+          "o8",
+          "o9"
+        ],
+        [
+          "o9",
+          "o10"
+        ],
+        [
+          "o10",
+          "o11"
+        ],
+        [
+          "o11",
+          "o13"
+        ]
+      ],
+      "choices": {
+        "OR1": "o6",
+        "OR2": "o13"
+      },
+      "source": {
+        "network_page": 2,
+        "origin": "source_network_manual_transcription"
+      }
+    }
+  ]
+}

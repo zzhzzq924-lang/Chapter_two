@@ -1,0 +1,150 @@
+{
+  "source": "simulation_extension",
+  "qualification_note": "Zenodo supplies process and time data, not qualification states; all a/h/B values below are simulated.",
+  "recovery_limit": 1,
+  "categories": {
+    "TURNING": {
+      "category_id": "TURNING",
+      "family": "TURNING",
+      "feature_class": "SOURCE_OPERATION_TYPE",
+      "description": "Source operation type: turning"
+    },
+    "DRILLING": {
+      "category_id": "DRILLING",
+      "family": "DRILLING",
+      "feature_class": "SOURCE_OPERATION_TYPE",
+      "description": "Source operation type: drilling"
+    },
+    "CUTOFF": {
+      "category_id": "CUTOFF",
+      "family": "CUTOFF",
+      "feature_class": "SOURCE_OPERATION_TYPE",
+      "description": "Source operation type: cutoff"
+    },
+    "MILLING": {
+      "category_id": "MILLING",
+      "family": "MILLING",
+      "feature_class": "SOURCE_OPERATION_TYPE",
+      "description": "Source operation type: milling"
+    },
+    "BORING": {
+      "category_id": "BORING",
+      "family": "BORING",
+      "feature_class": "SOURCE_OPERATION_TYPE",
+      "description": "Source operation type: boring"
+    },
+    "REAMING": {
+      "category_id": "REAMING",
+      "family": "REAMING",
+      "feature_class": "SOURCE_OPERATION_TYPE",
+      "description": "Source operation type: reaming"
+    }
+  },
+  "machines": [
+    {
+      "machine_id": 1,
+      "basic_categories": [
+        "BORING",
+        "CUTOFF",
+        "DRILLING",
+        "TURNING"
+      ]
+    },
+    {
+      "machine_id": 2,
+      "basic_categories": [
+        "BORING",
+        "CUTOFF",
+        "DRILLING",
+        "TURNING"
+      ]
+    },
+    {
+      "machine_id": 3,
+      "basic_categories": [
+        "BORING",
+        "CUTOFF",
+        "DRILLING",
+        "TURNING"
+      ]
+    },
+    {
+      "machine_id": 4,
+      "basic_categories": [
+        "MILLING"
+      ]
+    },
+    {
+      "machine_id": 5,
+      "basic_categories": [
+        "DRILLING",
+        "MILLING",
+        "REAMING"
+      ]
+    },
+    {
+      "machine_id": 6,
+      "basic_categories": [
+        "MILLING"
+      ]
+    },
+    {
+      "machine_id": 7,
+      "basic_categories": [
+        "DRILLING",
+        "REAMING"
+      ]
+    },
+    {
+      "machine_id": 8,
+      "basic_categories": [
+        "DRILLING"
+      ]
+    }
+  ],
+  "currently_qualified": {
+    "TURNING": [
+      1,
+      2
+    ],
+    "MILLING": [
+      4,
+      5
+    ],
+    "DRILLING": [
+      1,
+      2,
+      3,
+      7
+    ],
+    "CUTOFF": [
+      1,
+      2,
+      3
+    ],
+    "BORING": [
+      1,
+      2
+    ],
+    "REAMING": [
+      5,
+      7
+    ]
+  },
+  "recoverable": {
+    "TURNING": [
+      3
+    ],
+    "MILLING": [
+      6
+    ],
+    "DRILLING": [
+      8
+    ],
+    "CUTOFF": [],
+    "BORING": [
+      3
+    ],
+    "REAMING": []
+  }
+}
