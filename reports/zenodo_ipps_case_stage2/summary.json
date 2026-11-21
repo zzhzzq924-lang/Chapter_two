@@ -1,0 +1,26 @@
+{
+  "budgets": [
+    {
+      "budget": 0,
+      "runs": 5,
+      "valid_runs": 5,
+      "mean_final_cmax": 606400,
+      "mean_final_recovery_count": 0
+    },
+    {
+      "budget": 1,
+      "runs": 5,
+      "valid_runs": 5,
+      "mean_final_cmax": 600400,
+      "mean_final_recovery_count": 1
+    },
+    {
+      "budget": 2,
+      "runs": 5,
+      "valid_runs": 5,
+      "mean_final_cmax": 600400,
+      "mean_final_recovery_count": 1
+    }
+  ],
+  "formal_b1_runs": 5
+}

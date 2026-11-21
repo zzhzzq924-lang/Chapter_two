@@ -1,0 +1,4855 @@
+{
+  "kg_joint_calls": 20,
+  "kg_joint_feasible": 20,
+  "kg_joint_best_updates": 0,
+  "kg_joint_structure_changes": 0,
+  "kg_joint_records": [
+    {
+      "iteration": 3,
+      "operator": "kg_joint",
+      "operator_weight": 1.0,
+      "operator_selection_probability": 0.142857,
+      "operator_selection_probabilities": {
+        "random": 0.142857,
+        "critical_path": 0.142857,
+        "bottleneck_machine": 0.142857,
+        "qualification_shared": 0.142857,
+        "recovery_budget": 0.142857,
+        "fusion": 0.142857,
+        "kg_joint": 0.142857
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 9.409,
+      "temperature_recovery": 0.9409,
+      "neighborhood_size": 2,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001119,
+      "selection_time_s": 0.080313,
+      "repair_time_s": 0.06247,
+      "validation_time_s": 0.000294,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.081804,
+      "cumulative_time_s": 0.443932,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.004844,
+      "kg_mask_generation_time_s": 0.011792,
+      "selection_mode": "value_ranked",
+      "selected_action_score": null,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": null,
+      "score_machine_domains": null,
+      "indicator_scope": null,
+      "selection_strategy": "legacy_exploration",
+      "score_time_s": 0.0,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.081814
+    },
+    {
+      "iteration": 9,
+      "operator": "kg_joint",
+      "operator_weight": 0.7,
+      "operator_selection_probability": 0.121798,
+      "operator_selection_probabilities": {
+        "random": 0.170936,
+        "critical_path": 0.121798,
+        "bottleneck_machine": 0.170936,
+        "qualification_shared": 0.121798,
+        "recovery_budget": 0.121798,
+        "fusion": 0.170936,
+        "kg_joint": 0.121798
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 7.837434,
+      "temperature_recovery": 0.783743,
+      "neighborhood_size": 2,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001419,
+      "selection_time_s": 0.090552,
+      "repair_time_s": 0.06426,
+      "validation_time_s": 0.000303,
+      "acceptance_time_s": 1e-05,
+      "iteration_time_s": 0.092377,
+      "cumulative_time_s": 1.163686,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003531,
+      "kg_mask_generation_time_s": 0.021436,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.005181,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.092388
+    },
+    {
+      "iteration": 17,
+      "operator": "kg_joint",
+      "operator_weight": 0.49,
+      "operator_selection_probability": 0.085312,
+      "operator_selection_probabilities": {
+        "random": 0.118814,
+        "critical_path": 0.198579,
+        "bottleneck_machine": 0.124397,
+        "qualification_shared": 0.085312,
+        "recovery_budget": 0.141148,
+        "fusion": 0.246438,
+        "kg_joint": 0.085312
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.079828,
+      "temperature_recovery": 0.807983,
+      "neighborhood_size": 3,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001454,
+      "selection_time_s": 0.080473,
+      "repair_time_s": 0.061346,
+      "validation_time_s": 0.000514,
+      "acceptance_time_s": 9e-06,
+      "iteration_time_s": 0.082525,
+      "cumulative_time_s": 3.760065,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.005812,
+      "kg_mask_generation_time_s": 0.011742,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000144,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.082534
+    },
+    {
+      "iteration": 35,
+      "operator": "kg_joint",
+      "operator_weight": 0.843,
+      "operator_selection_probability": 0.141773,
+      "operator_selection_probabilities": {
+        "random": 0.141294,
+        "critical_path": 0.101049,
+        "bottleneck_machine": 0.089311,
+        "qualification_shared": 0.061921,
+        "recovery_budget": 0.300998,
+        "fusion": 0.163653,
+        "kg_joint": 0.141773
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.58734,
+      "temperature_recovery": 0.858734,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001534,
+      "selection_time_s": 0.095664,
+      "repair_time_s": 0.067396,
+      "validation_time_s": 0.000307,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.097624,
+      "cumulative_time_s": 24.23354,
+      "weight_updated": true,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003567,
+      "kg_mask_generation_time_s": 0.023459,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.006468,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.097632
+    },
+    {
+      "iteration": 36,
+      "operator": "kg_joint",
+      "operator_weight": 0.5901,
+      "operator_selection_probability": 0.129803,
+      "operator_selection_probabilities": {
+        "random": 0.181748,
+        "critical_path": 0.0927,
+        "bottleneck_machine": 0.114089,
+        "qualification_shared": 0.057051,
+        "recovery_budget": 0.274871,
+        "fusion": 0.149737,
+        "kg_joint": 0.129803
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.32972,
+      "temperature_recovery": 0.832972,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001025,
+      "selection_time_s": 0.07865,
+      "repair_time_s": 0.06057,
+      "validation_time_s": 0.000404,
+      "acceptance_time_s": 9e-06,
+      "iteration_time_s": 0.080165,
+      "cumulative_time_s": 24.313711,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003854,
+      "kg_mask_generation_time_s": 0.012693,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000141,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.080174
+    },
+    {
+      "iteration": 38,
+      "operator": "kg_joint",
+      "operator_weight": 0.5901,
+      "operator_selection_probability": 0.129803,
+      "operator_selection_probabilities": {
+        "random": 0.181748,
+        "critical_path": 0.0927,
+        "bottleneck_machine": 0.114089,
+        "qualification_shared": 0.057051,
+        "recovery_budget": 0.274871,
+        "fusion": 0.149737,
+        "kg_joint": 0.129803
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 7.837434,
+      "temperature_recovery": 0.783743,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001072,
+      "selection_time_s": 0.096207,
+      "repair_time_s": 0.068281,
+      "validation_time_s": 0.000314,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.097673,
+      "cumulative_time_s": 26.436261,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003784,
+      "kg_mask_generation_time_s": 0.022744,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.005251,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.097681
+    },
+    {
+      "iteration": 59,
+      "operator": "kg_joint",
+      "operator_weight": 0.91307,
+      "operator_selection_probability": 0.238298,
+      "operator_selection_probabilities": {
+        "random": 0.185526,
+        "critical_path": 0.042884,
+        "bottleneck_machine": 0.186926,
+        "qualification_shared": 0.138299,
+        "recovery_budget": 0.115825,
+        "fusion": 0.092241,
+        "kg_joint": 0.238298
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 7.602311,
+      "temperature_recovery": 0.760231,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001322,
+      "selection_time_s": 0.077828,
+      "repair_time_s": 0.059931,
+      "validation_time_s": 0.000332,
+      "acceptance_time_s": 1e-05,
+      "iteration_time_s": 0.079567,
+      "cumulative_time_s": 61.730918,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003485,
+      "kg_mask_generation_time_s": 0.013111,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000148,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.079575
+    },
+    {
+      "iteration": 70,
+      "operator": "kg_joint",
+      "operator_weight": 0.989149,
+      "operator_selection_probability": 0.252223,
+      "operator_selection_probabilities": {
+        "random": 0.092688,
+        "critical_path": 0.031629,
+        "bottleneck_machine": 0.217029,
+        "qualification_shared": 0.259389,
+        "recovery_budget": 0.0816,
+        "fusion": 0.065442,
+        "kg_joint": 0.252223
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 7.374241,
+      "temperature_recovery": 0.737424,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001335,
+      "selection_time_s": 0.095451,
+      "repair_time_s": 0.06754,
+      "validation_time_s": 0.000314,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.097227,
+      "cumulative_time_s": 79.857463,
+      "weight_updated": true,
+      "stagnation_triggered": true,
+      "stagnation_actions": [
+        "reset_current_to_best",
+        "temperature_restart",
+        "boost_underused_operators"
+      ],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.004992,
+      "kg_mask_generation_time_s": 0.021722,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.005187,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.097234
+    },
+    {
+      "iteration": 71,
+      "operator": "kg_joint",
+      "operator_weight": 1.042404,
+      "operator_selection_probability": 0.249398,
+      "operator_selection_probabilities": {
+        "random": 0.087382,
+        "critical_path": 0.03011,
+        "bottleneck_machine": 0.14495,
+        "qualification_shared": 0.254103,
+        "recovery_budget": 0.05603,
+        "fusion": 0.178027,
+        "kg_joint": 0.249398
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 9.7,
+      "temperature_recovery": 0.97,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001238,
+      "selection_time_s": 0.078376,
+      "repair_time_s": 0.061204,
+      "validation_time_s": 0.000339,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.080055,
+      "cumulative_time_s": 79.937525,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003775,
+      "kg_mask_generation_time_s": 0.011898,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000147,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.080063
+    },
+    {
+      "iteration": 72,
+      "operator": "kg_joint",
+      "operator_weight": 1.042404,
+      "operator_selection_probability": 0.249398,
+      "operator_selection_probabilities": {
+        "random": 0.087382,
+        "critical_path": 0.03011,
+        "bottleneck_machine": 0.14495,
+        "qualification_shared": 0.254103,
+        "recovery_budget": 0.05603,
+        "fusion": 0.178027,
+        "kg_joint": 0.249398
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 9.409,
+      "temperature_recovery": 0.9409,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001163,
+      "selection_time_s": 0.094891,
+      "repair_time_s": 0.067506,
+      "validation_time_s": 0.000316,
+      "acceptance_time_s": 9e-06,
+      "iteration_time_s": 0.096447,
+      "cumulative_time_s": 80.033984,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003315,
+      "kg_mask_generation_time_s": 0.022642,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.005573,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.096456
+    },
+    {
+      "iteration": 73,
+      "operator": "kg_joint",
+      "operator_weight": 1.042404,
+      "operator_selection_probability": 0.249398,
+      "operator_selection_probabilities": {
+        "random": 0.087382,
+        "critical_path": 0.03011,
+        "bottleneck_machine": 0.14495,
+        "qualification_shared": 0.254103,
+        "recovery_budget": 0.05603,
+        "fusion": 0.178027,
+        "kg_joint": 0.249398
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 9.12673,
+      "temperature_recovery": 0.912673,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.00103,
+      "selection_time_s": 0.077165,
+      "repair_time_s": 0.059646,
+      "validation_time_s": 0.000507,
+      "acceptance_time_s": 1.5e-05,
+      "iteration_time_s": 0.078847,
+      "cumulative_time_s": 80.112819,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003525,
+      "kg_mask_generation_time_s": 0.012267,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000144,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.078862
+    },
+    {
+      "iteration": 74,
+      "operator": "kg_joint",
+      "operator_weight": 1.042404,
+      "operator_selection_probability": 0.249398,
+      "operator_selection_probabilities": {
+        "random": 0.087382,
+        "critical_path": 0.03011,
+        "bottleneck_machine": 0.14495,
+        "qualification_shared": 0.254103,
+        "recovery_budget": 0.05603,
+        "fusion": 0.178027,
+        "kg_joint": 0.249398
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.852928,
+      "temperature_recovery": 0.885293,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action TURNING@M3 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        5
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 40,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001137,
+      "selection_time_s": 0.090262,
+      "repair_time_s": 0.07089,
+      "validation_time_s": 0.000332,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.091814,
+      "cumulative_time_s": 80.20468,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "TURNING@M3",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R01"
+      ],
+      "kg_related_jobs": [
+        1,
+        5
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 40,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003566,
+      "kg_mask_generation_time_s": 0.014328,
+      "selection_mode": "value_ranked",
+      "selected_action_score": null,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": null,
+      "score_machine_domains": null,
+      "indicator_scope": null,
+      "selection_strategy": "legacy_exploration",
+      "score_time_s": 0.0,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.091822
+    },
+    {
+      "iteration": 77,
+      "operator": "kg_joint",
+      "operator_weight": 0.729683,
+      "operator_selection_probability": 0.192223,
+      "operator_selection_probabilities": {
+        "random": 0.094717,
+        "critical_path": 0.024689,
+        "bottleneck_machine": 0.157547,
+        "qualification_shared": 0.276678,
+        "recovery_budget": 0.060499,
+        "fusion": 0.193647,
+        "kg_joint": 0.192223
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.079828,
+      "temperature_recovery": 0.807983,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001122,
+      "selection_time_s": 0.080861,
+      "repair_time_s": 0.063094,
+      "validation_time_s": 0.000315,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.082376,
+      "cumulative_time_s": 83.669508,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003412,
+      "kg_mask_generation_time_s": 0.013139,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000145,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.082384
+    },
+    {
+      "iteration": 79,
+      "operator": "kg_joint",
+      "operator_weight": 0.729683,
+      "operator_selection_probability": 0.192223,
+      "operator_selection_probabilities": {
+        "random": 0.094717,
+        "critical_path": 0.024689,
+        "bottleneck_machine": 0.157547,
+        "qualification_shared": 0.276678,
+        "recovery_budget": 0.060499,
+        "fusion": 0.193647,
+        "kg_joint": 0.192223
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 7.602311,
+      "temperature_recovery": 0.760231,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001129,
+      "selection_time_s": 0.096028,
+      "repair_time_s": 0.068184,
+      "validation_time_s": 0.000328,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.097568,
+      "cumulative_time_s": 85.17206,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.004794,
+      "kg_mask_generation_time_s": 0.021777,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.004976,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.097576
+    },
+    {
+      "iteration": 87,
+      "operator": "kg_joint",
+      "operator_weight": 0.510778,
+      "operator_selection_probability": 0.136355,
+      "operator_selection_probabilities": {
+        "random": 0.068282,
+        "critical_path": 0.024643,
+        "bottleneck_machine": 0.283633,
+        "qualification_shared": 0.200842,
+        "recovery_budget": 0.060357,
+        "fusion": 0.225889,
+        "kg_joint": 0.136355
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.079828,
+      "temperature_recovery": 0.807983,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001025,
+      "selection_time_s": 0.094659,
+      "repair_time_s": 0.061489,
+      "validation_time_s": 0.000338,
+      "acceptance_time_s": 1e-05,
+      "iteration_time_s": 0.096108,
+      "cumulative_time_s": 97.762056,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.004761,
+      "kg_mask_generation_time_s": 0.026998,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000185,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.096116
+    },
+    {
+      "iteration": 111,
+      "operator": "kg_joint",
+      "operator_weight": 0.857545,
+      "operator_selection_probability": 0.154598,
+      "operator_selection_probabilities": {
+        "random": 0.19,
+        "critical_path": 0.161628,
+        "bottleneck_machine": 0.101095,
+        "qualification_shared": 0.113785,
+        "recovery_budget": 0.078529,
+        "fusion": 0.200365,
+        "kg_joint": 0.154598
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 9.7,
+      "temperature_recovery": 0.97,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001025,
+      "selection_time_s": 0.094492,
+      "repair_time_s": 0.067132,
+      "validation_time_s": 0.000315,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.095917,
+      "cumulative_time_s": 136.874847,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.00338,
+      "kg_mask_generation_time_s": 0.022177,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.005066,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.095926
+    },
+    {
+      "iteration": 114,
+      "operator": "kg_joint",
+      "operator_weight": 0.857545,
+      "operator_selection_probability": 0.154598,
+      "operator_selection_probabilities": {
+        "random": 0.19,
+        "critical_path": 0.161628,
+        "bottleneck_machine": 0.101095,
+        "qualification_shared": 0.113785,
+        "recovery_budget": 0.078529,
+        "fusion": 0.200365,
+        "kg_joint": 0.154598
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.852928,
+      "temperature_recovery": 0.885293,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.00123,
+      "selection_time_s": 0.076539,
+      "repair_time_s": 0.058754,
+      "validation_time_s": 0.000314,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.07817,
+      "cumulative_time_s": 140.117796,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.0034,
+      "kg_mask_generation_time_s": 0.013111,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000146,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.078177
+    },
+    {
+      "iteration": 126,
+      "operator": "kg_joint",
+      "operator_weight": 1.100281,
+      "operator_selection_probability": 0.219543,
+      "operator_selection_probabilities": {
+        "random": 0.155028,
+        "critical_path": 0.113926,
+        "bottleneck_machine": 0.080976,
+        "qualification_shared": 0.223386,
+        "recovery_budget": 0.046412,
+        "fusion": 0.16073,
+        "kg_joint": 0.219543
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.32972,
+      "temperature_recovery": 0.832972,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001064,
+      "selection_time_s": 0.092666,
+      "repair_time_s": 0.066563,
+      "validation_time_s": 0.00031,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.094118,
+      "cumulative_time_s": 160.17101,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.003474,
+      "kg_mask_generation_time_s": 0.021291,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.004397,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.094126
+    },
+    {
+      "iteration": 135,
+      "operator": "kg_joint",
+      "operator_weight": 1.120197,
+      "operator_selection_probability": 0.18991,
+      "operator_selection_probabilities": {
+        "random": 0.094636,
+        "critical_path": 0.178973,
+        "bottleneck_machine": 0.069546,
+        "qualification_shared": 0.271488,
+        "recovery_budget": 0.040333,
+        "fusion": 0.155115,
+        "kg_joint": 0.18991
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.58734,
+      "temperature_recovery": 0.858734,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 0,
+        "assignment_variables": 24,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001151,
+      "selection_time_s": 0.079288,
+      "repair_time_s": 0.059697,
+      "validation_time_s": 0.000318,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.080906,
+      "cumulative_time_s": 174.266909,
+      "weight_updated": true,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "A",
+      "kg_actual_mode": "A",
+      "kg_route_change": null,
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 0,
+      "kg_released_x": 24,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.004324,
+      "kg_mask_generation_time_s": 0.014026,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.0,
+      "selected_action_rank": 1,
+      "legacy_selected_action_rank": 1,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 0.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {},
+        "new_route": {}
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.000144,
+      "candidate_count": 2,
+      "requested_route_change": false,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.080914
+    },
+    {
+      "iteration": 137,
+      "operator": "kg_joint",
+      "operator_weight": 0.784138,
+      "operator_selection_probability": 0.159612,
+      "operator_selection_probabilities": {
+        "random": 0.111413,
+        "critical_path": 0.211921,
+        "bottleneck_machine": 0.059201,
+        "qualification_shared": 0.227666,
+        "recovery_budget": 0.046697,
+        "fusion": 0.183489,
+        "kg_joint": 0.159612
+      },
+      "adaptive_weights": true,
+      "temperature_cmax": 8.079828,
+      "temperature_recovery": 0.807983,
+      "neighborhood_size": 5,
+      "local_timing_mode": "global_resequence",
+      "repair_scope_mode": "knowledge_scoped_repair",
+      "knowledge_analysis_enabled": true,
+      "selection_reasons": [
+        "dynamic joint action MILLING@M6 / DRILLING@M8"
+      ],
+      "scope_fallback": false,
+      "scope_fallback_reason": "",
+      "selected_jobs": [
+        1,
+        2
+      ],
+      "released_decision_counts": {
+        "jobs": 2,
+        "route_choice_variables": 2,
+        "assignment_variables": 39,
+        "released_qualification_variables": 2
+      },
+      "released_qualification_pairs": [
+        [
+          "DRILLING",
+          8
+        ],
+        [
+          "MILLING",
+          6
+        ]
+      ],
+      "fixed_qualification_pairs": [
+        [
+          "BORING",
+          3
+        ],
+        [
+          "TURNING",
+          3
+        ]
+      ],
+      "actual_decision_changes": {
+        "route_changes": 0,
+        "assignment_changes": 0,
+        "start_changes": 0,
+        "recovery_changes": 0,
+        "unselected_route_changes": 0,
+        "unselected_assignment_changes": 0,
+        "unselected_start_changes": 0
+      },
+      "current_cmax_before": 600400,
+      "current_recovery_before": 1,
+      "best_cmax_before": 600400,
+      "best_recovery_before": 1,
+      "repair_status": "OPTIMAL",
+      "candidate_cmax": 600400,
+      "candidate_recovery_count": 1,
+      "candidate_feasible": true,
+      "accepted": true,
+      "acceptance_probability": 1.0,
+      "acceptance_reason": "EQUAL_LEX_SOLUTION",
+      "delta_cmax": 0,
+      "delta_recovery_count": 0,
+      "best_updated": false,
+      "current_cmax_after": 600400,
+      "current_recovery_after": 1,
+      "best_cmax_after": 600400,
+      "best_recovery_after": 1,
+      "reward": 0.0,
+      "reward_type": "ORIGINAL_SOLUTION",
+      "candidate_same_as_current": true,
+      "structure_changed": false,
+      "association_time_s": 0.001435,
+      "selection_time_s": 0.093156,
+      "repair_time_s": 0.065582,
+      "validation_time_s": 0.000317,
+      "acceptance_time_s": 8e-06,
+      "iteration_time_s": 0.094994,
+      "cumulative_time_s": 176.365672,
+      "weight_updated": false,
+      "stagnation_triggered": false,
+      "stagnation_actions": [],
+      "diversity_control_enabled": true,
+      "diversity_triggered": false,
+      "diversity_original_jobs": [],
+      "diversity_resampled_jobs": [],
+      "diversity_reselection_strategy": "disabled",
+      "diversity_resample_attempts": 0,
+      "diversity_history_key_seen": false,
+      "diversity_state_signature": "632f9876c07c6c18f21c6b7e23bb8a2f3b1c9ca2e7c13f5ade2f2a09db9a4711",
+      "kg_action_count": 2,
+      "kg_action_status": "CANDIDATE_VALID",
+      "kg_action_q_in": "MILLING@M6",
+      "kg_action_q_out": "DRILLING@M8",
+      "kg_requested_mode": "B",
+      "kg_actual_mode": "B",
+      "kg_route_change": [
+        1,
+        "R02"
+      ],
+      "kg_related_jobs": [
+        1,
+        2
+      ],
+      "kg_released_y": 2,
+      "kg_released_x": 39,
+      "kg_released_q": 2,
+      "kg_mask_valid": true,
+      "kg_mask_audit_status": "APPLIED",
+      "kg_validation_errors": [],
+      "kg_action_generation_time_s": 0.00489,
+      "kg_mask_generation_time_s": 0.021341,
+      "selection_mode": "value_ranked",
+      "selected_action_score": 0.1684688897188493,
+      "selected_action_rank": 2,
+      "legacy_selected_action_rank": 8,
+      "score_components": {
+        "Gcritical": 0.0,
+        "Gload": -2800.0,
+        "Groute": 4200.0,
+        "Gshare": 0.0
+      },
+      "score_machine_domains": {
+        "current_action": {
+          "1:R04:7": [
+            5,
+            6
+          ],
+          "2:R02:1": [
+            4,
+            6
+          ],
+          "2:R02:2": [
+            5,
+            6
+          ],
+          "2:R02:3": [
+            5,
+            6
+          ],
+          "2:R02:4": [
+            4,
+            6
+          ],
+          "2:R02:5": [
+            5,
+            6
+          ],
+          "2:R02:6": [
+            4,
+            6
+          ],
+          "2:R02:7": [
+            5,
+            6
+          ],
+          "2:R02:8": [
+            5,
+            6
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "baseline": {
+          "1:R04:1": [
+            1,
+            2
+          ],
+          "1:R04:2": [
+            1,
+            2
+          ],
+          "1:R04:3": [
+            1,
+            2
+          ],
+          "1:R04:4": [
+            1,
+            2
+          ],
+          "1:R04:5": [
+            7,
+            8
+          ],
+          "1:R04:6": [
+            1,
+            2,
+            3
+          ],
+          "1:R04:7": [
+            4,
+            5
+          ],
+          "1:R04:8": [
+            7,
+            8
+          ],
+          "1:R04:9": [
+            7,
+            8
+          ]
+        },
+        "new_route": {
+          "1:R02:1": [
+            2
+          ],
+          "1:R02:2": [
+            2
+          ],
+          "1:R02:3": [
+            2
+          ],
+          "1:R02:4": [
+            2
+          ],
+          "1:R02:5": [
+            2
+          ],
+          "1:R02:6": [
+            2
+          ],
+          "1:R02:7": [
+            4,
+            6
+          ],
+          "1:R02:8": [
+            7
+          ],
+          "1:R02:9": [
+            7
+          ]
+        },
+        "baseline_lower_bound": 146700.0,
+        "new_route_lower_bound": 142500.0
+      },
+      "indicator_scope": {
+        "Gcritical": "current-route action candidate_machines only",
+        "Gload": "current-route action candidate_machines only",
+        "Gshare": "current-route target_operations only",
+        "Groute": "B-mode route domains only; A-mode is zero"
+      },
+      "selection_strategy": "value_ranked",
+      "score_time_s": 0.004418,
+      "candidate_count": 10,
+      "requested_route_change": true,
+      "actual_route_change": false,
+      "kg_joint_iteration_time_s": 0.095002
+    }
+  ],
+  "shared_recoverable_pairs": [
+    {
+      "pair": [
+        "MILLING",
+        6
+      ],
+      "potential_users": [
+        [
+          1,
+          "R02",
+          7
+        ],
+        [
+          1,
+          "R04",
+          7
+        ],
+        [
+          2,
+          "R02",
+          1
+        ],
+        [
+          2,
+          "R02",
+          2
+        ],
+        [
+          2,
+          "R02",
+          3
+        ],
+        [
+          2,
+          "R02",
+          4
+        ],
+        [
+          2,
+          "R02",
+          5
+        ],
+        [
+          2,
+          "R02",
+          6
+        ],
+        [
+          2,
+          "R02",
+          7
+        ],
+        [
+          2,
+          "R02",
+          8
+        ],
+        [
+          5,
+          "R03",
+          1
+        ],
+        [
+          5,
+          "R03",
+          2
+        ],
+        [
+          5,
+          "R03",
+          3
+        ],
+        [
+          5,
+          "R03",
+          4
+        ],
+        [
+          5,
+          "R03",
+          5
+        ],
+        [
+          5,
+          "R04",
+          1
+        ],
+        [
+          5,
+          "R04",
+          2
+        ],
+        [
+          5,
+          "R04",
+          3
+        ],
+        [
+          5,
+          "R04",
+          4
+        ],
+        [
+          5,
+          "R04",
+          5
+        ]
+      ]
+    },
+    {
+      "pair": [
+        "TURNING",
+        3
+      ],
+      "potential_users": [
+        [
+          1,
+          "R01",
+          1
+        ],
+        [
+          1,
+          "R01",
+          2
+        ],
+        [
+          1,
+          "R01",
+          3
+        ],
+        [
+          1,
+          "R01",
+          4
+        ],
+        [
+          1,
+          "R01",
+          7
+        ],
+        [
+          1,
+          "R02",
+          1
+        ],
+        [
+          1,
+          "R02",
+          2
+        ],
+        [
+          1,
+          "R02",
+          3
+        ],
+        [
+          1,
+          "R02",
+          4
+        ],
+        [
+          1,
+          "R03",
+          1
+        ],
+        [
+          1,
+          "R03",
+          2
+        ],
+        [
+          1,
+          "R03",
+          3
+        ],
+        [
+          1,
+          "R03",
+          4
+        ],
+        [
+          1,
+          "R03",
+          7
+        ],
+        [
+          1,
+          "R04",
+          1
+        ],
+        [
+          1,
+          "R04",
+          2
+        ],
+        [
+          1,
+          "R04",
+          3
+        ],
+        [
+          1,
+          "R04",
+          4
+        ],
+        [
+          2,
+          "R01",
+          1
+        ],
+        [
+          2,
+          "R01",
+          2
+        ],
+        [
+          2,
+          "R01",
+          3
+        ],
+        [
+          2,
+          "R01",
+          4
+        ],
+        [
+          2,
+          "R01",
+          5
+        ],
+        [
+          2,
+          "R01",
+          6
+        ],
+        [
+          2,
+          "R01",
+          7
+        ],
+        [
+          2,
+          "R01",
+          8
+        ],
+        [
+          5,
+          "R01",
+          1
+        ],
+        [
+          5,
+          "R01",
+          2
+        ],
+        [
+          5,
+          "R01",
+          3
+        ],
+        [
+          5,
+          "R01",
+          4
+        ],
+        [
+          5,
+          "R01",
+          5
+        ],
+        [
+          5,
+          "R02",
+          1
+        ],
+        [
+          5,
+          "R02",
+          2
+        ],
+        [
+          5,
+          "R02",
+          3
+        ],
+        [
+          5,
+          "R02",
+          4
+        ],
+        [
+          5,
+          "R02",
+          5
+        ]
+      ]
+    }
+  ]
+}

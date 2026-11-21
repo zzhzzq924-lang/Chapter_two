@@ -1,0 +1,19 @@
+{
+  "instance_path": "D:\\CODEX\\2026-10-28\\Chapter_two_job_nonoverlap_formal\\work\\zenodo_ipps_case\\data\\case_instance.json",
+  "instance_sha256": "375765c2146cc57fdabe63e83b8cfc9d000ac73640b8073a7cfc60fdf34acf76",
+  "graph_sha256": "f196368688112a78ae566e4e87108fdde5adea2d7e795bc9574a53fa92c3de7e",
+  "instance_hash": "a1777103c06806e37276388f641014a665c9de4573cf3b89bb204869a8335a90",
+  "mode": "formal",
+  "time_limit_s": 180.0,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "workers": 1,
+  "repair_time_limit_s": 2.0,
+  "algorithm": "KG-ALNS B2",
+  "solver_called_by_this_driver": true
+}
