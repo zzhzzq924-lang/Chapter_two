@@ -1,0 +1,51 @@
+{
+  "instance_id": "ZENODO_IPPS_15JOB_BATCH_B1",
+  "num_jobs": 15,
+  "seed": 103,
+  "iteration": 7,
+  "current_cmax": 1779200,
+  "current_recovery_count": 1,
+  "kg_action_q_in": "MILLING@M6",
+  "kg_action_q_out": "DRILLING@M8",
+  "kg_related_jobs": [
+    1,
+    6,
+    10
+  ],
+  "kg_requested_mode": "B",
+  "kg_actual_mode": "B",
+  "kg_route_change": [
+    1,
+    "R02"
+  ],
+  "kg_released_y": 2,
+  "kg_released_x": 33,
+  "kg_released_q": 2,
+  "kg_mask_valid": true,
+  "kg_mask_audit_status": "APPLIED",
+  "repair_status": "OPTIMAL",
+  "candidate_feasible": true,
+  "route_changes": 1,
+  "assignment_changes": 18,
+  "recovery_changes": 1,
+  "start_changes": 117,
+  "accepted": true,
+  "best_updated": true,
+  "candidate_same_as_current": false,
+  "candidate_cmax": 1779200,
+  "candidate_recovery_count": 0,
+  "best_cmax_before": 1779200,
+  "best_recovery_before": 1,
+  "best_cmax_after": 1779200,
+  "best_recovery_after": 0,
+  "kg_action_status": "CANDIDATE_VALID",
+  "kg_action_count": 3,
+  "selected_action_rank": 3,
+  "selection_strategy": "value_ranked",
+  "source_trace_file": "D:\\CODEX\\2026-10-28\\Chapter_two_job_nonoverlap_formal\\work\\zenodo_ipps_case\\batch_experiments\\batch_kg_formal180_runs.jsonl",
+  "source_trace_key": {
+    "instance_id": "ZENODO_IPPS_15JOB_BATCH_B1",
+    "seed": 103,
+    "iteration": 7
+  }
+}
