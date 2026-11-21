@@ -1,0 +1,9 @@
+{
+  "formal_and_quota_rows": 60,
+  "all_recorded_final_validation_ok": true,
+  "runs_by_file": {
+    "batch_kg_formal180_runs.jsonl": 10,
+    "batch_kg_budget0_60_runs.jsonl": 10,
+    "batch_kg_budget2_60_runs.jsonl": 10
+  }
+}

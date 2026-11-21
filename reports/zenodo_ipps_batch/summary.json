@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "num_jobs": 10,
+      "budget": 0,
+      "runs": 10,
+      "valid": 10,
+      "mean_initial_cmax": 1361500,
+      "mean_final_cmax": 1192800,
+      "mean_final_recovery_count": 0,
+      "kg_joint_calls": 36,
+      "kg_joint_structure_changes": 64
+    },
+    {
+      "num_jobs": 10,
+      "budget": 1,
+      "runs": 10,
+      "valid": 10,
+      "mean_initial_cmax": 1361500,
+      "mean_final_cmax": 1180800,
+      "mean_final_recovery_count": 1,
+      "kg_joint_calls": 158,
+      "kg_joint_structure_changes": 66
+    },
+    {
+      "num_jobs": 10,
+      "budget": 2,
+      "runs": 10,
+      "valid": 10,
+      "mean_initial_cmax": 1361500,
+      "mean_final_cmax": 1180800,
+      "mean_final_recovery_count": 1,
+      "kg_joint_calls": 82,
+      "kg_joint_structure_changes": 72
+    },
+    {
+      "num_jobs": 15,
+      "budget": 0,
+      "runs": 10,
+      "valid": 10,
+      "mean_initial_cmax": 1921600,
+      "mean_final_cmax": 1798993.2,
+      "mean_final_recovery_count": 0,
+      "kg_joint_calls": 24,
+      "kg_joint_structure_changes": 90
+    },
+    {
+      "num_jobs": 15,
+      "budget": 1,
+      "runs": 10,
+      "valid": 10,
+      "mean_initial_cmax": 1921600,
+      "mean_final_cmax": 1761200,
+      "mean_final_recovery_count": 1,
+      "kg_joint_calls": 152,
+      "kg_joint_structure_changes": 76
+    },
+    {
+      "num_jobs": 15,
+      "budget": 2,
+      "runs": 10,
+      "valid": 10,
+      "mean_initial_cmax": 1921600,
+      "mean_final_cmax": 1769039,
+      "mean_final_recovery_count": 1.4,
+      "kg_joint_calls": 34,
+      "kg_joint_structure_changes": 108
+    }
+  ],
+  "note": "B=1 formal180; B=0/B=2 quota diagnostics use 60-second budget"
+}
