@@ -1,0 +1,10 @@
+{
+  "status": "construction_validated_formal_runs_not_completed",
+  "scenarios": {"Z1":[1,1,1,1,1],"Z2":[2,2,2,2,2],"Z3":[3,3,3,3,3],"Z4":[3,3,2,1,1],"Z5":[1,1,2,3,3],"Z6":[5,5,2,2,1],"Z7":[1,2,2,5,5],"Z8":[4,4,4,4,4],"Z9":[6,6,4,2,2]},
+  "seeds": [101,102,103,104,105],
+  "budget": 1,
+  "search_time_limit_s": 180,
+  "repair_time_limit_s": 2,
+  "workers": 1,
+  "initial_method": "Deterministic-ECT-Initial"
+}

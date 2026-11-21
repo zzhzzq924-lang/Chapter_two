@@ -1,0 +1,89 @@
+{
+  "total_runs": 45,
+  "valid_runs": 45,
+  "error_runs": 0,
+  "sha256": "2844a2c635098f6567e388d60d5ca7c7c25ebc9860147efe89b7f91f2ba8d66e",
+  "by_scenario": {
+    "Z1": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 600400,
+      "std_final_cmax": 0.0,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 600400,
+      "max_final_cmax": 600400
+    },
+    "Z2": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 1180800,
+      "std_final_cmax": 0.0,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 1180800,
+      "max_final_cmax": 1180800
+    },
+    "Z3": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 1761200,
+      "std_final_cmax": 0.0,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 1761200,
+      "max_final_cmax": 1761200
+    },
+    "Z4": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 734300,
+      "std_final_cmax": 0.0,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 734300,
+      "max_final_cmax": 734300
+    },
+    "Z5": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 1627300,
+      "std_final_cmax": 0.0,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 1627300,
+      "max_final_cmax": 1627300
+    },
+    "Z6": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 864600,
+      "std_final_cmax": 0.0,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 864600,
+      "max_final_cmax": 864600
+    },
+    "Z7": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 2525139.6,
+      "std_final_cmax": 5660.286282512573,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 2520300,
+      "max_final_cmax": 2534298
+    },
+    "Z8": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 2343240,
+      "std_final_cmax": 2263.404515326414,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 2341600,
+      "max_final_cmax": 2346100
+    },
+    "Z9": {
+      "runs": 5,
+      "valid": 5,
+      "mean_final_cmax": 1448720,
+      "std_final_cmax": 268.32815729997475,
+      "mean_recovery_count": 1,
+      "min_final_cmax": 1448600,
+      "max_final_cmax": 1449200
+    }
+  }
+}
