@@ -22,6 +22,12 @@ for n in (10,15):
     for label in ('formal180','budget0_60','budget2_60'):
         p=BATCH/f'batch_kg_{label}_runs.jsonl'
         if p.exists(): rows.extend(read(p))
+# A rerun must not silently duplicate a previously completed key.
+unique={}
+for r in rows:
+    k=(r.get('instance_id'),r.get('budget'),r.get('seed'),r.get('algorithm'))
+    unique[k]=r
+rows=list(unique.values())
 with (REPORT/'batch_results.csv').open('w',newline='',encoding='utf-8-sig') as f:
     fields=['instance_id','num_jobs','budget','seed','algorithm','status','initial_cmax','final_cmax','initial_recovery_count','final_recovery_count','final_validation_ok','elapsed_s','kg_joint_calls','kg_joint_structure_changes']; w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); [w.writerow({k:r.get(k) for k in fields}) for r in rows]
 summary=[]
