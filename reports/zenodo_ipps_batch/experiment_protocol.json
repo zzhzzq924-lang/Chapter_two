@@ -1,0 +1,18 @@
+{
+  "source_instance_hash": "a1777103c06806e37276388f641014a665c9de4573cf3b89bb204869a8335a90",
+  "batch_instances": [
+    "D:\\CODEX\\2026-10-28\\Chapter_two_job_nonoverlap_formal\\work\\zenodo_ipps_case\\batch_experiments\\zenodo_batch_10.json",
+    "D:\\CODEX\\2026-10-28\\Chapter_two_job_nonoverlap_formal\\work\\zenodo_ipps_case\\batch_experiments\\zenodo_batch_15.json"
+  ],
+  "formal_budget_s": 180,
+  "quota_diagnostic_budget_s": 60,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "initial_method": "Deterministic-ECT-Initial",
+  "solver_workers": 1
+}

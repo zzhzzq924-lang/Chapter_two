@@ -1,0 +1,20 @@
+{
+  "instance_id": "ZENODO_IPPS_10JOB_BATCH_B1",
+  "instance_hash": "7b01bbd5d682f38ae44a4c77026ee5f936df6337554db6e6a841e5b8f24e00b4",
+  "jobs": 10,
+  "machines": 8,
+  "source_instance_hash": "a1777103c06806e37276388f641014a665c9de4573cf3b89bb204869a8335a90",
+  "simulation_note": "Batch simulation: 2 copies of each of five Zenodo part types; not original order quantities.",
+  "initial_cmax": 1361500,
+  "initial_recovery_count": 0,
+  "initial_validation_ok": true,
+  "machine_load_ms": {
+    "2": 533100,
+    "1": 484700,
+    "7": 1172800,
+    "3": 93600,
+    "4": 8200,
+    "5": 15400
+  },
+  "bottleneck_machine": 7
+}

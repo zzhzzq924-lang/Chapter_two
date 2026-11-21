@@ -1,0 +1,46 @@
+{
+  "five_job": {
+    "instance_id": "ZENODO_IPPS_5JOB_MACH8_B1",
+    "num_jobs": 5,
+    "budget": 1,
+    "seed": 101,
+    "algorithm": "cpsat",
+    "instance_hash": "a1777103c06806e37276388f641014a665c9de4573cf3b89bb204869a8335a90",
+    "status": "OPTIMAL",
+    "cmax": 600400,
+    "recovery_count": 1,
+    "makespan_bound": 600400.0,
+    "makespan_optimal": true,
+    "recovery_count_optimal": true,
+    "wall_time_s": 3.968383300001733,
+    "validation_ok": true
+  },
+  "ten_fifteen_job": [
+    {
+      "instance_id": "ZENODO_IPPS_10JOB_BATCH_B1",
+      "num_jobs": 10,
+      "seed": 101,
+      "status": "FEASIBLE",
+      "final_cmax": 1264499,
+      "final_recovery_count": 1,
+      "final_validation_ok": true,
+      "elapsed_s": 60.038552900077775,
+      "makespan_bound": 399000.0,
+      "makespan_optimal": false,
+      "recovery_count_optimal": false
+    },
+    {
+      "instance_id": "ZENODO_IPPS_15JOB_BATCH_B1",
+      "num_jobs": 15,
+      "seed": 101,
+      "status": "FEASIBLE",
+      "final_cmax": 2021320,
+      "final_recovery_count": 1,
+      "final_validation_ok": true,
+      "elapsed_s": 60.07426099991426,
+      "makespan_bound": 412754.0,
+      "makespan_optimal": false,
+      "recovery_count_optimal": false
+    }
+  ]
+}
