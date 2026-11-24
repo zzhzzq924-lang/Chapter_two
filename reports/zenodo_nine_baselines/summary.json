@@ -1,0 +1,13 @@
+{
+  "records": 162,
+  "by_algorithm": {
+    "cdr2": 9,
+    "cdr3": 9,
+    "cdr4": 9,
+    "ga": 45,
+    "nojoint": 45,
+    "kg_alns_b2": 45
+  },
+  "valid_records": 162,
+  "source_b2_sha256": "2844a2c635098f6567e388d60d5ca7c7c25ebc9860147efe89b7f91f2ba8d66e"
+}
