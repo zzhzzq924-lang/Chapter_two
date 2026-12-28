@@ -1,0 +1,84 @@
+{
+  "record_count": 40,
+  "unique_task_count": 40,
+  "exact_expected_coverage": true,
+  "independent_validation_passed": 40,
+  "budget_passed": 40,
+  "solution_hash_passed": 40,
+  "trace_hash_passed": 40,
+  "solver_reruns_during_packaging": 0,
+  "code_version_sha256": "81c5f5d2a63636829f9d8e00a18740dd42b91100b73f2db36f5e5ee22d19c5c8",
+  "source_file_transformations": [
+    {
+      "source_name": "audit_records.json",
+      "source_sha256": "a1e456204dcba6aa8c150966e939aa1e1cf305086620e8960c21158f5bb7d020",
+      "export_name": "audit_records.json",
+      "export_sha256": "e3eb77ab38da5f7e55568c34b291811915f3658848847d69c2658d25be1ba002",
+      "transformation": "local paths replaced by source-root labels"
+    },
+    {
+      "source_name": "audit_report.json",
+      "source_sha256": "762a305423f6ff7afed8cd049ad37c3be53379ed0e4336b3b76fa9cffa8b1148",
+      "export_name": "audit_report.json",
+      "export_sha256": "d79fecd3b7452cfc438804ecb46d265894a1ba54e9967f1c546b82788df287bc",
+      "transformation": "local paths replaced by source-root labels"
+    },
+    {
+      "source_name": "manifest.json",
+      "source_sha256": "847e612625cb87a5a4d95b2a1e7669fae0077d856e410b7a63f9aace2cbc7417",
+      "export_name": "manifest.json",
+      "export_sha256": "540adffb425c87c853783c0a599d1553d6a904ada0dd553d29a0bd171c72d48f",
+      "transformation": "local paths replaced by source-root labels"
+    },
+    {
+      "source_name": "preflight.json",
+      "source_sha256": "8903dba07f7d9f0388fb5f357c32f3885f1837308edc94b61f9646292318d7ec",
+      "export_name": "preflight.json",
+      "export_sha256": "3a03c7a7447b84dd4a43ba246045d481d1fa2b3ca16c49568f35115870402b52",
+      "transformation": "local paths replaced by source-root labels"
+    },
+    {
+      "source_name": "status.json",
+      "source_sha256": "95242e70f3f444e73ddc35753ac0bed1b249605710e41efd9712fdaac39607d7",
+      "export_name": "status.json",
+      "export_sha256": "da15e0155727a9e4d91c401ab85b207f3580f6df470d9f3fc717a94d329668a3",
+      "transformation": "local paths replaced by source-root labels"
+    },
+    {
+      "source_name": "summary.json",
+      "source_sha256": "51c5641cbcc345a84dc6d6e0843e6f27b6913ff47fb2fb0fa65a9c93a9c3108c",
+      "export_name": "summary.json",
+      "export_sha256": "ca0c572a92d7f21f57d1d15de9a76d01cbe2e8c510bcd1659d2e705cad58b739",
+      "transformation": "local paths replaced by source-root labels"
+    },
+    {
+      "source_name": "audit_inventory.csv",
+      "source_sha256": "fb7c832d2100d1d3136cc8b68b5566df940c39f6da355d4d5ecee73d1d779a91",
+      "export_name": "audit_inventory.csv",
+      "export_sha256": "0ba810eb2f99c4c9ee3ebbd7f9d828be8438d87034e300da0d0ca567cd3140d3",
+      "transformation": "local paths replaced by source-root labels; numerical values preserved"
+    },
+    {
+      "source_name": "audit_statistics.csv",
+      "source_sha256": "1ce468c9ff146ad1e1d8280dfae3a2b34b55fa436be2195c4442a9efaad6fe72",
+      "export_name": "audit_statistics.csv",
+      "export_sha256": "1ce468c9ff146ad1e1d8280dfae3a2b34b55fa436be2195c4442a9efaad6fe72",
+      "transformation": "local paths replaced by source-root labels; numerical values preserved"
+    },
+    {
+      "source_name": "m_ablation_statistics.csv",
+      "source_sha256": "3a623510cf3a40a157f187352b46eb6196443aab10ca6ce6256241e1f17bfd4a",
+      "export_name": "m_ablation_statistics.csv",
+      "export_sha256": "3a623510cf3a40a157f187352b46eb6196443aab10ca6ce6256241e1f17bfd4a",
+      "transformation": "local paths replaced by source-root labels; numerical values preserved"
+    },
+    {
+      "source_name": "paired_results.csv",
+      "source_sha256": "0cb167e6983d7c130e8ac5b002b86a53e9ee9b45dbbdbc78e59d2bea5476f671",
+      "export_name": "paired_results.csv",
+      "export_sha256": "0cb167e6983d7c130e8ac5b002b86a53e9ee9b45dbbdbc78e59d2bea5476f671",
+      "transformation": "local paths replaced by source-root labels; numerical values preserved"
+    }
+  ],
+  "limitations": "Existing historical validity fields are audited as recorded; new 40 NoJoint solutions independently validated by the selected old-model validator during solving."
+}
