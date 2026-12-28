@@ -1,0 +1,282 @@
+[
+  {
+    "run_id": "KG_MED_M01_seed101_NoJoint",
+    "trace_sha256": "7cf66eb88a7291afe19f4eb54d0ffa65696c70faf512761e49c6b848c99aafa4",
+    "solution_sha256": "25e6bfe32a568a66996ab04dbfe2ce39e2608daf87e31413218c613eb8bf2449",
+    "iterations": 92,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M01_seed102_NoJoint",
+    "trace_sha256": "b0179057c65be7d5e514fa80482c9f2a80b96f9045fc08e1270c9581bf69ae92",
+    "solution_sha256": "093141825fd18640771db91fd695f19911fbf6366d657450fd5d9762da154fc1",
+    "iterations": 97,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M01_seed103_NoJoint",
+    "trace_sha256": "9d5961db52bc4460c2b012193213c52facc7328d66fc1b959acc48e517491bd9",
+    "solution_sha256": "eeabe7b7ed84ed1b10b67ad15d6f0d4fa62feb64d5c577c03c397fad5faef094",
+    "iterations": 96,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M01_seed104_NoJoint",
+    "trace_sha256": "ee8516b5cd68773e6771596f5e4db20fb324c0eba98def9b2babc13d4838f036",
+    "solution_sha256": "f54a06e3af634039be177deed4e6956b286f4f3b37ac160e78617445603c6936",
+    "iterations": 94,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M01_seed105_NoJoint",
+    "trace_sha256": "2ff27764f37bf7dd04fbc66983353c634e0e0efe022df417e39910224b24c42a",
+    "solution_sha256": "ab987d305746526934286c5379d3873b4fc9a6e1bab9a103a168c37620825d1c",
+    "iterations": 109,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M02_seed101_NoJoint",
+    "trace_sha256": "74feded668acd2ba129302913bde46778e45389582c87f7cb668f9d287c16948",
+    "solution_sha256": "d85de410faea07edad73a3aaf2a404fb6837d637c1c7894db874bf963c0e7fe8",
+    "iterations": 115,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M02_seed102_NoJoint",
+    "trace_sha256": "f6026728088ea97d55a66bdfe4d08bd5c5c5ee1ffa14192f54872b362d4af9f1",
+    "solution_sha256": "4e765c8b7210ff3c89347ddbbe21cf381b33c3787b160aeff91874cb8774d865",
+    "iterations": 112,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M02_seed103_NoJoint",
+    "trace_sha256": "ff612ff202ff3d8ed4128bc63caea8358d564d41c57d4284dfa5ac821c8fba3c",
+    "solution_sha256": "a8feb7dad09c961e0f701f3ddc49da3fe80cb2f8bf39751d127b09384f7df090",
+    "iterations": 111,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M02_seed104_NoJoint",
+    "trace_sha256": "415c15c743f19cf5d4f3d86ea117dcbd0e3a9cbb646a4cd0942d7ad180e892a8",
+    "solution_sha256": "9588b84a61d84c0ebb48753149b2efa4c30cce7e97d27f5e4793b878121d8e2d",
+    "iterations": 114,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M02_seed105_NoJoint",
+    "trace_sha256": "8e6a6adc23f9a7f63907fdaa8b15af8fcd749b8d109558af640bf41ccd506dcb",
+    "solution_sha256": "41810d874507efa1faa4d3153fc8179ca0ea798d35d753841297e8eccb161cee",
+    "iterations": 111,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M03_seed101_NoJoint",
+    "trace_sha256": "a8598ba261a9bbbeddb69a2dcac8c1ae7ad2b5eea69a2e7f94321fed94df5751",
+    "solution_sha256": "cfa2fc8c6bca7a63d875bd1c0052023d08aa9ef711f67769bbcc8d7d1cc9cd5d",
+    "iterations": 96,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M03_seed102_NoJoint",
+    "trace_sha256": "f48614e95edbecd5c2b761b9986d757a461581018ffcd81e9c4d1d1c2d33e107",
+    "solution_sha256": "087039ec09e2c008a5831b4ab5a5fde7eeb8f20a0ac4fb0dc480b4e6217cae69",
+    "iterations": 99,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M03_seed103_NoJoint",
+    "trace_sha256": "84ad65f750083443c932b3a6557322ced99e915e45390a132d438e036a8ccaf0",
+    "solution_sha256": "8433c4059bfc105ac1180d9590fba7ef2c3ffd080618672f00a37ff054f7ce93",
+    "iterations": 91,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M03_seed104_NoJoint",
+    "trace_sha256": "c803824b596410e90cfc41f4fa2bd944c860bf520bf18b9b7635d247fd81d486",
+    "solution_sha256": "1f550e23c2a8b784026203ec21ac804d24ba500de0baaea0ee4e4f8a95dc5ee1",
+    "iterations": 94,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M03_seed105_NoJoint",
+    "trace_sha256": "afe6979c38fb32fc0ba84f97113e99048d23c9169689d42df9753bdfa545debb",
+    "solution_sha256": "71feee84fbd6bc85e65aba9f3bef285f5213e6265e03d5efadd82c793aa30783",
+    "iterations": 91,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M04_seed101_NoJoint",
+    "trace_sha256": "ef8a5cd76debc8079995cc0ea00e98612668f03f76305ec2bc63b473bcd1e5e7",
+    "solution_sha256": "e883062d060de595b65759ac221c7352f8c5459fec64d61a86c235b2c2917bf9",
+    "iterations": 126,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M04_seed102_NoJoint",
+    "trace_sha256": "d781529389ac3003d620dc55417ff72ba07122bdb8c781ab343b25993e7507b4",
+    "solution_sha256": "a6d18a4cecb1f0cd2b0a3c66c0556949167f5a1c1f3cebfa858ae4ea05bad486",
+    "iterations": 112,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M04_seed103_NoJoint",
+    "trace_sha256": "bb3ee512c490273970ea857fa3b60d4ffb6a31f62299d9a598eee500d5ea4d24",
+    "solution_sha256": "cbe08b5215e71ae2294cc182d3ad9e824ec0e211e56cbfb819166ef3db0bc14d",
+    "iterations": 114,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M04_seed104_NoJoint",
+    "trace_sha256": "b6623c2cc15540672d93724f4aa53b2b3152de0ef920b6b3fe05379b70165230",
+    "solution_sha256": "17dba01d84e2d9fc181bb98e3cea5f67da96be5f6f6409e210939c5cb58acfae",
+    "iterations": 108,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M04_seed105_NoJoint",
+    "trace_sha256": "bb77af9990ddf494b3ed861a67a1cec086a0f27c08087ab228ed4a7bf4463dc8",
+    "solution_sha256": "805fcb96fce20590af603851acb2a688db4024d841aa694d302263794762ab8f",
+    "iterations": 120,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M05_seed101_NoJoint",
+    "trace_sha256": "915a9b8bced5689e1e674a635f0c40ce693b7ac0d1414be6034cb1ad638404be",
+    "solution_sha256": "fc9d5e0574229c66a65f32a9e45948b7b4231c28711f3d88cf1378a11aee37a1",
+    "iterations": 89,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M05_seed102_NoJoint",
+    "trace_sha256": "e5d3eb84e635b34a9b72eca3625be75ed8e741e46b450db99b7a83eea5e788d3",
+    "solution_sha256": "d96b3e5600031cdd9d3b487919b8212522bd4a67e3cf66cd5cd9249a6aed4274",
+    "iterations": 89,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M05_seed103_NoJoint",
+    "trace_sha256": "5365827e6ec2f04044e88d817eb0495020f3ced832f81cd208602c95747efd01",
+    "solution_sha256": "45fa18849b10f8e0491e8a788f9c15fb5e1e06e8358f4caf678268a696d548fa",
+    "iterations": 90,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M05_seed104_NoJoint",
+    "trace_sha256": "4963118188cef196cc2b363ae336f3da839b334424682f22fb4cf4def8cd96c7",
+    "solution_sha256": "97a551fee8387f2b98a35db92cdf66ee87d5ab2fe6074216c59d5cc653cf5d9e",
+    "iterations": 92,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M05_seed105_NoJoint",
+    "trace_sha256": "b116a7aff18cad64d3774c4c5acf401a0ecb023fcd2d9b82c5259e7c290a2589",
+    "solution_sha256": "e74463c0e31a88dea8684d9170903df325b2e757c34e7c291d16663627abed49",
+    "iterations": 89,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M06_seed101_NoJoint",
+    "trace_sha256": "dc3afae61cf8f395f089d51b5e93eacd48fbdf950d1d70f8246f0308e5b96759",
+    "solution_sha256": "7d1ee3140396faaa682bccb55ef08a6f8eb04646814c6998f7a3e6ef8ab097da",
+    "iterations": 92,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M06_seed102_NoJoint",
+    "trace_sha256": "5b5d0fbbcbcba631459f10c1da11985ebe9ac215906c209ad234c46f2cb19dd4",
+    "solution_sha256": "da7648d26ce9ab46c095d879f8dc68b9af48550d2c68a0700fc477713d0f62ce",
+    "iterations": 88,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M06_seed103_NoJoint",
+    "trace_sha256": "159e6dbcf43095418e9c4cecd98a2accc020d00006874c2b3bf9aff903e0dd54",
+    "solution_sha256": "d3c2bb8bb68a7d31bc14b444cab22999bc0a826bdb0d1b23fd10461c53bcc444",
+    "iterations": 89,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M06_seed104_NoJoint",
+    "trace_sha256": "a26c061a3af265a2a5f3dd591eccd19e89c6d7d9421f8b62e293b6246bf12919",
+    "solution_sha256": "b5f29959b3521268cf2edccbc279d1b9fb0f2fc25d3fc703a590fe69ac478aa9",
+    "iterations": 90,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M06_seed105_NoJoint",
+    "trace_sha256": "a121b28c7a658e330480723f10feb72235482621778db0248a7ebbbe09839114",
+    "solution_sha256": "896af27bb120067d59380625768871ddfb94f61f45d491c24aa8f50042438f97",
+    "iterations": 90,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M07_seed101_NoJoint",
+    "trace_sha256": "69c233caf97060d5eeb5aaa8cd56d074afecf5cfa83b047da0474033e4257834",
+    "solution_sha256": "fb0376e518a56d0ea58ad7db9d98736b2180fa0a6b05271cfc8d30dfc5a09ea6",
+    "iterations": 105,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M07_seed102_NoJoint",
+    "trace_sha256": "119141988b1922459f3f4577a9b9fb552c2734cc09e7b0f59e4cfecd8e93d2a7",
+    "solution_sha256": "ef1885d3b06b6c6c2f17bcd890ff6351cfd4c3e3a75a1ca5a3cad9f05820e563",
+    "iterations": 93,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M07_seed103_NoJoint",
+    "trace_sha256": "8d4d4fe507c26eedf3a7163213448db35d7e12755255e12c6b7dd422a0c5eb7b",
+    "solution_sha256": "29ea4bde8b1057d1d99e1f2318d230ec4c12a1957eda80b5ff47b4b2e4648372",
+    "iterations": 88,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M07_seed104_NoJoint",
+    "trace_sha256": "bbf752f10a55f682549a2a1afb41cafc665d1d5a8f85bfd4760ea31ec4469ac9",
+    "solution_sha256": "68e645ed65985082f0255364632eb7d72b2104bef8151dd5449cad8f2790dbf9",
+    "iterations": 101,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M07_seed105_NoJoint",
+    "trace_sha256": "a10a64fc52f8356849afd9d3e227b31fb910fed4c410abac07e6c2529fab0c24",
+    "solution_sha256": "dbe27e06964736817a64b3b1fd9251eda2c444c23a9149afd0891cd0adbf655b",
+    "iterations": 94,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M08_seed101_NoJoint",
+    "trace_sha256": "e26b48bf43daa1ca03aea5110611690a222a3f0d9f4e8fb5416b4a4a09995c77",
+    "solution_sha256": "5d58fba553c6ac9548dc7333e1174c40600a1e1bddbf7cfd9b0f2e1bd04c2100",
+    "iterations": 88,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M08_seed102_NoJoint",
+    "trace_sha256": "803d68831d51642b53b8111497ca43079c4f5e136cd9682e7e263ba039aa5af8",
+    "solution_sha256": "4dc5460efd3e6b262d01fe2118275248d1bd938034ebe37fbe8d54fca1d5d239",
+    "iterations": 90,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M08_seed103_NoJoint",
+    "trace_sha256": "a89522b314f439b97ca97d46669dac34262832d54f0bf9ea4f3bc1843a3c1cc4",
+    "solution_sha256": "c21aa89de2669f4f625427fe6d7ec2a29c80511ac673921c101d6fcfbbee586a",
+    "iterations": 94,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M08_seed104_NoJoint",
+    "trace_sha256": "0733d2d283ecb19f4b5133e4a9c52ce3ce261c647dce8a093c87b426819d442d",
+    "solution_sha256": "71e38288bc818e99d57e08ea57af5fe3c1478da7e50362f0b723e403e5e349a3",
+    "iterations": 97,
+    "trace_storage": "local full trace; omitted from GitHub"
+  },
+  {
+    "run_id": "KG_MED_M08_seed105_NoJoint",
+    "trace_sha256": "91e4eebc6b2841375a193aa7082473d83b55c008b1935315701a28079f8c257c",
+    "solution_sha256": "2de027301b82a55146a39a29f64e0dde63a0a064e899685186da6bb19337dfbd",
+    "iterations": 104,
+    "trace_storage": "local full trace; omitted from GitHub"
+  }
+]
