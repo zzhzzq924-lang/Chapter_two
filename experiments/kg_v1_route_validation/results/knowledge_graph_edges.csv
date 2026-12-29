@@ -1,0 +1,863 @@
+﻿instance_id,subject_id,relation_type,object_id,attributes
+KG01,schema:Relation:JOB_HAS_FEATURE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG01,schema:Relation:JOB_HAS_FEATURE,SCHEMA_RANGE,schema:Entity:Feature,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG01,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_DOMAIN,schema:Entity:Feature,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG01,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_RANGE,schema:Entity:Requirement,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG01,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_DOMAIN,schema:Entity:Requirement,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG01,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG01,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG01,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG01,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG01,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG01,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG01,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG01,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG01,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG01,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG01,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG01,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Machine,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG01,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG01,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG01,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG01,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG01,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG01,schema:Relation:JOB_HAS_ROUTE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG01,schema:Relation:JOB_HAS_ROUTE,SCHEMA_RANGE,schema:Entity:Route,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG01,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Route,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG01,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG01,schema:Relation:OPERATION_USES_METHOD,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG01,schema:Relation:OPERATION_USES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG01,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG01,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG01,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG01,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG01,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG01,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG01,schema:Relation:SCHEMA_DOMAIN,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG01,schema:Relation:SCHEMA_DOMAIN,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG01,schema:Relation:SCHEMA_RANGE,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG01,schema:Relation:SCHEMA_RANGE,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG01,method:D,METHOD_USES_CATEGORY,category:镗,{}
+KG01,method:R,METHOD_USES_CATEGORY,category:铰,{}
+KG01,method:L,METHOD_USES_CATEGORY,category:钻,{}
+KG01,method:D,METHOD_ALTERNATIVE_TO,method:R,"{""reason"": ""same feature type and achievable grades""}"
+KG01,method:R,METHOD_ALTERNATIVE_TO,method:D,"{""reason"": ""same feature type and achievable grades""}"
+KG01,machine:1,MACHINE_HAS_BASIC_CATEGORY,category:镗,{}
+KG01,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:钻,{}
+KG01,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:铰,{}
+KG01,method:D,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 12}"
+KG01,method:R,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 9}"
+KG01,method:L,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 5}"
+KG01,qualification:镗:1,QUALIFICATION_OF_MACHINE,machine:1,{}
+KG01,qualification:镗:1,QUALIFICATION_OF_CATEGORY,category:镗,{}
+KG01,qualification:钻:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG01,qualification:钻:2,QUALIFICATION_OF_CATEGORY,category:钻,{}
+KG01,qualification:铰:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG01,qualification:铰:2,QUALIFICATION_OF_CATEGORY,category:铰,{}
+KG01,job:1,JOB_HAS_FEATURE,feature:1:F11,{}
+KG01,feature:1:F11,FEATURE_HAS_REQUIREMENT,requirement:1:F11,{}
+KG01,requirement:1:F11,REQUIREMENT_ALLOWS_METHOD,method:D,"{""reasons"": [""MATCH: type=精孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG01,requirement:1:F11,REQUIREMENT_ALLOWS_METHOD,method:R,"{""reasons"": [""MATCH: type=精孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG01,schema:Relation:FEATURE_CAN_USE,SCHEMA_DOMAIN,schema:Entity:Feature,{}
+KG01,schema:Relation:FEATURE_CAN_USE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG01,schema:Relation:INCOMPATIBLE,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG01,schema:Relation:INCOMPATIBLE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG01,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG01,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG01,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG01,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG01,feature:1:F11,FEATURE_CAN_USE,method:D,{}
+KG01,feature:1:F11,FEATURE_CAN_USE,method:L,{}
+KG01,feature:1:F11,FEATURE_CAN_USE,method:R,{}
+KG01,job:1,JOB_HAS_ROUTE,route:1:P11,{}
+KG01,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F11:D,{}
+KG01,operation:1:P11:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG01,operation:1:P11:F11:D,OPERATION_OF_CATEGORY,category:镗,{}
+KG01,operation:1:P11:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 12, ""a"": true, ""h"": false}"
+KG01,method:D,METHOD_CONTAINS_OPERATION,operation:1:P11:F11:D,"{""display_id"": ""O111""}"
+KG01,job:1,JOB_HAS_ROUTE,route:1:P12,{}
+KG01,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F11:R,{}
+KG01,operation:1:P12:F11:R,OPERATION_USES_METHOD,method:R,{}
+KG01,operation:1:P12:F11:R,OPERATION_OF_CATEGORY,category:铰,{}
+KG01,operation:1:P12:F11:R,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 9, ""a"": false, ""h"": true}"
+KG01,method:R,METHOD_CONTAINS_OPERATION,operation:1:P12:F11:R,"{""display_id"": ""O121""}"
+KG02,schema:Relation:JOB_HAS_FEATURE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG02,schema:Relation:JOB_HAS_FEATURE,SCHEMA_RANGE,schema:Entity:Feature,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG02,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_DOMAIN,schema:Entity:Feature,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG02,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_RANGE,schema:Entity:Requirement,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG02,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_DOMAIN,schema:Entity:Requirement,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG02,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG02,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG02,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG02,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG02,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG02,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG02,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG02,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG02,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG02,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG02,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG02,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Machine,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG02,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG02,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG02,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG02,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG02,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG02,schema:Relation:JOB_HAS_ROUTE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG02,schema:Relation:JOB_HAS_ROUTE,SCHEMA_RANGE,schema:Entity:Route,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG02,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Route,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG02,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG02,schema:Relation:OPERATION_USES_METHOD,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG02,schema:Relation:OPERATION_USES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG02,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG02,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG02,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG02,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG02,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG02,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG02,schema:Relation:SCHEMA_DOMAIN,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG02,schema:Relation:SCHEMA_DOMAIN,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG02,schema:Relation:SCHEMA_RANGE,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG02,schema:Relation:SCHEMA_RANGE,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG02,method:D,METHOD_USES_CATEGORY,category:r1,{}
+KG02,method:A0,METHOD_USES_CATEGORY,category:r2,{}
+KG02,method:B0,METHOD_USES_CATEGORY,category:r5,{}
+KG02,method:R,METHOD_USES_CATEGORY,category:r3,{}
+KG02,method:A,METHOD_USES_CATEGORY,category:r4,{}
+KG02,method:A,METHOD_REQUIRES_METHOD,method:A0,"{""reason"": ""mandatory prerequisite""}"
+KG02,method:B,METHOD_USES_CATEGORY,category:r4,{}
+KG02,method:B,METHOD_REQUIRES_METHOD,method:B0,"{""reason"": ""mandatory prerequisite""}"
+KG02,method:D,METHOD_PRECEDES_METHOD,method:A0,{}
+KG02,method:D,METHOD_PRECEDES_METHOD,method:B0,{}
+KG02,method:A,METHOD_PRECEDES_METHOD,method:R,{}
+KG02,method:B,METHOD_PRECEDES_METHOD,method:R,{}
+KG02,method:A0,METHOD_ALTERNATIVE_TO,method:B0,"{""reason"": ""same feature type and achievable grades""}"
+KG02,method:B0,METHOD_ALTERNATIVE_TO,method:A0,"{""reason"": ""same feature type and achievable grades""}"
+KG02,method:A,METHOD_ALTERNATIVE_TO,method:B,"{""reason"": ""same feature type and achievable grades""}"
+KG02,method:B,METHOD_ALTERNATIVE_TO,method:A,"{""reason"": ""same feature type and achievable grades""}"
+KG02,machine:1,MACHINE_HAS_BASIC_CATEGORY,category:r1,{}
+KG02,machine:1,MACHINE_HAS_BASIC_CATEGORY,category:r3,{}
+KG02,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:r2,{}
+KG02,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:r3,{}
+KG02,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:r4,{}
+KG02,machine:3,MACHINE_HAS_BASIC_CATEGORY,category:r1,{}
+KG02,machine:3,MACHINE_HAS_BASIC_CATEGORY,category:r2,{}
+KG02,machine:3,MACHINE_HAS_BASIC_CATEGORY,category:r4,{}
+KG02,machine:3,MACHINE_HAS_BASIC_CATEGORY,category:r5,{}
+KG02,method:D,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 6}"
+KG02,method:D,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 5}"
+KG02,method:A0,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 14}"
+KG02,method:A0,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 12}"
+KG02,method:B0,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 9}"
+KG02,method:R,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 11}"
+KG02,method:R,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 8}"
+KG02,method:A,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 13}"
+KG02,method:A,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 10}"
+KG02,method:B,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 15}"
+KG02,qualification:r1:1,QUALIFICATION_OF_MACHINE,machine:1,{}
+KG02,qualification:r1:1,QUALIFICATION_OF_CATEGORY,category:r1,{}
+KG02,qualification:r3:1,QUALIFICATION_OF_MACHINE,machine:1,{}
+KG02,qualification:r3:1,QUALIFICATION_OF_CATEGORY,category:r3,{}
+KG02,qualification:r2:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG02,qualification:r2:2,QUALIFICATION_OF_CATEGORY,category:r2,{}
+KG02,qualification:r3:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG02,qualification:r3:2,QUALIFICATION_OF_CATEGORY,category:r3,{}
+KG02,qualification:r4:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG02,qualification:r4:2,QUALIFICATION_OF_CATEGORY,category:r4,{}
+KG02,qualification:r1:3,QUALIFICATION_OF_MACHINE,machine:3,{}
+KG02,qualification:r1:3,QUALIFICATION_OF_CATEGORY,category:r1,{}
+KG02,qualification:r2:3,QUALIFICATION_OF_MACHINE,machine:3,{}
+KG02,qualification:r2:3,QUALIFICATION_OF_CATEGORY,category:r2,{}
+KG02,qualification:r4:3,QUALIFICATION_OF_MACHINE,machine:3,{}
+KG02,qualification:r4:3,QUALIFICATION_OF_CATEGORY,category:r4,{}
+KG02,qualification:r5:3,QUALIFICATION_OF_MACHINE,machine:3,{}
+KG02,qualification:r5:3,QUALIFICATION_OF_CATEGORY,category:r5,{}
+KG02,job:1,JOB_HAS_FEATURE,feature:1:F11,{}
+KG02,feature:1:F11,FEATURE_HAS_REQUIREMENT,requirement:1:F11,{}
+KG02,requirement:1:F11,REQUIREMENT_ALLOWS_METHOD,method:D,"{""reasons"": [""MATCH: type=定位基准, precision 2<=2, surface 2<=2, material=钛合金""]}"
+KG02,job:1,JOB_HAS_FEATURE,feature:1:F12,{}
+KG02,feature:1:F12,FEATURE_HAS_REQUIREMENT,requirement:1:F12,{}
+KG02,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:A,"{""reasons"": [""MATCH: type=叶身型面, precision 2<=2, surface 2<=2, material=钛合金""]}"
+KG02,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:B,"{""reasons"": [""MATCH: type=叶身型面, precision 2<=2, surface 2<=2, material=钛合金""]}"
+KG02,job:1,JOB_HAS_FEATURE,feature:1:F13,{}
+KG02,feature:1:F13,FEATURE_HAS_REQUIREMENT,requirement:1:F13,{}
+KG02,requirement:1:F13,REQUIREMENT_ALLOWS_METHOD,method:R,"{""reasons"": [""MATCH: type=叶根连接结构, precision 2<=2, surface 2<=2, material=钛合金""]}"
+KG02,schema:Relation:FEATURE_CAN_USE,SCHEMA_DOMAIN,schema:Entity:Feature,{}
+KG02,schema:Relation:FEATURE_CAN_USE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG02,schema:Relation:INCOMPATIBLE,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG02,schema:Relation:INCOMPATIBLE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG02,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG02,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG02,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG02,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG02,feature:1:F11,FEATURE_CAN_USE,method:D,{}
+KG02,feature:1:F12,FEATURE_CAN_USE,method:A,{}
+KG02,feature:1:F12,FEATURE_CAN_USE,method:B,{}
+KG02,feature:1:F13,FEATURE_CAN_USE,method:R,{}
+KG02,job:1,JOB_HAS_ROUTE,route:1:P11,{}
+KG02,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F11:D,{}
+KG02,operation:1:P11:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG02,operation:1:P11:F11:D,OPERATION_OF_CATEGORY,category:r1,{}
+KG02,operation:1:P11:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 6, ""a"": true, ""h"": false}"
+KG02,operation:1:P11:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 5, ""a"": false, ""h"": true}"
+KG02,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F12:A,{}
+KG02,operation:1:P11:F12:A,OPERATION_USES_METHOD,method:A,{}
+KG02,operation:1:P11:F12:A,OPERATION_OF_CATEGORY,category:r4,{}
+KG02,operation:1:P11:F12:A,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 13, ""a"": true, ""h"": false}"
+KG02,operation:1:P11:F12:A,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 10, ""a"": true, ""h"": false}"
+KG02,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F12:A0,{}
+KG02,operation:1:P11:F12:A0,OPERATION_USES_METHOD,method:A0,{}
+KG02,operation:1:P11:F12:A0,OPERATION_OF_CATEGORY,category:r2,{}
+KG02,operation:1:P11:F12:A0,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 14, ""a"": true, ""h"": false}"
+KG02,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F13:R,{}
+KG02,operation:1:P11:F13:R,OPERATION_USES_METHOD,method:R,{}
+KG02,operation:1:P11:F13:R,OPERATION_OF_CATEGORY,category:r3,{}
+KG02,operation:1:P11:F13:R,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 11, ""a"": true, ""h"": false}"
+KG02,operation:1:P11:F13:R,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG02,operation:1:P11:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:A0,{}
+KG02,operation:1:P11:F12:A,OPERATION_PRECEDES_OPERATION,operation:1:P11:F13:R,{}
+KG02,operation:1:P11:F12:A0,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:A,{}
+KG02,method:D,METHOD_CONTAINS_OPERATION,operation:1:P11:F11:D,"{""display_id"": ""O111""}"
+KG02,method:A0,METHOD_CONTAINS_OPERATION,operation:1:P11:F12:A0,"{""display_id"": ""O112""}"
+KG02,method:A,METHOD_CONTAINS_OPERATION,operation:1:P11:F12:A,"{""display_id"": ""O113""}"
+KG02,method:A,METHOD_NEEDS_OPERATION,operation:1:P11:F12:A0,{}
+KG02,method:R,METHOD_CONTAINS_OPERATION,operation:1:P11:F13:R,"{""display_id"": ""O114""}"
+KG02,job:1,JOB_HAS_ROUTE,route:1:P12,{}
+KG02,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F11:D,{}
+KG02,operation:1:P12:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG02,operation:1:P12:F11:D,OPERATION_OF_CATEGORY,category:r1,{}
+KG02,operation:1:P12:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 6, ""a"": true, ""h"": false}"
+KG02,operation:1:P12:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 5, ""a"": false, ""h"": true}"
+KG02,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F12:B,{}
+KG02,operation:1:P12:F12:B,OPERATION_USES_METHOD,method:B,{}
+KG02,operation:1:P12:F12:B,OPERATION_OF_CATEGORY,category:r4,{}
+KG02,operation:1:P12:F12:B,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 15, ""a"": true, ""h"": false}"
+KG02,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F12:B0,{}
+KG02,operation:1:P12:F12:B0,OPERATION_USES_METHOD,method:B0,{}
+KG02,operation:1:P12:F12:B0,OPERATION_OF_CATEGORY,category:r5,{}
+KG02,operation:1:P12:F12:B0,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 9, ""a"": false, ""h"": true}"
+KG02,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F13:R,{}
+KG02,operation:1:P12:F13:R,OPERATION_USES_METHOD,method:R,{}
+KG02,operation:1:P12:F13:R,OPERATION_OF_CATEGORY,category:r3,{}
+KG02,operation:1:P12:F13:R,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 11, ""a"": true, ""h"": false}"
+KG02,operation:1:P12:F13:R,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG02,operation:1:P12:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P12:F12:B0,{}
+KG02,operation:1:P12:F12:B,OPERATION_PRECEDES_OPERATION,operation:1:P12:F13:R,{}
+KG02,operation:1:P12:F12:B0,OPERATION_PRECEDES_OPERATION,operation:1:P12:F12:B,{}
+KG02,method:D,METHOD_CONTAINS_OPERATION,operation:1:P12:F11:D,"{""display_id"": ""O121""}"
+KG02,method:B0,METHOD_CONTAINS_OPERATION,operation:1:P12:F12:B0,"{""display_id"": ""O122""}"
+KG02,method:B,METHOD_CONTAINS_OPERATION,operation:1:P12:F12:B,"{""display_id"": ""O123""}"
+KG02,method:B,METHOD_NEEDS_OPERATION,operation:1:P12:F12:B0,{}
+KG02,method:R,METHOD_CONTAINS_OPERATION,operation:1:P12:F13:R,"{""display_id"": ""O124""}"
+KG03,schema:Relation:JOB_HAS_FEATURE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG03,schema:Relation:JOB_HAS_FEATURE,SCHEMA_RANGE,schema:Entity:Feature,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG03,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_DOMAIN,schema:Entity:Feature,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG03,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_RANGE,schema:Entity:Requirement,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG03,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_DOMAIN,schema:Entity:Requirement,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG03,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG03,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG03,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG03,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG03,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG03,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG03,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG03,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG03,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG03,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG03,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG03,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Machine,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG03,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG03,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG03,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG03,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG03,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG03,schema:Relation:JOB_HAS_ROUTE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG03,schema:Relation:JOB_HAS_ROUTE,SCHEMA_RANGE,schema:Entity:Route,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG03,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Route,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG03,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG03,schema:Relation:OPERATION_USES_METHOD,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG03,schema:Relation:OPERATION_USES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG03,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG03,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG03,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG03,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG03,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG03,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG03,schema:Relation:SCHEMA_DOMAIN,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG03,schema:Relation:SCHEMA_DOMAIN,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG03,schema:Relation:SCHEMA_RANGE,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG03,schema:Relation:SCHEMA_RANGE,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG03,method:D,METHOD_USES_CATEGORY,category:平铣,{}
+KG03,method:H,METHOD_USES_CATEGORY,category:钻,{}
+KG03,method:K,METHOD_USES_CATEGORY,category:轮廓铣,{}
+KG03,method:S,METHOD_USES_CATEGORY,category:轮廓铣,{}
+KG03,method:T,METHOD_USES_CATEGORY,category:插,{}
+KG03,method:D,METHOD_PRECEDES_METHOD,method:H,{}
+KG03,method:D,METHOD_PRECEDES_METHOD,method:K,{}
+KG03,method:D,METHOD_PRECEDES_METHOD,method:S,{}
+KG03,method:D,METHOD_PRECEDES_METHOD,method:T,{}
+KG03,method:H,METHOD_ALTERNATIVE_TO,method:K,"{""reason"": ""same feature type and achievable grades""}"
+KG03,method:K,METHOD_ALTERNATIVE_TO,method:H,"{""reason"": ""same feature type and achievable grades""}"
+KG03,method:S,METHOD_ALTERNATIVE_TO,method:T,"{""reason"": ""same feature type and achievable grades""}"
+KG03,method:T,METHOD_ALTERNATIVE_TO,method:S,"{""reason"": ""same feature type and achievable grades""}"
+KG03,machine:1,MACHINE_HAS_BASIC_CATEGORY,category:平铣,{}
+KG03,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:钻,{}
+KG03,machine:3,MACHINE_HAS_BASIC_CATEGORY,category:轮廓铣,{}
+KG03,machine:4,MACHINE_HAS_BASIC_CATEGORY,category:插,{}
+KG03,machine:4,MACHINE_HAS_BASIC_CATEGORY,category:轮廓铣,{}
+KG03,method:D,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 6}"
+KG03,method:H,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 8}"
+KG03,method:K,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 6}"
+KG03,method:S,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 12}"
+KG03,method:S,METHOD_HAS_MACHINE_TIME,machine:4,"{""processing_time"": 9}"
+KG03,method:T,METHOD_HAS_MACHINE_TIME,machine:4,"{""processing_time"": 10}"
+KG03,qualification:平铣:1,QUALIFICATION_OF_MACHINE,machine:1,{}
+KG03,qualification:平铣:1,QUALIFICATION_OF_CATEGORY,category:平铣,{}
+KG03,qualification:钻:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG03,qualification:钻:2,QUALIFICATION_OF_CATEGORY,category:钻,{}
+KG03,qualification:轮廓铣:3,QUALIFICATION_OF_MACHINE,machine:3,{}
+KG03,qualification:轮廓铣:3,QUALIFICATION_OF_CATEGORY,category:轮廓铣,{}
+KG03,qualification:插:4,QUALIFICATION_OF_MACHINE,machine:4,{}
+KG03,qualification:插:4,QUALIFICATION_OF_CATEGORY,category:插,{}
+KG03,qualification:轮廓铣:4,QUALIFICATION_OF_MACHINE,machine:4,{}
+KG03,qualification:轮廓铣:4,QUALIFICATION_OF_CATEGORY,category:轮廓铣,{}
+KG03,job:1,JOB_HAS_FEATURE,feature:1:F11,{}
+KG03,feature:1:F11,FEATURE_HAS_REQUIREMENT,requirement:1:F11,{}
+KG03,requirement:1:F11,REQUIREMENT_ALLOWS_METHOD,method:D,"{""reasons"": [""MATCH: type=基面, precision 2<=2, surface 2<=2, material=钢""]}"
+KG03,job:1,JOB_HAS_FEATURE,feature:1:F12,{}
+KG03,feature:1:F12,FEATURE_HAS_REQUIREMENT,requirement:1:F12,{}
+KG03,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:H,"{""reasons"": [""MATCH: type=安装孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG03,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:K,"{""reasons"": [""MATCH: type=安装孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG03,job:1,JOB_HAS_FEATURE,feature:1:F13,{}
+KG03,feature:1:F13,FEATURE_HAS_REQUIREMENT,requirement:1:F13,{}
+KG03,requirement:1:F13,REQUIREMENT_ALLOWS_METHOD,method:S,"{""reasons"": [""MATCH: type=定位槽, precision 2<=2, surface 2<=2, material=钢""]}"
+KG03,requirement:1:F13,REQUIREMENT_ALLOWS_METHOD,method:T,"{""reasons"": [""MATCH: type=定位槽, precision 2<=2, surface 2<=2, material=钢""]}"
+KG03,schema:Relation:FEATURE_CAN_USE,SCHEMA_DOMAIN,schema:Entity:Feature,{}
+KG03,schema:Relation:FEATURE_CAN_USE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG03,schema:Relation:INCOMPATIBLE,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG03,schema:Relation:INCOMPATIBLE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG03,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG03,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG03,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG03,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG03,feature:1:F11,FEATURE_CAN_USE,method:D,{}
+KG03,feature:1:F12,FEATURE_CAN_USE,method:H,{}
+KG03,feature:1:F12,FEATURE_CAN_USE,method:K,{}
+KG03,feature:1:F13,FEATURE_CAN_USE,method:S,{}
+KG03,feature:1:F13,FEATURE_CAN_USE,method:T,{}
+KG03,job:1,JOB_HAS_ROUTE,route:1:P11,{}
+KG03,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F11:D,{}
+KG03,operation:1:P11:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG03,operation:1:P11:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG03,operation:1:P11:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 6, ""a"": true, ""h"": false}"
+KG03,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F12:H,{}
+KG03,operation:1:P11:F12:H,OPERATION_USES_METHOD,method:H,{}
+KG03,operation:1:P11:F12:H,OPERATION_OF_CATEGORY,category:钻,{}
+KG03,operation:1:P11:F12:H,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": true, ""h"": false}"
+KG03,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F13:S,{}
+KG03,operation:1:P11:F13:S,OPERATION_USES_METHOD,method:S,{}
+KG03,operation:1:P11:F13:S,OPERATION_OF_CATEGORY,category:轮廓铣,{}
+KG03,operation:1:P11:F13:S,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 12, ""a"": false, ""h"": true}"
+KG03,operation:1:P11:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:H,{}
+KG03,operation:1:P11:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P11:F13:S,{}
+KG03,method:D,METHOD_CONTAINS_OPERATION,operation:1:P11:F11:D,"{""display_id"": ""O111""}"
+KG03,method:H,METHOD_CONTAINS_OPERATION,operation:1:P11:F12:H,"{""display_id"": ""O112""}"
+KG03,method:S,METHOD_CONTAINS_OPERATION,operation:1:P11:F13:S,"{""display_id"": ""O113""}"
+KG03,job:1,JOB_HAS_ROUTE,route:1:P12,{}
+KG03,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F11:D,{}
+KG03,operation:1:P12:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG03,operation:1:P12:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG03,operation:1:P12:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 6, ""a"": true, ""h"": false}"
+KG03,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F12:H,{}
+KG03,operation:1:P12:F12:H,OPERATION_USES_METHOD,method:H,{}
+KG03,operation:1:P12:F12:H,OPERATION_OF_CATEGORY,category:钻,{}
+KG03,operation:1:P12:F12:H,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": true, ""h"": false}"
+KG03,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F13:T,{}
+KG03,operation:1:P12:F13:T,OPERATION_USES_METHOD,method:T,{}
+KG03,operation:1:P12:F13:T,OPERATION_OF_CATEGORY,category:插,{}
+KG03,operation:1:P12:F13:T,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 10, ""a"": true, ""h"": false}"
+KG03,operation:1:P12:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P12:F12:H,{}
+KG03,operation:1:P12:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P12:F13:T,{}
+KG03,method:D,METHOD_CONTAINS_OPERATION,operation:1:P12:F11:D,"{""display_id"": ""O121""}"
+KG03,method:H,METHOD_CONTAINS_OPERATION,operation:1:P12:F12:H,"{""display_id"": ""O122""}"
+KG03,method:T,METHOD_CONTAINS_OPERATION,operation:1:P12:F13:T,"{""display_id"": ""O123""}"
+KG03,job:1,JOB_HAS_ROUTE,route:1:P13,{}
+KG03,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F11:D,{}
+KG03,operation:1:P13:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG03,operation:1:P13:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG03,operation:1:P13:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 6, ""a"": true, ""h"": false}"
+KG03,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F12:K,{}
+KG03,operation:1:P13:F12:K,OPERATION_USES_METHOD,method:K,{}
+KG03,operation:1:P13:F12:K,OPERATION_OF_CATEGORY,category:轮廓铣,{}
+KG03,operation:1:P13:F12:K,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 6, ""a"": false, ""h"": true}"
+KG03,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F13:S,{}
+KG03,operation:1:P13:F13:S,OPERATION_USES_METHOD,method:S,{}
+KG03,operation:1:P13:F13:S,OPERATION_OF_CATEGORY,category:轮廓铣,{}
+KG03,operation:1:P13:F13:S,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 12, ""a"": false, ""h"": true}"
+KG03,operation:1:P13:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P13:F12:K,{}
+KG03,operation:1:P13:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P13:F13:S,{}
+KG03,method:D,METHOD_CONTAINS_OPERATION,operation:1:P13:F11:D,"{""display_id"": ""O131""}"
+KG03,method:K,METHOD_CONTAINS_OPERATION,operation:1:P13:F12:K,"{""display_id"": ""O132""}"
+KG03,method:S,METHOD_CONTAINS_OPERATION,operation:1:P13:F13:S,"{""display_id"": ""O133""}"
+KG03,job:1,JOB_HAS_ROUTE,route:1:P14,{}
+KG03,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F11:D,{}
+KG03,operation:1:P14:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG03,operation:1:P14:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG03,operation:1:P14:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 6, ""a"": true, ""h"": false}"
+KG03,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F12:K,{}
+KG03,operation:1:P14:F12:K,OPERATION_USES_METHOD,method:K,{}
+KG03,operation:1:P14:F12:K,OPERATION_OF_CATEGORY,category:轮廓铣,{}
+KG03,operation:1:P14:F12:K,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 6, ""a"": false, ""h"": true}"
+KG03,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F13:T,{}
+KG03,operation:1:P14:F13:T,OPERATION_USES_METHOD,method:T,{}
+KG03,operation:1:P14:F13:T,OPERATION_OF_CATEGORY,category:插,{}
+KG03,operation:1:P14:F13:T,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 10, ""a"": true, ""h"": false}"
+KG03,operation:1:P14:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P14:F12:K,{}
+KG03,operation:1:P14:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P14:F13:T,{}
+KG03,method:D,METHOD_CONTAINS_OPERATION,operation:1:P14:F11:D,"{""display_id"": ""O141""}"
+KG03,method:K,METHOD_CONTAINS_OPERATION,operation:1:P14:F12:K,"{""display_id"": ""O142""}"
+KG03,method:T,METHOD_CONTAINS_OPERATION,operation:1:P14:F13:T,"{""display_id"": ""O143""}"
+KG04,schema:Relation:JOB_HAS_FEATURE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG04,schema:Relation:JOB_HAS_FEATURE,SCHEMA_RANGE,schema:Entity:Feature,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG04,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_DOMAIN,schema:Entity:Feature,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG04,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_RANGE,schema:Entity:Requirement,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG04,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_DOMAIN,schema:Entity:Requirement,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG04,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG04,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG04,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG04,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG04,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG04,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG04,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG04,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG04,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG04,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG04,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG04,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Machine,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG04,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG04,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG04,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG04,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG04,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG04,schema:Relation:JOB_HAS_ROUTE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG04,schema:Relation:JOB_HAS_ROUTE,SCHEMA_RANGE,schema:Entity:Route,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG04,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Route,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG04,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG04,schema:Relation:OPERATION_USES_METHOD,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG04,schema:Relation:OPERATION_USES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG04,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG04,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG04,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG04,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG04,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG04,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG04,schema:Relation:SCHEMA_DOMAIN,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG04,schema:Relation:SCHEMA_DOMAIN,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG04,schema:Relation:SCHEMA_RANGE,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG04,schema:Relation:SCHEMA_RANGE,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG04,method:E,METHOD_USES_CATEGORY,category:车,{}
+KG04,method:G,METHOD_USES_CATEGORY,category:磨,{}
+KG04,method:H,METHOD_USES_CATEGORY,category:珩,{}
+KG04,method:T,METHOD_USES_CATEGORY,category:车,{}
+KG04,method:E,METHOD_PRECEDES_METHOD,method:G,{}
+KG04,method:E,METHOD_PRECEDES_METHOD,method:H,{}
+KG04,method:E,METHOD_PRECEDES_METHOD,method:T,{}
+KG04,method:G,METHOD_ALTERNATIVE_TO,method:H,"{""reason"": ""same feature type and achievable grades""}"
+KG04,method:H,METHOD_ALTERNATIVE_TO,method:G,"{""reason"": ""same feature type and achievable grades""}"
+KG04,method:G,METHOD_ALTERNATIVE_TO,method:T,"{""reason"": ""same feature type and achievable grades""}"
+KG04,method:T,METHOD_ALTERNATIVE_TO,method:G,"{""reason"": ""same feature type and achievable grades""}"
+KG04,method:H,METHOD_ALTERNATIVE_TO,method:T,"{""reason"": ""same feature type and achievable grades""}"
+KG04,method:T,METHOD_ALTERNATIVE_TO,method:H,"{""reason"": ""same feature type and achievable grades""}"
+KG04,machine:1,MACHINE_HAS_BASIC_CATEGORY,category:车,{}
+KG04,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:车,{}
+KG04,machine:3,MACHINE_HAS_BASIC_CATEGORY,category:磨,{}
+KG04,machine:4,MACHINE_HAS_BASIC_CATEGORY,category:珩,{}
+KG04,machine:5,MACHINE_HAS_BASIC_CATEGORY,category:磨,{}
+KG04,method:E,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 7}"
+KG04,method:E,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 9}"
+KG04,method:G,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 8}"
+KG04,method:H,METHOD_HAS_MACHINE_TIME,machine:4,"{""processing_time"": 6}"
+KG04,method:T,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 9}"
+KG04,method:T,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 8}"
+KG04,qualification:车:1,QUALIFICATION_OF_MACHINE,machine:1,{}
+KG04,qualification:车:1,QUALIFICATION_OF_CATEGORY,category:车,{}
+KG04,qualification:车:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG04,qualification:车:2,QUALIFICATION_OF_CATEGORY,category:车,{}
+KG04,qualification:磨:3,QUALIFICATION_OF_MACHINE,machine:3,{}
+KG04,qualification:磨:3,QUALIFICATION_OF_CATEGORY,category:磨,{}
+KG04,qualification:珩:4,QUALIFICATION_OF_MACHINE,machine:4,{}
+KG04,qualification:珩:4,QUALIFICATION_OF_CATEGORY,category:珩,{}
+KG04,qualification:磨:5,QUALIFICATION_OF_MACHINE,machine:5,{}
+KG04,qualification:磨:5,QUALIFICATION_OF_CATEGORY,category:磨,{}
+KG04,job:1,JOB_HAS_FEATURE,feature:1:F11,{}
+KG04,feature:1:F11,FEATURE_HAS_REQUIREMENT,requirement:1:F11,{}
+KG04,requirement:1:F11,REQUIREMENT_ALLOWS_METHOD,method:E,"{""reasons"": [""MATCH: type=端面, precision 2<=2, surface 2<=2, material=钢""]}"
+KG04,job:1,JOB_HAS_FEATURE,feature:1:F12,{}
+KG04,feature:1:F12,FEATURE_HAS_REQUIREMENT,requirement:1:F12,{}
+KG04,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:G,"{""reasons"": [""MATCH: type=内孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG04,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:H,"{""reasons"": [""MATCH: type=内孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG04,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:T,"{""reasons"": [""MATCH: type=内孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG04,schema:Relation:FEATURE_CAN_USE,SCHEMA_DOMAIN,schema:Entity:Feature,{}
+KG04,schema:Relation:FEATURE_CAN_USE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG04,schema:Relation:INCOMPATIBLE,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG04,schema:Relation:INCOMPATIBLE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG04,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG04,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG04,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG04,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG04,feature:1:F11,FEATURE_CAN_USE,method:E,{}
+KG04,feature:1:F12,FEATURE_CAN_USE,method:G,{}
+KG04,feature:1:F12,FEATURE_CAN_USE,method:H,{}
+KG04,feature:1:F12,FEATURE_CAN_USE,method:T,{}
+KG04,job:1,JOB_HAS_ROUTE,route:1:P11,{}
+KG04,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F11:E,{}
+KG04,operation:1:P11:F11:E,OPERATION_USES_METHOD,method:E,{}
+KG04,operation:1:P11:F11:E,OPERATION_OF_CATEGORY,category:车,{}
+KG04,operation:1:P11:F11:E,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG04,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F12:G,{}
+KG04,operation:1:P11:F12:G,OPERATION_USES_METHOD,method:G,{}
+KG04,operation:1:P11:F12:G,OPERATION_OF_CATEGORY,category:磨,{}
+KG04,operation:1:P11:F12:G,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG04,operation:1:P11:F11:E,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:G,{}
+KG04,method:E,METHOD_CONTAINS_OPERATION,operation:1:P11:F11:E,"{""display_id"": ""O111""}"
+KG04,method:G,METHOD_CONTAINS_OPERATION,operation:1:P11:F12:G,"{""display_id"": ""O112""}"
+KG04,job:1,JOB_HAS_ROUTE,route:1:P12,{}
+KG04,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F11:E,{}
+KG04,operation:1:P12:F11:E,OPERATION_USES_METHOD,method:E,{}
+KG04,operation:1:P12:F11:E,OPERATION_OF_CATEGORY,category:车,{}
+KG04,operation:1:P12:F11:E,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG04,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F12:T,{}
+KG04,operation:1:P12:F12:T,OPERATION_USES_METHOD,method:T,{}
+KG04,operation:1:P12:F12:T,OPERATION_OF_CATEGORY,category:车,{}
+KG04,operation:1:P12:F12:T,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 9, ""a"": true, ""h"": false}"
+KG04,operation:1:P12:F11:E,OPERATION_PRECEDES_OPERATION,operation:1:P12:F12:T,{}
+KG04,method:E,METHOD_CONTAINS_OPERATION,operation:1:P12:F11:E,"{""display_id"": ""O121""}"
+KG04,method:T,METHOD_CONTAINS_OPERATION,operation:1:P12:F12:T,"{""display_id"": ""O122""}"
+KG05,schema:Relation:JOB_HAS_FEATURE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG05,schema:Relation:JOB_HAS_FEATURE,SCHEMA_RANGE,schema:Entity:Feature,"{""relation_type"": ""JOB_HAS_FEATURE""}"
+KG05,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_DOMAIN,schema:Entity:Feature,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG05,schema:Relation:FEATURE_HAS_REQUIREMENT,SCHEMA_RANGE,schema:Entity:Requirement,"{""relation_type"": ""FEATURE_HAS_REQUIREMENT""}"
+KG05,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_DOMAIN,schema:Entity:Requirement,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG05,schema:Relation:REQUIREMENT_ALLOWS_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""REQUIREMENT_ALLOWS_METHOD""}"
+KG05,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG05,schema:Relation:METHOD_USES_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""METHOD_USES_CATEGORY""}"
+KG05,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG05,schema:Relation:METHOD_REQUIRES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_REQUIRES_METHOD""}"
+KG05,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG05,schema:Relation:METHOD_PRECEDES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_PRECEDES_METHOD""}"
+KG05,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG05,schema:Relation:METHOD_ALTERNATIVE_TO,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""METHOD_ALTERNATIVE_TO""}"
+KG05,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_DOMAIN,schema:Entity:Method,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG05,schema:Relation:METHOD_HAS_MACHINE_TIME,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""METHOD_HAS_MACHINE_TIME""}"
+KG05,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Machine,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG05,schema:Relation:MACHINE_HAS_BASIC_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""MACHINE_HAS_BASIC_CATEGORY""}"
+KG05,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG05,schema:Relation:QUALIFICATION_OF_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""QUALIFICATION_OF_MACHINE""}"
+KG05,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Qualification,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG05,schema:Relation:QUALIFICATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""QUALIFICATION_OF_CATEGORY""}"
+KG05,schema:Relation:JOB_HAS_ROUTE,SCHEMA_DOMAIN,schema:Entity:Job,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG05,schema:Relation:JOB_HAS_ROUTE,SCHEMA_RANGE,schema:Entity:Route,"{""relation_type"": ""JOB_HAS_ROUTE""}"
+KG05,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Route,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG05,schema:Relation:ROUTE_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""ROUTE_CONTAINS_OPERATION""}"
+KG05,schema:Relation:OPERATION_USES_METHOD,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG05,schema:Relation:OPERATION_USES_METHOD,SCHEMA_RANGE,schema:Entity:Method,"{""relation_type"": ""OPERATION_USES_METHOD""}"
+KG05,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG05,schema:Relation:OPERATION_OF_CATEGORY,SCHEMA_RANGE,schema:Entity:ProcessCategory,"{""relation_type"": ""OPERATION_OF_CATEGORY""}"
+KG05,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG05,schema:Relation:OPERATION_PRECEDES_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,"{""relation_type"": ""OPERATION_PRECEDES_OPERATION""}"
+KG05,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_DOMAIN,schema:Entity:Operation,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG05,schema:Relation:OPERATION_CANDIDATE_ON_MACHINE,SCHEMA_RANGE,schema:Entity:Machine,"{""relation_type"": ""OPERATION_CANDIDATE_ON_MACHINE""}"
+KG05,schema:Relation:SCHEMA_DOMAIN,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG05,schema:Relation:SCHEMA_DOMAIN,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_DOMAIN""}"
+KG05,schema:Relation:SCHEMA_RANGE,SCHEMA_DOMAIN,schema:Entity:RelationType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG05,schema:Relation:SCHEMA_RANGE,SCHEMA_RANGE,schema:Entity:EntityType,"{""relation_type"": ""SCHEMA_RANGE""}"
+KG05,method:D,METHOD_USES_CATEGORY,category:平铣,{}
+KG05,method:B0,METHOD_USES_CATEGORY,category:钻,{}
+KG05,method:S,METHOD_USES_CATEGORY,category:槽铣,{}
+KG05,method:T,METHOD_USES_CATEGORY,category:插,{}
+KG05,method:P,METHOD_USES_CATEGORY,category:磨,{}
+KG05,method:Q,METHOD_USES_CATEGORY,category:平铣,{}
+KG05,method:W,METHOD_USES_CATEGORY,category:研,{}
+KG05,method:B1,METHOD_USES_CATEGORY,category:镗,{}
+KG05,method:B1,METHOD_REQUIRES_METHOD,method:B0,"{""reason"": ""mandatory prerequisite""}"
+KG05,method:H,METHOD_USES_CATEGORY,category:镗,{}
+KG05,method:H,METHOD_REQUIRES_METHOD,method:B0,"{""reason"": ""mandatory prerequisite""}"
+KG05,method:G,METHOD_USES_CATEGORY,category:磨,{}
+KG05,method:G,METHOD_REQUIRES_METHOD,method:B1,"{""reason"": ""mandatory prerequisite""}"
+KG05,method:D,METHOD_PRECEDES_METHOD,method:B0,{}
+KG05,method:D,METHOD_PRECEDES_METHOD,method:S,{}
+KG05,method:D,METHOD_PRECEDES_METHOD,method:T,{}
+KG05,method:D,METHOD_PRECEDES_METHOD,method:P,{}
+KG05,method:D,METHOD_PRECEDES_METHOD,method:Q,{}
+KG05,method:D,METHOD_PRECEDES_METHOD,method:W,{}
+KG05,method:S,METHOD_PRECEDES_METHOD,method:G,{}
+KG05,method:G,METHOD_PRECEDES_METHOD,method:Q,{}
+KG05,method:Q,METHOD_PRECEDES_METHOD,method:S,{}
+KG05,method:B0,METHOD_ALTERNATIVE_TO,method:B1,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:B1,METHOD_ALTERNATIVE_TO,method:B0,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:S,METHOD_ALTERNATIVE_TO,method:T,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:T,METHOD_ALTERNATIVE_TO,method:S,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:P,METHOD_ALTERNATIVE_TO,method:Q,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:Q,METHOD_ALTERNATIVE_TO,method:P,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:P,METHOD_ALTERNATIVE_TO,method:W,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:W,METHOD_ALTERNATIVE_TO,method:P,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:Q,METHOD_ALTERNATIVE_TO,method:W,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:W,METHOD_ALTERNATIVE_TO,method:Q,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:G,METHOD_ALTERNATIVE_TO,method:H,"{""reason"": ""same feature type and achievable grades""}"
+KG05,method:H,METHOD_ALTERNATIVE_TO,method:G,"{""reason"": ""same feature type and achievable grades""}"
+KG05,machine:1,MACHINE_HAS_BASIC_CATEGORY,category:平铣,{}
+KG05,machine:1,MACHINE_HAS_BASIC_CATEGORY,category:槽铣,{}
+KG05,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:平铣,{}
+KG05,machine:2,MACHINE_HAS_BASIC_CATEGORY,category:钻,{}
+KG05,machine:3,MACHINE_HAS_BASIC_CATEGORY,category:镗,{}
+KG05,machine:4,MACHINE_HAS_BASIC_CATEGORY,category:磨,{}
+KG05,machine:5,MACHINE_HAS_BASIC_CATEGORY,category:插,{}
+KG05,machine:6,MACHINE_HAS_BASIC_CATEGORY,category:研,{}
+KG05,machine:6,MACHINE_HAS_BASIC_CATEGORY,category:磨,{}
+KG05,method:D,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 9}"
+KG05,method:D,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 8}"
+KG05,method:B0,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 7}"
+KG05,method:S,METHOD_HAS_MACHINE_TIME,machine:1,"{""processing_time"": 7}"
+KG05,method:T,METHOD_HAS_MACHINE_TIME,machine:5,"{""processing_time"": 6}"
+KG05,method:P,METHOD_HAS_MACHINE_TIME,machine:4,"{""processing_time"": 10}"
+KG05,method:P,METHOD_HAS_MACHINE_TIME,machine:6,"{""processing_time"": 7}"
+KG05,method:Q,METHOD_HAS_MACHINE_TIME,machine:2,"{""processing_time"": 9}"
+KG05,method:W,METHOD_HAS_MACHINE_TIME,machine:6,"{""processing_time"": 8}"
+KG05,method:B1,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 8}"
+KG05,method:H,METHOD_HAS_MACHINE_TIME,machine:3,"{""processing_time"": 16}"
+KG05,method:G,METHOD_HAS_MACHINE_TIME,machine:4,"{""processing_time"": 14}"
+KG05,qualification:平铣:1,QUALIFICATION_OF_MACHINE,machine:1,{}
+KG05,qualification:平铣:1,QUALIFICATION_OF_CATEGORY,category:平铣,{}
+KG05,qualification:槽铣:1,QUALIFICATION_OF_MACHINE,machine:1,{}
+KG05,qualification:槽铣:1,QUALIFICATION_OF_CATEGORY,category:槽铣,{}
+KG05,qualification:平铣:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG05,qualification:平铣:2,QUALIFICATION_OF_CATEGORY,category:平铣,{}
+KG05,qualification:钻:2,QUALIFICATION_OF_MACHINE,machine:2,{}
+KG05,qualification:钻:2,QUALIFICATION_OF_CATEGORY,category:钻,{}
+KG05,qualification:镗:3,QUALIFICATION_OF_MACHINE,machine:3,{}
+KG05,qualification:镗:3,QUALIFICATION_OF_CATEGORY,category:镗,{}
+KG05,qualification:磨:4,QUALIFICATION_OF_MACHINE,machine:4,{}
+KG05,qualification:磨:4,QUALIFICATION_OF_CATEGORY,category:磨,{}
+KG05,qualification:插:5,QUALIFICATION_OF_MACHINE,machine:5,{}
+KG05,qualification:插:5,QUALIFICATION_OF_CATEGORY,category:插,{}
+KG05,qualification:研:6,QUALIFICATION_OF_MACHINE,machine:6,{}
+KG05,qualification:研:6,QUALIFICATION_OF_CATEGORY,category:研,{}
+KG05,qualification:磨:6,QUALIFICATION_OF_MACHINE,machine:6,{}
+KG05,qualification:磨:6,QUALIFICATION_OF_CATEGORY,category:磨,{}
+KG05,job:1,JOB_HAS_FEATURE,feature:1:F11,{}
+KG05,feature:1:F11,FEATURE_HAS_REQUIREMENT,requirement:1:F11,{}
+KG05,requirement:1:F11,REQUIREMENT_ALLOWS_METHOD,method:D,"{""reasons"": [""MATCH: type=底面, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,job:1,JOB_HAS_FEATURE,feature:1:F12,{}
+KG05,feature:1:F12,FEATURE_HAS_REQUIREMENT,requirement:1:F12,{}
+KG05,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:H,"{""reasons"": [""MATCH: type=轴承孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,requirement:1:F12,REQUIREMENT_ALLOWS_METHOD,method:G,"{""reasons"": [""MATCH: type=轴承孔, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,job:1,JOB_HAS_FEATURE,feature:1:F13,{}
+KG05,feature:1:F13,FEATURE_HAS_REQUIREMENT,requirement:1:F13,{}
+KG05,requirement:1:F13,REQUIREMENT_ALLOWS_METHOD,method:S,"{""reasons"": [""MATCH: type=油槽, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,requirement:1:F13,REQUIREMENT_ALLOWS_METHOD,method:T,"{""reasons"": [""MATCH: type=油槽, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,job:1,JOB_HAS_FEATURE,feature:1:F14,{}
+KG05,feature:1:F14,FEATURE_HAS_REQUIREMENT,requirement:1:F14,{}
+KG05,requirement:1:F14,REQUIREMENT_ALLOWS_METHOD,method:P,"{""reasons"": [""MATCH: type=密封面, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,requirement:1:F14,REQUIREMENT_ALLOWS_METHOD,method:Q,"{""reasons"": [""MATCH: type=密封面, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,requirement:1:F14,REQUIREMENT_ALLOWS_METHOD,method:W,"{""reasons"": [""MATCH: type=密封面, precision 2<=2, surface 2<=2, material=钢""]}"
+KG05,schema:Relation:FEATURE_CAN_USE,SCHEMA_DOMAIN,schema:Entity:Feature,{}
+KG05,schema:Relation:FEATURE_CAN_USE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG05,schema:Relation:INCOMPATIBLE,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG05,schema:Relation:INCOMPATIBLE,SCHEMA_RANGE,schema:Entity:Method,{}
+KG05,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG05,schema:Relation:METHOD_CONTAINS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG05,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_DOMAIN,schema:Entity:Method,{}
+KG05,schema:Relation:METHOD_NEEDS_OPERATION,SCHEMA_RANGE,schema:Entity:Operation,{}
+KG05,feature:1:F11,FEATURE_CAN_USE,method:D,{}
+KG05,feature:1:F12,FEATURE_CAN_USE,method:G,{}
+KG05,feature:1:F12,FEATURE_CAN_USE,method:H,{}
+KG05,feature:1:F13,FEATURE_CAN_USE,method:S,{}
+KG05,feature:1:F13,FEATURE_CAN_USE,method:T,{}
+KG05,feature:1:F14,FEATURE_CAN_USE,method:P,{}
+KG05,feature:1:F14,FEATURE_CAN_USE,method:Q,{}
+KG05,feature:1:F14,FEATURE_CAN_USE,method:W,{}
+KG05,method:H,INCOMPATIBLE,method:T,{}
+KG05,job:1,JOB_HAS_ROUTE,route:1:P11,{}
+KG05,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F11:D,{}
+KG05,operation:1:P11:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG05,operation:1:P11:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG05,operation:1:P11:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 9, ""a"": true, ""h"": false}"
+KG05,operation:1:P11:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F12:B0,{}
+KG05,operation:1:P11:F12:B0,OPERATION_USES_METHOD,method:B0,{}
+KG05,operation:1:P11:F12:B0,OPERATION_OF_CATEGORY,category:钻,{}
+KG05,operation:1:P11:F12:B0,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F12:B1,{}
+KG05,operation:1:P11:F12:B1,OPERATION_USES_METHOD,method:B1,{}
+KG05,operation:1:P11:F12:B1,OPERATION_OF_CATEGORY,category:镗,{}
+KG05,operation:1:P11:F12:B1,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F12:G,{}
+KG05,operation:1:P11:F12:G,OPERATION_USES_METHOD,method:G,{}
+KG05,operation:1:P11:F12:G,OPERATION_OF_CATEGORY,category:磨,{}
+KG05,operation:1:P11:F12:G,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 14, ""a"": true, ""h"": false}"
+KG05,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F13:S,{}
+KG05,operation:1:P11:F13:S,OPERATION_USES_METHOD,method:S,{}
+KG05,operation:1:P11:F13:S,OPERATION_OF_CATEGORY,category:槽铣,{}
+KG05,operation:1:P11:F13:S,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P11,ROUTE_CONTAINS_OPERATION,operation:1:P11:F14:P,{}
+KG05,operation:1:P11:F14:P,OPERATION_USES_METHOD,method:P,{}
+KG05,operation:1:P11:F14:P,OPERATION_OF_CATEGORY,category:磨,{}
+KG05,operation:1:P11:F14:P,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 10, ""a"": true, ""h"": false}"
+KG05,operation:1:P11:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:B0,{}
+KG05,operation:1:P11:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P11:F13:S,{}
+KG05,operation:1:P11:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P11:F14:P,{}
+KG05,operation:1:P11:F12:B0,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:B1,{}
+KG05,operation:1:P11:F12:B1,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:G,{}
+KG05,operation:1:P11:F13:S,OPERATION_PRECEDES_OPERATION,operation:1:P11:F12:G,{}
+KG05,method:D,METHOD_CONTAINS_OPERATION,operation:1:P11:F11:D,"{""display_id"": ""O111""}"
+KG05,method:B0,METHOD_CONTAINS_OPERATION,operation:1:P11:F12:B0,"{""display_id"": ""O112""}"
+KG05,method:S,METHOD_CONTAINS_OPERATION,operation:1:P11:F13:S,"{""display_id"": ""O113""}"
+KG05,method:P,METHOD_CONTAINS_OPERATION,operation:1:P11:F14:P,"{""display_id"": ""O114""}"
+KG05,method:B1,METHOD_CONTAINS_OPERATION,operation:1:P11:F12:B1,"{""display_id"": ""O115""}"
+KG05,method:B1,METHOD_NEEDS_OPERATION,operation:1:P11:F12:B0,{}
+KG05,method:G,METHOD_CONTAINS_OPERATION,operation:1:P11:F12:G,"{""display_id"": ""O116""}"
+KG05,method:G,METHOD_NEEDS_OPERATION,operation:1:P11:F12:B1,{}
+KG05,job:1,JOB_HAS_ROUTE,route:1:P12,{}
+KG05,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F11:D,{}
+KG05,operation:1:P12:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG05,operation:1:P12:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG05,operation:1:P12:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 9, ""a"": true, ""h"": false}"
+KG05,operation:1:P12:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F12:B0,{}
+KG05,operation:1:P12:F12:B0,OPERATION_USES_METHOD,method:B0,{}
+KG05,operation:1:P12:F12:B0,OPERATION_OF_CATEGORY,category:钻,{}
+KG05,operation:1:P12:F12:B0,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F12:B1,{}
+KG05,operation:1:P12:F12:B1,OPERATION_USES_METHOD,method:B1,{}
+KG05,operation:1:P12:F12:B1,OPERATION_OF_CATEGORY,category:镗,{}
+KG05,operation:1:P12:F12:B1,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F12:G,{}
+KG05,operation:1:P12:F12:G,OPERATION_USES_METHOD,method:G,{}
+KG05,operation:1:P12:F12:G,OPERATION_OF_CATEGORY,category:磨,{}
+KG05,operation:1:P12:F12:G,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 14, ""a"": true, ""h"": false}"
+KG05,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F13:T,{}
+KG05,operation:1:P12:F13:T,OPERATION_USES_METHOD,method:T,{}
+KG05,operation:1:P12:F13:T,OPERATION_OF_CATEGORY,category:插,{}
+KG05,operation:1:P12:F13:T,OPERATION_CANDIDATE_ON_MACHINE,machine:5,"{""processing_time"": 6, ""a"": false, ""h"": true}"
+KG05,route:1:P12,ROUTE_CONTAINS_OPERATION,operation:1:P12:F14:P,{}
+KG05,operation:1:P12:F14:P,OPERATION_USES_METHOD,method:P,{}
+KG05,operation:1:P12:F14:P,OPERATION_OF_CATEGORY,category:磨,{}
+KG05,operation:1:P12:F14:P,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 10, ""a"": true, ""h"": false}"
+KG05,operation:1:P12:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P12:F12:B0,{}
+KG05,operation:1:P12:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P12:F13:T,{}
+KG05,operation:1:P12:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P12:F14:P,{}
+KG05,operation:1:P12:F12:B0,OPERATION_PRECEDES_OPERATION,operation:1:P12:F12:B1,{}
+KG05,operation:1:P12:F12:B1,OPERATION_PRECEDES_OPERATION,operation:1:P12:F12:G,{}
+KG05,method:D,METHOD_CONTAINS_OPERATION,operation:1:P12:F11:D,"{""display_id"": ""O121""}"
+KG05,method:B0,METHOD_CONTAINS_OPERATION,operation:1:P12:F12:B0,"{""display_id"": ""O122""}"
+KG05,method:T,METHOD_CONTAINS_OPERATION,operation:1:P12:F13:T,"{""display_id"": ""O123""}"
+KG05,method:P,METHOD_CONTAINS_OPERATION,operation:1:P12:F14:P,"{""display_id"": ""O124""}"
+KG05,method:B1,METHOD_CONTAINS_OPERATION,operation:1:P12:F12:B1,"{""display_id"": ""O125""}"
+KG05,method:B1,METHOD_NEEDS_OPERATION,operation:1:P12:F12:B0,{}
+KG05,method:G,METHOD_CONTAINS_OPERATION,operation:1:P12:F12:G,"{""display_id"": ""O126""}"
+KG05,method:G,METHOD_NEEDS_OPERATION,operation:1:P12:F12:B1,{}
+KG05,job:1,JOB_HAS_ROUTE,route:1:P13,{}
+KG05,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F11:D,{}
+KG05,operation:1:P13:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG05,operation:1:P13:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG05,operation:1:P13:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 9, ""a"": true, ""h"": false}"
+KG05,operation:1:P13:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F12:B0,{}
+KG05,operation:1:P13:F12:B0,OPERATION_USES_METHOD,method:B0,{}
+KG05,operation:1:P13:F12:B0,OPERATION_OF_CATEGORY,category:钻,{}
+KG05,operation:1:P13:F12:B0,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F12:B1,{}
+KG05,operation:1:P13:F12:B1,OPERATION_USES_METHOD,method:B1,{}
+KG05,operation:1:P13:F12:B1,OPERATION_OF_CATEGORY,category:镗,{}
+KG05,operation:1:P13:F12:B1,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F12:G,{}
+KG05,operation:1:P13:F12:G,OPERATION_USES_METHOD,method:G,{}
+KG05,operation:1:P13:F12:G,OPERATION_OF_CATEGORY,category:磨,{}
+KG05,operation:1:P13:F12:G,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 14, ""a"": true, ""h"": false}"
+KG05,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F13:T,{}
+KG05,operation:1:P13:F13:T,OPERATION_USES_METHOD,method:T,{}
+KG05,operation:1:P13:F13:T,OPERATION_OF_CATEGORY,category:插,{}
+KG05,operation:1:P13:F13:T,OPERATION_CANDIDATE_ON_MACHINE,machine:5,"{""processing_time"": 6, ""a"": false, ""h"": true}"
+KG05,route:1:P13,ROUTE_CONTAINS_OPERATION,operation:1:P13:F14:Q,{}
+KG05,operation:1:P13:F14:Q,OPERATION_USES_METHOD,method:Q,{}
+KG05,operation:1:P13:F14:Q,OPERATION_OF_CATEGORY,category:平铣,{}
+KG05,operation:1:P13:F14:Q,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 9, ""a"": false, ""h"": true}"
+KG05,operation:1:P13:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P13:F12:B0,{}
+KG05,operation:1:P13:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P13:F13:T,{}
+KG05,operation:1:P13:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P13:F14:Q,{}
+KG05,operation:1:P13:F12:B0,OPERATION_PRECEDES_OPERATION,operation:1:P13:F12:B1,{}
+KG05,operation:1:P13:F12:B1,OPERATION_PRECEDES_OPERATION,operation:1:P13:F12:G,{}
+KG05,operation:1:P13:F12:G,OPERATION_PRECEDES_OPERATION,operation:1:P13:F14:Q,{}
+KG05,method:D,METHOD_CONTAINS_OPERATION,operation:1:P13:F11:D,"{""display_id"": ""O131""}"
+KG05,method:B0,METHOD_CONTAINS_OPERATION,operation:1:P13:F12:B0,"{""display_id"": ""O132""}"
+KG05,method:T,METHOD_CONTAINS_OPERATION,operation:1:P13:F13:T,"{""display_id"": ""O133""}"
+KG05,method:B1,METHOD_CONTAINS_OPERATION,operation:1:P13:F12:B1,"{""display_id"": ""O134""}"
+KG05,method:B1,METHOD_NEEDS_OPERATION,operation:1:P13:F12:B0,{}
+KG05,method:G,METHOD_CONTAINS_OPERATION,operation:1:P13:F12:G,"{""display_id"": ""O135""}"
+KG05,method:G,METHOD_NEEDS_OPERATION,operation:1:P13:F12:B1,{}
+KG05,method:Q,METHOD_CONTAINS_OPERATION,operation:1:P13:F14:Q,"{""display_id"": ""O136""}"
+KG05,job:1,JOB_HAS_ROUTE,route:1:P14,{}
+KG05,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F11:D,{}
+KG05,operation:1:P14:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG05,operation:1:P14:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG05,operation:1:P14:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 9, ""a"": true, ""h"": false}"
+KG05,operation:1:P14:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F12:B0,{}
+KG05,operation:1:P14:F12:B0,OPERATION_USES_METHOD,method:B0,{}
+KG05,operation:1:P14:F12:B0,OPERATION_OF_CATEGORY,category:钻,{}
+KG05,operation:1:P14:F12:B0,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F12:H,{}
+KG05,operation:1:P14:F12:H,OPERATION_USES_METHOD,method:H,{}
+KG05,operation:1:P14:F12:H,OPERATION_OF_CATEGORY,category:镗,{}
+KG05,operation:1:P14:F12:H,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 16, ""a"": false, ""h"": true}"
+KG05,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F13:S,{}
+KG05,operation:1:P14:F13:S,OPERATION_USES_METHOD,method:S,{}
+KG05,operation:1:P14:F13:S,OPERATION_OF_CATEGORY,category:槽铣,{}
+KG05,operation:1:P14:F13:S,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P14,ROUTE_CONTAINS_OPERATION,operation:1:P14:F14:P,{}
+KG05,operation:1:P14:F14:P,OPERATION_USES_METHOD,method:P,{}
+KG05,operation:1:P14:F14:P,OPERATION_OF_CATEGORY,category:磨,{}
+KG05,operation:1:P14:F14:P,OPERATION_CANDIDATE_ON_MACHINE,machine:4,"{""processing_time"": 10, ""a"": true, ""h"": false}"
+KG05,operation:1:P14:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P14:F12:B0,{}
+KG05,operation:1:P14:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P14:F13:S,{}
+KG05,operation:1:P14:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P14:F14:P,{}
+KG05,operation:1:P14:F12:B0,OPERATION_PRECEDES_OPERATION,operation:1:P14:F12:H,{}
+KG05,method:D,METHOD_CONTAINS_OPERATION,operation:1:P14:F11:D,"{""display_id"": ""O141""}"
+KG05,method:B0,METHOD_CONTAINS_OPERATION,operation:1:P14:F12:B0,"{""display_id"": ""O142""}"
+KG05,method:S,METHOD_CONTAINS_OPERATION,operation:1:P14:F13:S,"{""display_id"": ""O143""}"
+KG05,method:P,METHOD_CONTAINS_OPERATION,operation:1:P14:F14:P,"{""display_id"": ""O144""}"
+KG05,method:H,METHOD_CONTAINS_OPERATION,operation:1:P14:F12:H,"{""display_id"": ""O145""}"
+KG05,method:H,METHOD_NEEDS_OPERATION,operation:1:P14:F12:B0,{}
+KG05,job:1,JOB_HAS_ROUTE,route:1:P15,{}
+KG05,route:1:P15,ROUTE_CONTAINS_OPERATION,operation:1:P15:F11:D,{}
+KG05,operation:1:P15:F11:D,OPERATION_USES_METHOD,method:D,{}
+KG05,operation:1:P15:F11:D,OPERATION_OF_CATEGORY,category:平铣,{}
+KG05,operation:1:P15:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 9, ""a"": true, ""h"": false}"
+KG05,operation:1:P15:F11:D,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 8, ""a"": false, ""h"": true}"
+KG05,route:1:P15,ROUTE_CONTAINS_OPERATION,operation:1:P15:F12:B0,{}
+KG05,operation:1:P15:F12:B0,OPERATION_USES_METHOD,method:B0,{}
+KG05,operation:1:P15:F12:B0,OPERATION_OF_CATEGORY,category:钻,{}
+KG05,operation:1:P15:F12:B0,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P15,ROUTE_CONTAINS_OPERATION,operation:1:P15:F12:H,{}
+KG05,operation:1:P15:F12:H,OPERATION_USES_METHOD,method:H,{}
+KG05,operation:1:P15:F12:H,OPERATION_OF_CATEGORY,category:镗,{}
+KG05,operation:1:P15:F12:H,OPERATION_CANDIDATE_ON_MACHINE,machine:3,"{""processing_time"": 16, ""a"": false, ""h"": true}"
+KG05,route:1:P15,ROUTE_CONTAINS_OPERATION,operation:1:P15:F13:S,{}
+KG05,operation:1:P15:F13:S,OPERATION_USES_METHOD,method:S,{}
+KG05,operation:1:P15:F13:S,OPERATION_OF_CATEGORY,category:槽铣,{}
+KG05,operation:1:P15:F13:S,OPERATION_CANDIDATE_ON_MACHINE,machine:1,"{""processing_time"": 7, ""a"": true, ""h"": false}"
+KG05,route:1:P15,ROUTE_CONTAINS_OPERATION,operation:1:P15:F14:Q,{}
+KG05,operation:1:P15:F14:Q,OPERATION_USES_METHOD,method:Q,{}
+KG05,operation:1:P15:F14:Q,OPERATION_OF_CATEGORY,category:平铣,{}
+KG05,operation:1:P15:F14:Q,OPERATION_CANDIDATE_ON_MACHINE,machine:2,"{""processing_time"": 9, ""a"": false, ""h"": true}"
+KG05,operation:1:P15:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P15:F12:B0,{}
+KG05,operation:1:P15:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P15:F13:S,{}
+KG05,operation:1:P15:F11:D,OPERATION_PRECEDES_OPERATION,operation:1:P15:F14:Q,{}
+KG05,operation:1:P15:F12:B0,OPERATION_PRECEDES_OPERATION,operation:1:P15:F12:H,{}
+KG05,operation:1:P15:F14:Q,OPERATION_PRECEDES_OPERATION,operation:1:P15:F13:S,{}
+KG05,method:D,METHOD_CONTAINS_OPERATION,operation:1:P15:F11:D,"{""display_id"": ""O151""}"
+KG05,method:B0,METHOD_CONTAINS_OPERATION,operation:1:P15:F12:B0,"{""display_id"": ""O152""}"
+KG05,method:Q,METHOD_CONTAINS_OPERATION,operation:1:P15:F14:Q,"{""display_id"": ""O153""}"
+KG05,method:H,METHOD_CONTAINS_OPERATION,operation:1:P15:F12:H,"{""display_id"": ""O154""}"
+KG05,method:H,METHOD_NEEDS_OPERATION,operation:1:P15:F12:B0,{}
+KG05,method:S,METHOD_CONTAINS_OPERATION,operation:1:P15:F13:S,"{""display_id"": ""O155""}"

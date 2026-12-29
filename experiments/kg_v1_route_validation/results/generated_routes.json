@@ -1,0 +1,2115 @@
+{
+  "KG01": [
+    {
+      "job": 1,
+      "route": "P11",
+      "methods": {
+        "F11": "D"
+      },
+      "operations": [
+        {
+          "id": "O111",
+          "graph_id": "operation:1:P11:F11:D",
+          "name": "精镗",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "镗",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 12,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 12,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:镗:1"
+            }
+          ]
+        }
+      ],
+      "dag": []
+    },
+    {
+      "job": 1,
+      "route": "P12",
+      "methods": {
+        "F11": "R"
+      },
+      "operations": [
+        {
+          "id": "O121",
+          "graph_id": "operation:1:P12:F11:R",
+          "name": "精铰",
+          "feature_id": "F11",
+          "method_id": "R",
+          "category_id": "铰",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:铰:2"
+            }
+          ]
+        }
+      ],
+      "dag": []
+    }
+  ],
+  "KG02": [
+    {
+      "job": 1,
+      "route": "P11",
+      "methods": {
+        "F11": "D",
+        "F12": "A",
+        "F13": "R"
+      },
+      "operations": [
+        {
+          "id": "O111",
+          "graph_id": "operation:1:P11:F11:D",
+          "name": "定位基准加工",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "r1",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 3,
+              "processing_time": 5,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r1:1"
+            },
+            {
+              "machine_id": 3,
+              "processing_time": 5,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:r1:3"
+            }
+          ]
+        },
+        {
+          "id": "O112",
+          "graph_id": "operation:1:P11:F12:A0",
+          "name": "叶身粗加工",
+          "feature_id": "F12",
+          "method_id": "A0",
+          "category_id": "r2",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 14,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 14,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r2:2"
+            },
+            {
+              "machine_id": 3,
+              "processing_time": 12,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:r2:3"
+            }
+          ]
+        },
+        {
+          "id": "O113",
+          "graph_id": "operation:1:P11:F12:A",
+          "name": "叶身精加工（方法A）",
+          "feature_id": "F12",
+          "method_id": "A",
+          "category_id": "r4",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 13,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 3,
+              "processing_time": 10,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 13,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r4:2"
+            },
+            {
+              "machine_id": 3,
+              "processing_time": 10,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r4:3"
+            }
+          ]
+        },
+        {
+          "id": "O114",
+          "graph_id": "operation:1:P11:F13:R",
+          "name": "叶根加工",
+          "feature_id": "F13",
+          "method_id": "R",
+          "category_id": "r3",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 11,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 11,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r3:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:r3:2"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O111",
+          "O112"
+        ],
+        [
+          "O113",
+          "O114"
+        ],
+        [
+          "O112",
+          "O113"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P12",
+      "methods": {
+        "F11": "D",
+        "F12": "B",
+        "F13": "R"
+      },
+      "operations": [
+        {
+          "id": "O121",
+          "graph_id": "operation:1:P12:F11:D",
+          "name": "定位基准加工",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "r1",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 3,
+              "processing_time": 5,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r1:1"
+            },
+            {
+              "machine_id": 3,
+              "processing_time": 5,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:r1:3"
+            }
+          ]
+        },
+        {
+          "id": "O122",
+          "graph_id": "operation:1:P12:F12:B0",
+          "name": "方法B前置成形",
+          "feature_id": "F12",
+          "method_id": "B0",
+          "category_id": "r5",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 9,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 9,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:r5:3"
+            }
+          ]
+        },
+        {
+          "id": "O123",
+          "graph_id": "operation:1:P12:F12:B",
+          "name": "叶身精加工（方法B）",
+          "feature_id": "F12",
+          "method_id": "B",
+          "category_id": "r4",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 15,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 15,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r4:2"
+            }
+          ]
+        },
+        {
+          "id": "O124",
+          "graph_id": "operation:1:P12:F13:R",
+          "name": "叶根加工",
+          "feature_id": "F13",
+          "method_id": "R",
+          "category_id": "r3",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 11,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 11,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:r3:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:r3:2"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O121",
+          "O122"
+        ],
+        [
+          "O123",
+          "O124"
+        ],
+        [
+          "O122",
+          "O123"
+        ]
+      ]
+    }
+  ],
+  "KG03": [
+    {
+      "job": 1,
+      "route": "P11",
+      "methods": {
+        "F11": "D",
+        "F12": "H",
+        "F13": "S"
+      },
+      "operations": [
+        {
+          "id": "O111",
+          "graph_id": "operation:1:P11:F11:D",
+          "name": "铣基面",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            }
+          ]
+        },
+        {
+          "id": "O112",
+          "graph_id": "operation:1:P11:F12:H",
+          "name": "钻安装孔",
+          "feature_id": "F12",
+          "method_id": "H",
+          "category_id": "钻",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:钻:2"
+            }
+          ]
+        },
+        {
+          "id": "O113",
+          "graph_id": "operation:1:P11:F13:S",
+          "name": "铣槽",
+          "feature_id": "F13",
+          "method_id": "S",
+          "category_id": "轮廓铣",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 12,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 12,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:轮廓铣:3"
+            },
+            {
+              "machine_id": 4,
+              "processing_time": 9,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:轮廓铣:4"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O111",
+          "O112"
+        ],
+        [
+          "O111",
+          "O113"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P12",
+      "methods": {
+        "F11": "D",
+        "F12": "H",
+        "F13": "T"
+      },
+      "operations": [
+        {
+          "id": "O121",
+          "graph_id": "operation:1:P12:F11:D",
+          "name": "铣基面",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            }
+          ]
+        },
+        {
+          "id": "O122",
+          "graph_id": "operation:1:P12:F12:H",
+          "name": "钻安装孔",
+          "feature_id": "F12",
+          "method_id": "H",
+          "category_id": "钻",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:钻:2"
+            }
+          ]
+        },
+        {
+          "id": "O123",
+          "graph_id": "operation:1:P12:F13:T",
+          "name": "插槽",
+          "feature_id": "F13",
+          "method_id": "T",
+          "category_id": "插",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:插:4"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O121",
+          "O122"
+        ],
+        [
+          "O121",
+          "O123"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P13",
+      "methods": {
+        "F11": "D",
+        "F12": "K",
+        "F13": "S"
+      },
+      "operations": [
+        {
+          "id": "O131",
+          "graph_id": "operation:1:P13:F11:D",
+          "name": "铣基面",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            }
+          ]
+        },
+        {
+          "id": "O132",
+          "graph_id": "operation:1:P13:F12:K",
+          "name": "螺旋铣孔",
+          "feature_id": "F12",
+          "method_id": "K",
+          "category_id": "轮廓铣",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 6,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 6,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:轮廓铣:3"
+            }
+          ]
+        },
+        {
+          "id": "O133",
+          "graph_id": "operation:1:P13:F13:S",
+          "name": "铣槽",
+          "feature_id": "F13",
+          "method_id": "S",
+          "category_id": "轮廓铣",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 12,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 12,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:轮廓铣:3"
+            },
+            {
+              "machine_id": 4,
+              "processing_time": 9,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:轮廓铣:4"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O131",
+          "O132"
+        ],
+        [
+          "O131",
+          "O133"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P14",
+      "methods": {
+        "F11": "D",
+        "F12": "K",
+        "F13": "T"
+      },
+      "operations": [
+        {
+          "id": "O141",
+          "graph_id": "operation:1:P14:F11:D",
+          "name": "铣基面",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 6,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            }
+          ]
+        },
+        {
+          "id": "O142",
+          "graph_id": "operation:1:P14:F12:K",
+          "name": "螺旋铣孔",
+          "feature_id": "F12",
+          "method_id": "K",
+          "category_id": "轮廓铣",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 6,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 6,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:轮廓铣:3"
+            }
+          ]
+        },
+        {
+          "id": "O143",
+          "graph_id": "operation:1:P14:F13:T",
+          "name": "插槽",
+          "feature_id": "F13",
+          "method_id": "T",
+          "category_id": "插",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:插:4"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O141",
+          "O142"
+        ],
+        [
+          "O141",
+          "O143"
+        ]
+      ]
+    }
+  ],
+  "KG04": [
+    {
+      "job": 1,
+      "route": "P11",
+      "methods": {
+        "F11": "E",
+        "F12": "G"
+      },
+      "operations": [
+        {
+          "id": "O111",
+          "graph_id": "operation:1:P11:F11:E",
+          "name": "车端面",
+          "feature_id": "F11",
+          "method_id": "E",
+          "category_id": "车",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:车:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:车:2"
+            }
+          ]
+        },
+        {
+          "id": "O112",
+          "graph_id": "operation:1:P11:F12:G",
+          "name": "内圆磨",
+          "feature_id": "F12",
+          "method_id": "G",
+          "category_id": "磨",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:磨:3"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O111",
+          "O112"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P12",
+      "methods": {
+        "F11": "E",
+        "F12": "T"
+      },
+      "operations": [
+        {
+          "id": "O121",
+          "graph_id": "operation:1:P12:F11:E",
+          "name": "车端面",
+          "feature_id": "F11",
+          "method_id": "E",
+          "category_id": "车",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:车:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:车:2"
+            }
+          ]
+        },
+        {
+          "id": "O122",
+          "graph_id": "operation:1:P12:F12:T",
+          "name": "精车内孔",
+          "feature_id": "F12",
+          "method_id": "T",
+          "category_id": "车",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:车:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:车:2"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O121",
+          "O122"
+        ]
+      ]
+    }
+  ],
+  "KG05": [
+    {
+      "job": 1,
+      "route": "P11",
+      "methods": {
+        "F11": "D",
+        "F12": "G",
+        "F13": "S",
+        "F14": "P"
+      },
+      "operations": [
+        {
+          "id": "O111",
+          "graph_id": "operation:1:P11:F11:D",
+          "name": "底面加工",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:平铣:2"
+            }
+          ]
+        },
+        {
+          "id": "O112",
+          "graph_id": "operation:1:P11:F12:B0",
+          "name": "钻底孔",
+          "feature_id": "F12",
+          "method_id": "B0",
+          "category_id": "钻",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:钻:2"
+            }
+          ]
+        },
+        {
+          "id": "O113",
+          "graph_id": "operation:1:P11:F13:S",
+          "name": "油槽铣削",
+          "feature_id": "F13",
+          "method_id": "S",
+          "category_id": "槽铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:槽铣:1"
+            }
+          ]
+        },
+        {
+          "id": "O114",
+          "graph_id": "operation:1:P11:F14:P",
+          "name": "密封面磨削",
+          "feature_id": "F14",
+          "method_id": "P",
+          "category_id": "磨",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:磨:4"
+            },
+            {
+              "machine_id": 6,
+              "processing_time": 7,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:磨:6"
+            }
+          ]
+        },
+        {
+          "id": "O115",
+          "graph_id": "operation:1:P11:F12:B1",
+          "name": "半精镗",
+          "feature_id": "F12",
+          "method_id": "B1",
+          "category_id": "镗",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:镗:3"
+            }
+          ]
+        },
+        {
+          "id": "O116",
+          "graph_id": "operation:1:P11:F12:G",
+          "name": "精磨轴承孔",
+          "feature_id": "F12",
+          "method_id": "G",
+          "category_id": "磨",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 14,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 14,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:磨:4"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O111",
+          "O112"
+        ],
+        [
+          "O111",
+          "O113"
+        ],
+        [
+          "O111",
+          "O114"
+        ],
+        [
+          "O112",
+          "O115"
+        ],
+        [
+          "O115",
+          "O116"
+        ],
+        [
+          "O113",
+          "O116"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P12",
+      "methods": {
+        "F11": "D",
+        "F12": "G",
+        "F13": "T",
+        "F14": "P"
+      },
+      "operations": [
+        {
+          "id": "O121",
+          "graph_id": "operation:1:P12:F11:D",
+          "name": "底面加工",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:平铣:2"
+            }
+          ]
+        },
+        {
+          "id": "O122",
+          "graph_id": "operation:1:P12:F12:B0",
+          "name": "钻底孔",
+          "feature_id": "F12",
+          "method_id": "B0",
+          "category_id": "钻",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:钻:2"
+            }
+          ]
+        },
+        {
+          "id": "O123",
+          "graph_id": "operation:1:P12:F13:T",
+          "name": "油槽插削",
+          "feature_id": "F13",
+          "method_id": "T",
+          "category_id": "插",
+          "machines": [
+            {
+              "machine_id": 5,
+              "processing_time": 6,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 5,
+              "processing_time": 6,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:插:5"
+            }
+          ]
+        },
+        {
+          "id": "O124",
+          "graph_id": "operation:1:P12:F14:P",
+          "name": "密封面磨削",
+          "feature_id": "F14",
+          "method_id": "P",
+          "category_id": "磨",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:磨:4"
+            },
+            {
+              "machine_id": 6,
+              "processing_time": 7,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:磨:6"
+            }
+          ]
+        },
+        {
+          "id": "O125",
+          "graph_id": "operation:1:P12:F12:B1",
+          "name": "半精镗",
+          "feature_id": "F12",
+          "method_id": "B1",
+          "category_id": "镗",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:镗:3"
+            }
+          ]
+        },
+        {
+          "id": "O126",
+          "graph_id": "operation:1:P12:F12:G",
+          "name": "精磨轴承孔",
+          "feature_id": "F12",
+          "method_id": "G",
+          "category_id": "磨",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 14,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 14,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:磨:4"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O121",
+          "O122"
+        ],
+        [
+          "O121",
+          "O123"
+        ],
+        [
+          "O121",
+          "O124"
+        ],
+        [
+          "O122",
+          "O125"
+        ],
+        [
+          "O125",
+          "O126"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P13",
+      "methods": {
+        "F11": "D",
+        "F12": "G",
+        "F13": "T",
+        "F14": "Q"
+      },
+      "operations": [
+        {
+          "id": "O131",
+          "graph_id": "operation:1:P13:F11:D",
+          "name": "底面加工",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:平铣:2"
+            }
+          ]
+        },
+        {
+          "id": "O132",
+          "graph_id": "operation:1:P13:F12:B0",
+          "name": "钻底孔",
+          "feature_id": "F12",
+          "method_id": "B0",
+          "category_id": "钻",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:钻:2"
+            }
+          ]
+        },
+        {
+          "id": "O133",
+          "graph_id": "operation:1:P13:F13:T",
+          "name": "油槽插削",
+          "feature_id": "F13",
+          "method_id": "T",
+          "category_id": "插",
+          "machines": [
+            {
+              "machine_id": 5,
+              "processing_time": 6,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 5,
+              "processing_time": 6,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:插:5"
+            }
+          ]
+        },
+        {
+          "id": "O134",
+          "graph_id": "operation:1:P13:F12:B1",
+          "name": "半精镗",
+          "feature_id": "F12",
+          "method_id": "B1",
+          "category_id": "镗",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:镗:3"
+            }
+          ]
+        },
+        {
+          "id": "O135",
+          "graph_id": "operation:1:P13:F12:G",
+          "name": "精磨轴承孔",
+          "feature_id": "F12",
+          "method_id": "G",
+          "category_id": "磨",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 14,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 14,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:磨:4"
+            }
+          ]
+        },
+        {
+          "id": "O136",
+          "graph_id": "operation:1:P13:F14:Q",
+          "name": "密封面精铣",
+          "feature_id": "F14",
+          "method_id": "Q",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:平铣:2"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O131",
+          "O132"
+        ],
+        [
+          "O131",
+          "O133"
+        ],
+        [
+          "O131",
+          "O136"
+        ],
+        [
+          "O132",
+          "O134"
+        ],
+        [
+          "O134",
+          "O135"
+        ],
+        [
+          "O135",
+          "O136"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P14",
+      "methods": {
+        "F11": "D",
+        "F12": "H",
+        "F13": "S",
+        "F14": "P"
+      },
+      "operations": [
+        {
+          "id": "O141",
+          "graph_id": "operation:1:P14:F11:D",
+          "name": "底面加工",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:平铣:2"
+            }
+          ]
+        },
+        {
+          "id": "O142",
+          "graph_id": "operation:1:P14:F12:B0",
+          "name": "钻底孔",
+          "feature_id": "F12",
+          "method_id": "B0",
+          "category_id": "钻",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:钻:2"
+            }
+          ]
+        },
+        {
+          "id": "O143",
+          "graph_id": "operation:1:P14:F13:S",
+          "name": "油槽铣削",
+          "feature_id": "F13",
+          "method_id": "S",
+          "category_id": "槽铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:槽铣:1"
+            }
+          ]
+        },
+        {
+          "id": "O144",
+          "graph_id": "operation:1:P14:F14:P",
+          "name": "密封面磨削",
+          "feature_id": "F14",
+          "method_id": "P",
+          "category_id": "磨",
+          "machines": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 4,
+              "processing_time": 10,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:磨:4"
+            },
+            {
+              "machine_id": 6,
+              "processing_time": 7,
+              "a": false,
+              "h": false,
+              "usable": false,
+              "status": "UNAVAILABLE",
+              "qualification": "qualification:磨:6"
+            }
+          ]
+        },
+        {
+          "id": "O145",
+          "graph_id": "operation:1:P14:F12:H",
+          "name": "精镗轴承孔",
+          "feature_id": "F12",
+          "method_id": "H",
+          "category_id": "镗",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 16,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 16,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:镗:3"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O141",
+          "O142"
+        ],
+        [
+          "O141",
+          "O143"
+        ],
+        [
+          "O141",
+          "O144"
+        ],
+        [
+          "O142",
+          "O145"
+        ]
+      ]
+    },
+    {
+      "job": 1,
+      "route": "P15",
+      "methods": {
+        "F11": "D",
+        "F12": "H",
+        "F13": "S",
+        "F14": "Q"
+      },
+      "operations": [
+        {
+          "id": "O151",
+          "graph_id": "operation:1:P15:F11:D",
+          "name": "底面加工",
+          "feature_id": "F11",
+          "method_id": "D",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "currently_qualified": true,
+              "recoverable": false
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 9,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:平铣:1"
+            },
+            {
+              "machine_id": 2,
+              "processing_time": 8,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:平铣:2"
+            }
+          ]
+        },
+        {
+          "id": "O152",
+          "graph_id": "operation:1:P15:F12:B0",
+          "name": "钻底孔",
+          "feature_id": "F12",
+          "method_id": "B0",
+          "category_id": "钻",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:钻:2"
+            }
+          ]
+        },
+        {
+          "id": "O153",
+          "graph_id": "operation:1:P15:F14:Q",
+          "name": "密封面精铣",
+          "feature_id": "F14",
+          "method_id": "Q",
+          "category_id": "平铣",
+          "machines": [
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 2,
+              "processing_time": 9,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:平铣:2"
+            }
+          ]
+        },
+        {
+          "id": "O154",
+          "graph_id": "operation:1:P15:F12:H",
+          "name": "精镗轴承孔",
+          "feature_id": "F12",
+          "method_id": "H",
+          "category_id": "镗",
+          "machines": [
+            {
+              "machine_id": 3,
+              "processing_time": 16,
+              "currently_qualified": false,
+              "recoverable": true
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 3,
+              "processing_time": 16,
+              "a": false,
+              "h": true,
+              "usable": true,
+              "status": "RECOVERABLE",
+              "qualification": "qualification:镗:3"
+            }
+          ]
+        },
+        {
+          "id": "O155",
+          "graph_id": "operation:1:P15:F13:S",
+          "name": "油槽铣削",
+          "feature_id": "F13",
+          "method_id": "S",
+          "category_id": "槽铣",
+          "machines": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "currently_qualified": true,
+              "recoverable": false
+            }
+          ],
+          "reasons": [],
+          "basic_options": [
+            {
+              "machine_id": 1,
+              "processing_time": 7,
+              "a": true,
+              "h": false,
+              "usable": true,
+              "status": "CURRENT",
+              "qualification": "qualification:槽铣:1"
+            }
+          ]
+        }
+      ],
+      "dag": [
+        [
+          "O151",
+          "O152"
+        ],
+        [
+          "O151",
+          "O155"
+        ],
+        [
+          "O151",
+          "O153"
+        ],
+        [
+          "O152",
+          "O154"
+        ],
+        [
+          "O153",
+          "O155"
+        ]
+      ]
+    }
+  ]
+}

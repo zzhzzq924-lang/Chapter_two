@@ -1,0 +1,16 @@
+﻿test_id,condition,expected,actual,passed,relation,rule,reason
+T01,叶片缺叶根特征,FEATURE_COVERAGE,FEATURE_COVERAGE,True,JOB_HAS_FEATURE,cover,"['FEATURE_COVERAGE', 'UNMET_REQUIREMENT:F13']"
+T02,普通钻削精度3，要求2,METHOD_NOT_APPLICABLE,METHOD_NOT_APPLICABLE,True,REQUIREMENT_ALLOWS_METHOD,rule,"['METHOD_NOT_APPLICABLE:F11:L', 'MISSING_PREREQUISITE_OR_UNRELATED_OPERATION']"
+T03a,只选叶身方法B，未列前置成形,"[""B0""]","[""B0""]",True,METHOD_REQUIRES_METHOD,补充,追溯直接前置模板
+T03b,删除成品路线的前置成形工序,MISSING_PREREQUISITE_OR_UNRELATED_OPERATION,MISSING_PREREQUISITE_OR_UNRELATED_OPERATION,True,METHOD_NEEDS_OPERATION,rule,"['MISSING_PREREQUISITE_OR_UNRELATED_OPERATION', ""MISSING_REQUIRED_ORDER:('F12', 'B')""]"
+T04,成形与精加工方向颠倒,MISSING_REQUIRED_ORDER,MISSING_REQUIRED_ORDER,True,OPERATION_PRECEDES_OPERATION,rule,"[""MISSING_REQUIRED_ORDER:('F12', 'B')""]"
+T05,保留原边并加入反向边,CYCLE,CYCLE,True,OPERATION_PRECEDES_OPERATION,dag,['CYCLE']
+T06,撤除全部铰加工能力及时间,"[""rejected_by_resource"", []]","[""rejected_by_resource"", []]",True,"METHOD_HAS_MACHINE_TIME + Qualification(a,h)",Resource,无加工边
+T07,铰资格永久无效,"[""rejected_by_resource"", []]","[""rejected_by_resource"", []]",True,"METHOD_HAS_MACHINE_TIME + Qualification(a,h)",Resource,"[(2, 'UNAVAILABLE')]"
+T08,铰资格仅允许恢复,"[""valid_routes"", [2]]","[""valid_routes"", [2]]",True,"METHOD_HAS_MACHINE_TIME + Qualification(a,h)",Resource,"[(2, 'RECOVERABLE')]"
+T09,精铰候选包含有效、可恢复、禁用机器,"[""valid_routes"", [1, 2]]","[""valid_routes"", [1, 2]]",True,"METHOD_HAS_MACHINE_TIME + Qualification(a,h)",Resource,"[(1, 'CURRENT'), (2, 'RECOVERABLE'), (3, 'UNAVAILABLE')]"
+T10,孔、槽均依赖基面,"[false, false, false, false]","[false, false, false, false]",True,METHOD_PRECEDES_METHOD,偏序,逐条检查孔、槽间有无可达关系
+T11,磨孔前需半精镗与钻底孔,True,True,True,METHOD_REQUIRES_METHOD,多层闭包,检查两条直接边及端点
+T12,交换无序孔槽的列举次序,1,1,True,OPERATION_PRECEDES_OPERATION,语义去重,原有去重函数也保留1条
+T13,成形工序自环,INVALID_EDGE_OR_SELF_LOOP,INVALID_EDGE_OR_SELF_LOOP,True,OPERATION_PRECEDES_OPERATION,dag,['INVALID_EDGE_OR_SELF_LOOP']
+T14,先后边指向未定义工序,INVALID_EDGE_OR_SELF_LOOP,INVALID_EDGE_OR_SELF_LOOP,True,OPERATION_PRECEDES_OPERATION,dag,['INVALID_EDGE_OR_SELF_LOOP']

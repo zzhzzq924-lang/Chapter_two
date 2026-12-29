@@ -1,0 +1,83 @@
+{
+  "base": "73cd2c7d2a8fefa610226566d754728ce3a98354",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "constructed": true,
+  "exact_comparison": [
+    {
+      "instance_id": "KG01",
+      "kg_valid_routes": 2,
+      "reference_valid_routes": 2,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "exact_set_match": true
+    },
+    {
+      "instance_id": "KG02",
+      "kg_valid_routes": 2,
+      "reference_valid_routes": 2,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "exact_set_match": true
+    },
+    {
+      "instance_id": "KG03",
+      "kg_valid_routes": 4,
+      "reference_valid_routes": 4,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "exact_set_match": true
+    },
+    {
+      "instance_id": "KG04",
+      "kg_valid_routes": 2,
+      "reference_valid_routes": 2,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "exact_set_match": true
+    },
+    {
+      "instance_id": "KG05",
+      "kg_valid_routes": 5,
+      "reference_valid_routes": 5,
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "exact_set_match": true
+    }
+  ],
+  "mismatch": {},
+  "tests_passed": 15,
+  "tests_total": 15,
+  "interventions_passed": 5,
+  "interventions_total": 5,
+  "failures": [],
+  "converted": {
+    "KG01": 2,
+    "KG02": 2,
+    "KG03": 4,
+    "KG04": 2,
+    "KG05": 5
+  },
+  "schedule_feasibility_checked": false,
+  "passed": true
+}

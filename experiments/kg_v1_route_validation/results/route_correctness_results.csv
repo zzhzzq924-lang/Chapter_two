@@ -1,0 +1,6 @@
+﻿instance_id,kg_valid_routes,reference_valid_routes,TP,FP,FN,precision,recall,F1,exact_set_match
+KG01,2,2,2,0,0,1.0,1.0,1.0,True
+KG02,2,2,2,0,0,1.0,1.0,1.0,True
+KG03,4,4,4,0,0,1.0,1.0,1.0,True
+KG04,2,2,2,0,0,1.0,1.0,1.0,True
+KG05,5,5,5,0,0,1.0,1.0,1.0,True
