@@ -1,0 +1,4818 @@
+{
+  "KG01": {
+    "options": {
+      "F11": [
+        "D",
+        "R"
+      ]
+    },
+    "matches": [
+      {
+        "feature": "F11",
+        "method": "D",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=精孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F11",
+        "method": "L",
+        "retained": false,
+        "reasons": [
+          "PRECISION_MISMATCH: achievable 3 > required 2"
+        ]
+      },
+      {
+        "feature": "F11",
+        "method": "R",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=精孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "choice": {
+          "F11": "D"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 12,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:镗:1"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 12,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "R"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "R",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:铰:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "R",
+              "category_id": "铰",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 9,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      }
+    ]
+  },
+  "KG02": {
+    "options": {
+      "F11": [
+        "D"
+      ],
+      "F12": [
+        "A",
+        "B"
+      ],
+      "F13": [
+        "R"
+      ]
+    },
+    "matches": [
+      {
+        "feature": "F11",
+        "method": "D",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=定位基准, precision 2<=2, surface 2<=2, material=钛合金"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "A",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=叶身型面, precision 2<=2, surface 2<=2, material=钛合金"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "B",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=叶身型面, precision 2<=2, surface 2<=2, material=钛合金"
+        ]
+      },
+      {
+        "feature": "F13",
+        "method": "R",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=叶根连接结构, precision 2<=2, surface 2<=2, material=钛合金"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "A",
+          "F13": "R"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "A",
+            "added": "A0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 6,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r1:1"
+              },
+              {
+                "machine_id": 3,
+                "processing_time": 5,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:r1:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "A",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 13,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r4:2"
+              },
+              {
+                "machine_id": 3,
+                "processing_time": 10,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r4:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "A0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 14,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r2:2"
+              },
+              {
+                "machine_id": 3,
+                "processing_time": 12,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:r2:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "R",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 11,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r3:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:r3:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "r1",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 6,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 3,
+                  "processing_time": 5,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "A",
+              "category_id": "r4",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 13,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 3,
+                  "processing_time": 10,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "A0",
+              "category_id": "r2",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 14,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "R",
+              "category_id": "r3",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 11,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "A0"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "A"
+              ],
+              [
+                "F13",
+                "R"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "A0"
+              ],
+              [
+                "F12",
+                "A"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "B",
+          "F13": "R"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "B",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 6,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r1:1"
+              },
+              {
+                "machine_id": 3,
+                "processing_time": 5,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:r1:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 15,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r4:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 9,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:r5:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "R",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 11,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:r3:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:r3:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "r1",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 6,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 3,
+                  "processing_time": 5,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B",
+              "category_id": "r4",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 15,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "r5",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 9,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "R",
+              "category_id": "r3",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 11,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B"
+              ],
+              [
+                "F13",
+                "R"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "B"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      }
+    ]
+  },
+  "KG03": {
+    "options": {
+      "F11": [
+        "D"
+      ],
+      "F12": [
+        "H",
+        "K"
+      ],
+      "F13": [
+        "S",
+        "T"
+      ]
+    },
+    "matches": [
+      {
+        "feature": "F11",
+        "method": "D",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=基面, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "H",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=安装孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "K",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=安装孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F13",
+        "method": "S",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=定位槽, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F13",
+        "method": "T",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=定位槽, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "S"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 6,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 12,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:轮廓铣:3"
+              },
+              {
+                "machine_id": 4,
+                "processing_time": 9,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:轮廓铣:4"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 6,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "轮廓铣",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 12,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "T"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 6,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 10,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:插:4"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 6,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 10,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "K",
+          "F13": "S"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 6,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "K",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:轮廓铣:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 12,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:轮廓铣:3"
+              },
+              {
+                "machine_id": 4,
+                "processing_time": 9,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:轮廓铣:4"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 6,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "K",
+              "category_id": "轮廓铣",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "轮廓铣",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 12,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "K"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "K",
+          "F13": "T"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 6,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "K",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:轮廓铣:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 10,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:插:4"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 6,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "K",
+              "category_id": "轮廓铣",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 10,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "K"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      }
+    ]
+  },
+  "KG04": {
+    "options": {
+      "F11": [
+        "E"
+      ],
+      "F12": [
+        "G",
+        "H",
+        "T"
+      ]
+    },
+    "matches": [
+      {
+        "feature": "F11",
+        "method": "E",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=端面, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "G",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=内孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "H",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=内孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "T",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=内孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "choice": {
+          "F11": "E",
+          "F12": "G"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "E",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:车:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:车:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "G",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:磨:3"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "E",
+              "category_id": "车",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "G",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "E"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "E",
+          "F12": "H"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "E",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:车:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:车:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 6,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:珩:4"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "E",
+              "category_id": "车",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "珩",
+              "machines": [],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "E"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": [
+            "EMPTY_OR_INCORRECT_MACHINE_SET:('F12', 'H')"
+          ]
+        },
+        "result": "rejected_by_resource"
+      },
+      {
+        "choice": {
+          "F11": "E",
+          "F12": "T"
+        },
+        "prerequisites": [],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "E",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:车:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:车:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:车:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:车:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "E",
+              "category_id": "车",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "T",
+              "category_id": "车",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "E"
+              ],
+              [
+                "F12",
+                "T"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      }
+    ]
+  },
+  "KG05": {
+    "options": {
+      "F11": [
+        "D"
+      ],
+      "F12": [
+        "G",
+        "H"
+      ],
+      "F13": [
+        "S",
+        "T"
+      ],
+      "F14": [
+        "P",
+        "Q",
+        "W"
+      ]
+    },
+    "matches": [
+      {
+        "feature": "F11",
+        "method": "D",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=底面, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "G",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=轴承孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F12",
+        "method": "H",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=轴承孔, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F13",
+        "method": "S",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=油槽, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F13",
+        "method": "T",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=油槽, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F14",
+        "method": "P",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=密封面, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F14",
+        "method": "Q",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=密封面, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      },
+      {
+        "feature": "F14",
+        "method": "W",
+        "retained": true,
+        "reasons": [
+          "MATCH: type=密封面, precision 2<=2, surface 2<=2, material=钢"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "G",
+          "F13": "S",
+          "F14": "P"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "G",
+            "added": "B1"
+          },
+          {
+            "feature": "F12",
+            "required_by": "B1",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B1",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "G",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 14,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:槽铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "P",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 10,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              },
+              {
+                "machine_id": 6,
+                "processing_time": 7,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:磨:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B1",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "G",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 14,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "槽铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "P",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 10,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "P"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "B1"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B1"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ],
+            [
+              [
+                "F13",
+                "S"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "G",
+          "F13": "S",
+          "F14": "Q"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "G",
+            "added": "B1"
+          },
+          {
+            "feature": "F12",
+            "required_by": "B1",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B1",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "G",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 14,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:槽铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "Q",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B1",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "G",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 14,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "槽铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "Q",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 9,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "Q"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "B1"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B1"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "G"
+              ],
+              [
+                "F14",
+                "Q"
+              ]
+            ],
+            [
+              [
+                "F13",
+                "S"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ],
+            [
+              [
+                "F14",
+                "Q"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [
+            "CYCLE"
+          ],
+          "resource": []
+        },
+        "result": "rejected_by_dag"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "G",
+          "F13": "S",
+          "F14": "W"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "G",
+            "added": "B1"
+          },
+          {
+            "feature": "F12",
+            "required_by": "B1",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B1",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "G",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 14,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:槽铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "W",
+            "candidates": [
+              {
+                "machine_id": 6,
+                "processing_time": 8,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:研:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B1",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "G",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 14,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "槽铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "W",
+              "category_id": "研",
+              "machines": [],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "W"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "B1"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B1"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ],
+            [
+              [
+                "F13",
+                "S"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": [
+            "EMPTY_OR_INCORRECT_MACHINE_SET:('F14', 'W')"
+          ]
+        },
+        "result": "rejected_by_resource"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "G",
+          "F13": "T",
+          "F14": "P"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "G",
+            "added": "B1"
+          },
+          {
+            "feature": "F12",
+            "required_by": "B1",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B1",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "G",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 14,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 5,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:插:5"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "P",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 10,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              },
+              {
+                "machine_id": 6,
+                "processing_time": 7,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:磨:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B1",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "G",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 14,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 5,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "P",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 10,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "P"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "B1"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B1"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "G",
+          "F13": "T",
+          "F14": "Q"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "G",
+            "added": "B1"
+          },
+          {
+            "feature": "F12",
+            "required_by": "B1",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B1",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "G",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 14,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 5,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:插:5"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "Q",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B1",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "G",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 14,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 5,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "Q",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 9,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "Q"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "B1"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B1"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "G"
+              ],
+              [
+                "F14",
+                "Q"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "G",
+          "F13": "T",
+          "F14": "W"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "G",
+            "added": "B1"
+          },
+          {
+            "feature": "F12",
+            "required_by": "B1",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B1",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "G",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 14,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 5,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:插:5"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "W",
+            "candidates": [
+              {
+                "machine_id": 6,
+                "processing_time": 8,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:研:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B1",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "G",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 14,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 5,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "W",
+              "category_id": "研",
+              "machines": [],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "W"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "B1"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B1"
+              ],
+              [
+                "F12",
+                "G"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": [
+            "EMPTY_OR_INCORRECT_MACHINE_SET:('F14', 'W')"
+          ]
+        },
+        "result": "rejected_by_resource"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "S",
+          "F14": "P"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "H",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 16,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:槽铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "P",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 10,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              },
+              {
+                "machine_id": 6,
+                "processing_time": 7,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:磨:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 16,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "槽铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "P",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 10,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "P"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "S",
+          "F14": "Q"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "H",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 16,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:槽铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "Q",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 16,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "槽铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "Q",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 9,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "Q"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ],
+            [
+              [
+                "F14",
+                "Q"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": []
+        },
+        "result": "valid_routes"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "S",
+          "F14": "W"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "H",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 16,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "S",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:槽铣:1"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "W",
+            "candidates": [
+              {
+                "machine_id": 6,
+                "processing_time": 8,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:研:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 16,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "S",
+              "category_id": "槽铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "W",
+              "category_id": "研",
+              "machines": [],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "S"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "W"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [],
+          "dag": [],
+          "resource": [
+            "EMPTY_OR_INCORRECT_MACHINE_SET:('F14', 'W')"
+          ]
+        },
+        "result": "rejected_by_resource"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "T",
+          "F14": "P"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "H",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 16,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 5,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:插:5"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "P",
+            "candidates": [
+              {
+                "machine_id": 4,
+                "processing_time": 10,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:磨:4"
+              },
+              {
+                "machine_id": 6,
+                "processing_time": 7,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:磨:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 16,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 5,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "P",
+              "category_id": "磨",
+              "machines": [
+                {
+                  "machine_id": 4,
+                  "processing_time": 10,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "P"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [
+            "CLAMP_CONFLICT:H"
+          ],
+          "dag": [],
+          "resource": []
+        },
+        "result": "rejected_by_rule"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "T",
+          "F14": "Q"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "H",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 16,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 5,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:插:5"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "Q",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 9,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 16,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 5,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "Q",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 9,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "Q"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [
+            "CLAMP_CONFLICT:H"
+          ],
+          "dag": [],
+          "resource": []
+        },
+        "result": "rejected_by_rule"
+      },
+      {
+        "choice": {
+          "F11": "D",
+          "F12": "H",
+          "F13": "T",
+          "F14": "W"
+        },
+        "prerequisites": [
+          {
+            "feature": "F12",
+            "required_by": "H",
+            "added": "B0"
+          }
+        ],
+        "resources": [
+          {
+            "feature": "F11",
+            "method": "D",
+            "candidates": [
+              {
+                "machine_id": 1,
+                "processing_time": 9,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:平铣:1"
+              },
+              {
+                "machine_id": 2,
+                "processing_time": 8,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:平铣:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "B0",
+            "candidates": [
+              {
+                "machine_id": 2,
+                "processing_time": 7,
+                "a": true,
+                "h": false,
+                "usable": true,
+                "status": "CURRENT",
+                "qualification": "qualification:钻:2"
+              }
+            ]
+          },
+          {
+            "feature": "F12",
+            "method": "H",
+            "candidates": [
+              {
+                "machine_id": 3,
+                "processing_time": 16,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:镗:3"
+              }
+            ]
+          },
+          {
+            "feature": "F13",
+            "method": "T",
+            "candidates": [
+              {
+                "machine_id": 5,
+                "processing_time": 6,
+                "a": false,
+                "h": true,
+                "usable": true,
+                "status": "RECOVERABLE",
+                "qualification": "qualification:插:5"
+              }
+            ]
+          },
+          {
+            "feature": "F14",
+            "method": "W",
+            "candidates": [
+              {
+                "machine_id": 6,
+                "processing_time": 8,
+                "a": false,
+                "h": false,
+                "usable": false,
+                "status": "UNAVAILABLE",
+                "qualification": "qualification:研:6"
+              }
+            ]
+          }
+        ],
+        "route": {
+          "job_id": 1,
+          "operations": [
+            {
+              "feature_id": "F11",
+              "method_id": "D",
+              "category_id": "平铣",
+              "machines": [
+                {
+                  "machine_id": 1,
+                  "processing_time": 9,
+                  "currently_qualified": true,
+                  "recoverable": false
+                },
+                {
+                  "machine_id": 2,
+                  "processing_time": 8,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "B0",
+              "category_id": "钻",
+              "machines": [
+                {
+                  "machine_id": 2,
+                  "processing_time": 7,
+                  "currently_qualified": true,
+                  "recoverable": false
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F12",
+              "method_id": "H",
+              "category_id": "镗",
+              "machines": [
+                {
+                  "machine_id": 3,
+                  "processing_time": 16,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F13",
+              "method_id": "T",
+              "category_id": "插",
+              "machines": [
+                {
+                  "machine_id": 5,
+                  "processing_time": 6,
+                  "currently_qualified": false,
+                  "recoverable": true
+                }
+              ],
+              "reasons": []
+            },
+            {
+              "feature_id": "F14",
+              "method_id": "W",
+              "category_id": "研",
+              "machines": [],
+              "reasons": []
+            }
+          ],
+          "precedences": [
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F12",
+                "B0"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F13",
+                "T"
+              ]
+            ],
+            [
+              [
+                "F11",
+                "D"
+              ],
+              [
+                "F14",
+                "W"
+              ]
+            ],
+            [
+              [
+                "F12",
+                "B0"
+              ],
+              [
+                "F12",
+                "H"
+              ]
+            ]
+          ],
+          "reasons": []
+        },
+        "errors": {
+          "cover": [],
+          "rule": [
+            "CLAMP_CONFLICT:H"
+          ],
+          "dag": [],
+          "resource": [
+            "EMPTY_OR_INCORRECT_MACHINE_SET:('F14', 'W')"
+          ]
+        },
+        "result": "rejected_by_rule"
+      }
+    ]
+  }
+}

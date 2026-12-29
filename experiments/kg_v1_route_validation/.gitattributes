@@ -1,0 +1,2 @@
+# Keep published byte digests stable across Windows and Linux checkouts.
+results/* -text whitespace=cr-at-eol

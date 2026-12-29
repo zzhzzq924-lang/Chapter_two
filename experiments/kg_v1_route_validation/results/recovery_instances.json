@@ -1,0 +1,1626 @@
+{
+  "KG01": {
+    "instance": {
+      "instance_id": "KG01",
+      "jobs": [
+        {
+          "job_id": 1,
+          "routes": [
+            {
+              "route_id": "J1_R01",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "镗",
+                  "times": [
+                    [
+                      1,
+                      12
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                }
+              ],
+              "precedences": []
+            },
+            {
+              "route_id": "J1_R02",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "铰",
+                  "times": [
+                    [
+                      2,
+                      9
+                    ]
+                  ],
+                  "method_id": "R",
+                  "feature_id": "F11"
+                }
+              ],
+              "precedences": []
+            }
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "machine_id": 1,
+          "name": "M1",
+          "basic_categories": [
+            "镗"
+          ]
+        },
+        {
+          "machine_id": 2,
+          "name": "M2",
+          "basic_categories": [
+            "钻",
+            "铰"
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category_id": "钻",
+          "family": "仿真加工",
+          "feature_class": "钻",
+          "description": ""
+        },
+        {
+          "category_id": "铰",
+          "family": "仿真加工",
+          "feature_class": "铰",
+          "description": ""
+        },
+        {
+          "category_id": "镗",
+          "family": "仿真加工",
+          "feature_class": "镗",
+          "description": ""
+        }
+      ],
+      "capability": {
+        "currently_qualified": {
+          "钻": [
+            2
+          ],
+          "铰": [],
+          "镗": [
+            1
+          ]
+        },
+        "recoverable": {
+          "钻": [],
+          "铰": [
+            2
+          ],
+          "镗": []
+        }
+      },
+      "recovery_limit": 1,
+      "notes": "synthetic knowledge-graph validation instance",
+      "tags": [
+        "KG_GENERATED"
+      ]
+    },
+    "mapping": {
+      "P11": {
+        "route": "J1_R01",
+        "indices": {
+          "O111": 1
+        }
+      },
+      "P12": {
+        "route": "J1_R02",
+        "indices": {
+          "O121": 1
+        }
+      }
+    }
+  },
+  "KG02": {
+    "instance": {
+      "instance_id": "KG02",
+      "jobs": [
+        {
+          "job_id": 1,
+          "routes": [
+            {
+              "route_id": "J1_R01",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "r1",
+                  "times": [
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      3,
+                      5
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "r4",
+                  "times": [
+                    [
+                      2,
+                      13
+                    ],
+                    [
+                      3,
+                      10
+                    ]
+                  ],
+                  "method_id": "A",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "r2",
+                  "times": [
+                    [
+                      2,
+                      14
+                    ]
+                  ],
+                  "method_id": "A0",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 4,
+                  "category_id": "r3",
+                  "times": [
+                    [
+                      1,
+                      11
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "R",
+                  "feature_id": "F13"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R02",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "r1",
+                  "times": [
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      3,
+                      5
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "r4",
+                  "times": [
+                    [
+                      2,
+                      15
+                    ]
+                  ],
+                  "method_id": "B",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "r5",
+                  "times": [
+                    [
+                      3,
+                      9
+                    ]
+                  ],
+                  "method_id": "B0",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 4,
+                  "category_id": "r3",
+                  "times": [
+                    [
+                      1,
+                      11
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "R",
+                  "feature_id": "F13"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "machine_id": 1,
+          "name": "M1",
+          "basic_categories": [
+            "r1",
+            "r3"
+          ]
+        },
+        {
+          "machine_id": 2,
+          "name": "M2",
+          "basic_categories": [
+            "r2",
+            "r3",
+            "r4"
+          ]
+        },
+        {
+          "machine_id": 3,
+          "name": "M3",
+          "basic_categories": [
+            "r1",
+            "r2",
+            "r4",
+            "r5"
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category_id": "r1",
+          "family": "仿真加工",
+          "feature_class": "r1",
+          "description": ""
+        },
+        {
+          "category_id": "r2",
+          "family": "仿真加工",
+          "feature_class": "r2",
+          "description": ""
+        },
+        {
+          "category_id": "r3",
+          "family": "仿真加工",
+          "feature_class": "r3",
+          "description": ""
+        },
+        {
+          "category_id": "r4",
+          "family": "仿真加工",
+          "feature_class": "r4",
+          "description": ""
+        },
+        {
+          "category_id": "r5",
+          "family": "仿真加工",
+          "feature_class": "r5",
+          "description": ""
+        }
+      ],
+      "capability": {
+        "currently_qualified": {
+          "r1": [
+            1
+          ],
+          "r2": [
+            2
+          ],
+          "r3": [
+            1
+          ],
+          "r4": [
+            2,
+            3
+          ],
+          "r5": []
+        },
+        "recoverable": {
+          "r1": [
+            3
+          ],
+          "r2": [],
+          "r3": [
+            2
+          ],
+          "r4": [],
+          "r5": [
+            3
+          ]
+        }
+      },
+      "recovery_limit": 1,
+      "notes": "synthetic knowledge-graph validation instance",
+      "tags": [
+        "KG_GENERATED"
+      ]
+    },
+    "mapping": {
+      "P11": {
+        "route": "J1_R01",
+        "indices": {
+          "O111": 1,
+          "O112": 3,
+          "O113": 2,
+          "O114": 4
+        }
+      },
+      "P12": {
+        "route": "J1_R02",
+        "indices": {
+          "O121": 1,
+          "O122": 3,
+          "O123": 2,
+          "O124": 4
+        }
+      }
+    }
+  },
+  "KG03": {
+    "instance": {
+      "instance_id": "KG03",
+      "jobs": [
+        {
+          "job_id": 1,
+          "routes": [
+            {
+              "route_id": "J1_R01",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      6
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "钻",
+                  "times": [
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "H",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "轮廓铣",
+                  "times": [
+                    [
+                      3,
+                      12
+                    ]
+                  ],
+                  "method_id": "S",
+                  "feature_id": "F13"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R02",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      6
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "钻",
+                  "times": [
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "H",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "插",
+                  "times": [
+                    [
+                      4,
+                      10
+                    ]
+                  ],
+                  "method_id": "T",
+                  "feature_id": "F13"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R03",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      6
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "轮廓铣",
+                  "times": [
+                    [
+                      3,
+                      6
+                    ]
+                  ],
+                  "method_id": "K",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "轮廓铣",
+                  "times": [
+                    [
+                      3,
+                      12
+                    ]
+                  ],
+                  "method_id": "S",
+                  "feature_id": "F13"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R04",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      6
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "轮廓铣",
+                  "times": [
+                    [
+                      3,
+                      6
+                    ]
+                  ],
+                  "method_id": "K",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "插",
+                  "times": [
+                    [
+                      4,
+                      10
+                    ]
+                  ],
+                  "method_id": "T",
+                  "feature_id": "F13"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "machine_id": 1,
+          "name": "M1",
+          "basic_categories": [
+            "平铣"
+          ]
+        },
+        {
+          "machine_id": 2,
+          "name": "M2",
+          "basic_categories": [
+            "钻"
+          ]
+        },
+        {
+          "machine_id": 3,
+          "name": "M3",
+          "basic_categories": [
+            "轮廓铣"
+          ]
+        },
+        {
+          "machine_id": 4,
+          "name": "M4",
+          "basic_categories": [
+            "插",
+            "轮廓铣"
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category_id": "平铣",
+          "family": "仿真加工",
+          "feature_class": "平铣",
+          "description": ""
+        },
+        {
+          "category_id": "插",
+          "family": "仿真加工",
+          "feature_class": "插",
+          "description": ""
+        },
+        {
+          "category_id": "轮廓铣",
+          "family": "仿真加工",
+          "feature_class": "轮廓铣",
+          "description": ""
+        },
+        {
+          "category_id": "钻",
+          "family": "仿真加工",
+          "feature_class": "钻",
+          "description": ""
+        }
+      ],
+      "capability": {
+        "currently_qualified": {
+          "平铣": [
+            1
+          ],
+          "插": [
+            4
+          ],
+          "轮廓铣": [],
+          "钻": [
+            2
+          ]
+        },
+        "recoverable": {
+          "平铣": [],
+          "插": [],
+          "轮廓铣": [
+            3
+          ],
+          "钻": []
+        }
+      },
+      "recovery_limit": 1,
+      "notes": "synthetic knowledge-graph validation instance",
+      "tags": [
+        "KG_GENERATED"
+      ]
+    },
+    "mapping": {
+      "P11": {
+        "route": "J1_R01",
+        "indices": {
+          "O111": 1,
+          "O112": 2,
+          "O113": 3
+        }
+      },
+      "P12": {
+        "route": "J1_R02",
+        "indices": {
+          "O121": 1,
+          "O122": 2,
+          "O123": 3
+        }
+      },
+      "P13": {
+        "route": "J1_R03",
+        "indices": {
+          "O131": 1,
+          "O132": 2,
+          "O133": 3
+        }
+      },
+      "P14": {
+        "route": "J1_R04",
+        "indices": {
+          "O141": 1,
+          "O142": 2,
+          "O143": 3
+        }
+      }
+    }
+  },
+  "KG04": {
+    "instance": {
+      "instance_id": "KG04",
+      "jobs": [
+        {
+          "job_id": 1,
+          "routes": [
+            {
+              "route_id": "J1_R01",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "车",
+                  "times": [
+                    [
+                      1,
+                      7
+                    ]
+                  ],
+                  "method_id": "E",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "磨",
+                  "times": [
+                    [
+                      3,
+                      8
+                    ]
+                  ],
+                  "method_id": "G",
+                  "feature_id": "F12"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R02",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "车",
+                  "times": [
+                    [
+                      1,
+                      7
+                    ]
+                  ],
+                  "method_id": "E",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "车",
+                  "times": [
+                    [
+                      1,
+                      9
+                    ]
+                  ],
+                  "method_id": "T",
+                  "feature_id": "F12"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "machine_id": 1,
+          "name": "M1",
+          "basic_categories": [
+            "车"
+          ]
+        },
+        {
+          "machine_id": 2,
+          "name": "M2",
+          "basic_categories": [
+            "车"
+          ]
+        },
+        {
+          "machine_id": 3,
+          "name": "M3",
+          "basic_categories": [
+            "磨"
+          ]
+        },
+        {
+          "machine_id": 4,
+          "name": "M4",
+          "basic_categories": [
+            "珩"
+          ]
+        },
+        {
+          "machine_id": 5,
+          "name": "M5",
+          "basic_categories": [
+            "磨"
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category_id": "珩",
+          "family": "仿真加工",
+          "feature_class": "珩",
+          "description": ""
+        },
+        {
+          "category_id": "磨",
+          "family": "仿真加工",
+          "feature_class": "磨",
+          "description": ""
+        },
+        {
+          "category_id": "车",
+          "family": "仿真加工",
+          "feature_class": "车",
+          "description": ""
+        }
+      ],
+      "capability": {
+        "currently_qualified": {
+          "珩": [],
+          "磨": [
+            5
+          ],
+          "车": [
+            1
+          ]
+        },
+        "recoverable": {
+          "珩": [],
+          "磨": [
+            3
+          ],
+          "车": []
+        }
+      },
+      "recovery_limit": 1,
+      "notes": "synthetic knowledge-graph validation instance",
+      "tags": [
+        "KG_GENERATED"
+      ]
+    },
+    "mapping": {
+      "P11": {
+        "route": "J1_R01",
+        "indices": {
+          "O111": 1,
+          "O112": 2
+        }
+      },
+      "P12": {
+        "route": "J1_R02",
+        "indices": {
+          "O121": 1,
+          "O122": 2
+        }
+      }
+    }
+  },
+  "KG05": {
+    "instance": {
+      "instance_id": "KG05",
+      "jobs": [
+        {
+          "job_id": 1,
+          "routes": [
+            {
+              "route_id": "J1_R01",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      9
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "钻",
+                  "times": [
+                    [
+                      2,
+                      7
+                    ]
+                  ],
+                  "method_id": "B0",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "镗",
+                  "times": [
+                    [
+                      3,
+                      8
+                    ]
+                  ],
+                  "method_id": "B1",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 4,
+                  "category_id": "磨",
+                  "times": [
+                    [
+                      4,
+                      14
+                    ]
+                  ],
+                  "method_id": "G",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 5,
+                  "category_id": "槽铣",
+                  "times": [
+                    [
+                      1,
+                      7
+                    ]
+                  ],
+                  "method_id": "S",
+                  "feature_id": "F13"
+                },
+                {
+                  "index": 6,
+                  "category_id": "磨",
+                  "times": [
+                    [
+                      4,
+                      10
+                    ]
+                  ],
+                  "method_id": "P",
+                  "feature_id": "F14"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  4
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R02",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      9
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "钻",
+                  "times": [
+                    [
+                      2,
+                      7
+                    ]
+                  ],
+                  "method_id": "B0",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "镗",
+                  "times": [
+                    [
+                      3,
+                      8
+                    ]
+                  ],
+                  "method_id": "B1",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 4,
+                  "category_id": "磨",
+                  "times": [
+                    [
+                      4,
+                      14
+                    ]
+                  ],
+                  "method_id": "G",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 5,
+                  "category_id": "插",
+                  "times": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "method_id": "T",
+                  "feature_id": "F13"
+                },
+                {
+                  "index": 6,
+                  "category_id": "磨",
+                  "times": [
+                    [
+                      4,
+                      10
+                    ]
+                  ],
+                  "method_id": "P",
+                  "feature_id": "F14"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R03",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      9
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "钻",
+                  "times": [
+                    [
+                      2,
+                      7
+                    ]
+                  ],
+                  "method_id": "B0",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "镗",
+                  "times": [
+                    [
+                      3,
+                      8
+                    ]
+                  ],
+                  "method_id": "B1",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 4,
+                  "category_id": "磨",
+                  "times": [
+                    [
+                      4,
+                      14
+                    ]
+                  ],
+                  "method_id": "G",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 5,
+                  "category_id": "插",
+                  "times": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "method_id": "T",
+                  "feature_id": "F13"
+                },
+                {
+                  "index": 6,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      2,
+                      9
+                    ]
+                  ],
+                  "method_id": "Q",
+                  "feature_id": "F14"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  6
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R04",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      9
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "钻",
+                  "times": [
+                    [
+                      2,
+                      7
+                    ]
+                  ],
+                  "method_id": "B0",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "镗",
+                  "times": [
+                    [
+                      3,
+                      16
+                    ]
+                  ],
+                  "method_id": "H",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 4,
+                  "category_id": "槽铣",
+                  "times": [
+                    [
+                      1,
+                      7
+                    ]
+                  ],
+                  "method_id": "S",
+                  "feature_id": "F13"
+                },
+                {
+                  "index": 5,
+                  "category_id": "磨",
+                  "times": [
+                    [
+                      4,
+                      10
+                    ]
+                  ],
+                  "method_id": "P",
+                  "feature_id": "F14"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            {
+              "route_id": "J1_R05",
+              "label": "J1-partial-order-route",
+              "operations": [
+                {
+                  "index": 1,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      1,
+                      9
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  "method_id": "D",
+                  "feature_id": "F11"
+                },
+                {
+                  "index": 2,
+                  "category_id": "钻",
+                  "times": [
+                    [
+                      2,
+                      7
+                    ]
+                  ],
+                  "method_id": "B0",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 3,
+                  "category_id": "镗",
+                  "times": [
+                    [
+                      3,
+                      16
+                    ]
+                  ],
+                  "method_id": "H",
+                  "feature_id": "F12"
+                },
+                {
+                  "index": 4,
+                  "category_id": "槽铣",
+                  "times": [
+                    [
+                      1,
+                      7
+                    ]
+                  ],
+                  "method_id": "S",
+                  "feature_id": "F13"
+                },
+                {
+                  "index": 5,
+                  "category_id": "平铣",
+                  "times": [
+                    [
+                      2,
+                      9
+                    ]
+                  ],
+                  "method_id": "Q",
+                  "feature_id": "F14"
+                }
+              ],
+              "precedences": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  5,
+                  4
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "machine_id": 1,
+          "name": "M1",
+          "basic_categories": [
+            "平铣",
+            "槽铣"
+          ]
+        },
+        {
+          "machine_id": 2,
+          "name": "M2",
+          "basic_categories": [
+            "平铣",
+            "钻"
+          ]
+        },
+        {
+          "machine_id": 3,
+          "name": "M3",
+          "basic_categories": [
+            "镗"
+          ]
+        },
+        {
+          "machine_id": 4,
+          "name": "M4",
+          "basic_categories": [
+            "磨"
+          ]
+        },
+        {
+          "machine_id": 5,
+          "name": "M5",
+          "basic_categories": [
+            "插"
+          ]
+        },
+        {
+          "machine_id": 6,
+          "name": "M6",
+          "basic_categories": [
+            "研",
+            "磨"
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category_id": "平铣",
+          "family": "仿真加工",
+          "feature_class": "平铣",
+          "description": ""
+        },
+        {
+          "category_id": "插",
+          "family": "仿真加工",
+          "feature_class": "插",
+          "description": ""
+        },
+        {
+          "category_id": "槽铣",
+          "family": "仿真加工",
+          "feature_class": "槽铣",
+          "description": ""
+        },
+        {
+          "category_id": "研",
+          "family": "仿真加工",
+          "feature_class": "研",
+          "description": ""
+        },
+        {
+          "category_id": "磨",
+          "family": "仿真加工",
+          "feature_class": "磨",
+          "description": ""
+        },
+        {
+          "category_id": "钻",
+          "family": "仿真加工",
+          "feature_class": "钻",
+          "description": ""
+        },
+        {
+          "category_id": "镗",
+          "family": "仿真加工",
+          "feature_class": "镗",
+          "description": ""
+        }
+      ],
+      "capability": {
+        "currently_qualified": {
+          "平铣": [
+            1
+          ],
+          "插": [],
+          "槽铣": [
+            1
+          ],
+          "研": [],
+          "磨": [
+            4
+          ],
+          "钻": [
+            2
+          ],
+          "镗": []
+        },
+        "recoverable": {
+          "平铣": [
+            2
+          ],
+          "插": [
+            5
+          ],
+          "槽铣": [],
+          "研": [],
+          "磨": [],
+          "钻": [],
+          "镗": [
+            3
+          ]
+        }
+      },
+      "recovery_limit": 1,
+      "notes": "synthetic knowledge-graph validation instance",
+      "tags": [
+        "KG_GENERATED"
+      ]
+    },
+    "mapping": {
+      "P11": {
+        "route": "J1_R01",
+        "indices": {
+          "O111": 1,
+          "O112": 2,
+          "O113": 5,
+          "O114": 6,
+          "O115": 3,
+          "O116": 4
+        }
+      },
+      "P12": {
+        "route": "J1_R02",
+        "indices": {
+          "O121": 1,
+          "O122": 2,
+          "O123": 5,
+          "O124": 6,
+          "O125": 3,
+          "O126": 4
+        }
+      },
+      "P13": {
+        "route": "J1_R03",
+        "indices": {
+          "O131": 1,
+          "O132": 2,
+          "O133": 5,
+          "O134": 3,
+          "O135": 4,
+          "O136": 6
+        }
+      },
+      "P14": {
+        "route": "J1_R04",
+        "indices": {
+          "O141": 1,
+          "O142": 2,
+          "O143": 4,
+          "O144": 5,
+          "O145": 3
+        }
+      },
+      "P15": {
+        "route": "J1_R05",
+        "indices": {
+          "O151": 1,
+          "O152": 2,
+          "O153": 5,
+          "O154": 3,
+          "O155": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "KG01": {
+    "title": "精孔加工方法选择",
+    "features": {
+      "F11": {
+        "kind": "精孔",
+        "choices": [
+          "D",
+          "R",
+          "L"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      }
+    },
+    "methods": {
+      "D": {
+        "name": "精镗",
+        "kind": "精孔",
+        "category": "镗",
+        "times": {
+          "1": 12
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "R": {
+        "name": "精铰",
+        "kind": "精孔",
+        "category": "铰",
+        "times": {
+          "2": 9
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "L": {
+        "name": "普通钻削",
+        "kind": "精孔",
+        "category": "钻",
+        "times": {
+          "2": 5
+        },
+        "requires": [],
+        "grade": 3,
+        "material": "",
+        "surface": 2
+      }
+    },
+    "machines": {
+      "1": {
+        "镗": "A"
+      },
+      "2": {
+        "铰": "H",
+        "钻": "A"
+      }
+    },
+    "before": [],
+    "conflicts": []
+  },
+  "KG02": {
+    "title": "航空叶片类零件",
+    "features": {
+      "F11": {
+        "kind": "定位基准",
+        "choices": [
+          "D"
+        ],
+        "grade": 2,
+        "material": "钛合金",
+        "surface": 2
+      },
+      "F12": {
+        "kind": "叶身型面",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "grade": 2,
+        "material": "钛合金",
+        "surface": 2
+      },
+      "F13": {
+        "kind": "叶根连接结构",
+        "choices": [
+          "R"
+        ],
+        "grade": 2,
+        "material": "钛合金",
+        "surface": 2
+      }
+    },
+    "methods": {
+      "D": {
+        "name": "定位基准加工",
+        "kind": "定位基准",
+        "category": "r1",
+        "times": {
+          "1": 6,
+          "3": 5
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "A0": {
+        "name": "叶身粗加工",
+        "kind": "叶身型面",
+        "category": "r2",
+        "times": {
+          "2": 14,
+          "3": 12
+        },
+        "requires": [],
+        "grade": 3,
+        "material": "",
+        "surface": 2
+      },
+      "A": {
+        "name": "叶身精加工（方法A）",
+        "kind": "叶身型面",
+        "category": "r4",
+        "times": {
+          "2": 13,
+          "3": 10
+        },
+        "requires": [
+          "A0"
+        ],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "B0": {
+        "name": "方法B前置成形",
+        "kind": "叶身型面",
+        "category": "r5",
+        "times": {
+          "3": 9
+        },
+        "requires": [],
+        "grade": 3,
+        "material": "",
+        "surface": 2
+      },
+      "B": {
+        "name": "叶身精加工（方法B）",
+        "kind": "叶身型面",
+        "category": "r4",
+        "times": {
+          "2": 15
+        },
+        "requires": [
+          "B0"
+        ],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "R": {
+        "name": "叶根加工",
+        "kind": "叶根连接结构",
+        "category": "r3",
+        "times": {
+          "1": 11,
+          "2": 8
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      }
+    },
+    "machines": {
+      "1": {
+        "r1": "A",
+        "r3": "A"
+      },
+      "2": {
+        "r2": "A",
+        "r3": "H",
+        "r4": "A"
+      },
+      "3": {
+        "r1": "H",
+        "r2": "U",
+        "r4": "A",
+        "r5": "H"
+      }
+    },
+    "before": [
+      [
+        "D",
+        "A0"
+      ],
+      [
+        "D",
+        "B0"
+      ],
+      [
+        "A",
+        "R"
+      ],
+      [
+        "B",
+        "R"
+      ]
+    ],
+    "conflicts": []
+  },
+  "KG03": {
+    "title": "支座基面与孔槽偏序",
+    "features": {
+      "F11": {
+        "kind": "基面",
+        "choices": [
+          "D"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      },
+      "F12": {
+        "kind": "安装孔",
+        "choices": [
+          "H",
+          "K"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      },
+      "F13": {
+        "kind": "定位槽",
+        "choices": [
+          "S",
+          "T"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      }
+    },
+    "methods": {
+      "D": {
+        "name": "铣基面",
+        "kind": "基面",
+        "category": "平铣",
+        "times": {
+          "1": 6
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "H": {
+        "name": "钻安装孔",
+        "kind": "安装孔",
+        "category": "钻",
+        "times": {
+          "2": 8
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "K": {
+        "name": "螺旋铣孔",
+        "kind": "安装孔",
+        "category": "轮廓铣",
+        "times": {
+          "3": 6
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "S": {
+        "name": "铣槽",
+        "kind": "定位槽",
+        "category": "轮廓铣",
+        "times": {
+          "3": 12,
+          "4": 9
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "T": {
+        "name": "插槽",
+        "kind": "定位槽",
+        "category": "插",
+        "times": {
+          "4": 10
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      }
+    },
+    "machines": {
+      "1": {
+        "平铣": "A"
+      },
+      "2": {
+        "钻": "A"
+      },
+      "3": {
+        "轮廓铣": "H"
+      },
+      "4": {
+        "轮廓铣": "U",
+        "插": "A"
+      }
+    },
+    "before": [
+      [
+        "D",
+        "H"
+      ],
+      [
+        "D",
+        "K"
+      ],
+      [
+        "D",
+        "S"
+      ],
+      [
+        "D",
+        "T"
+      ]
+    ],
+    "conflicts": []
+  },
+  "KG04": {
+    "title": "衬套内孔与端面资源筛选",
+    "features": {
+      "F11": {
+        "kind": "端面",
+        "choices": [
+          "E"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      },
+      "F12": {
+        "kind": "内孔",
+        "choices": [
+          "G",
+          "H",
+          "T"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      }
+    },
+    "methods": {
+      "E": {
+        "name": "车端面",
+        "kind": "端面",
+        "category": "车",
+        "times": {
+          "1": 7,
+          "2": 9
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "G": {
+        "name": "内圆磨",
+        "kind": "内孔",
+        "category": "磨",
+        "times": {
+          "3": 8
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "H": {
+        "name": "珩磨",
+        "kind": "内孔",
+        "category": "珩",
+        "times": {
+          "4": 6
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "T": {
+        "name": "精车内孔",
+        "kind": "内孔",
+        "category": "车",
+        "times": {
+          "1": 9,
+          "2": 8
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      }
+    },
+    "machines": {
+      "1": {
+        "车": "A"
+      },
+      "2": {
+        "车": "U"
+      },
+      "3": {
+        "磨": "H"
+      },
+      "4": {
+        "珩": "U"
+      },
+      "5": {
+        "磨": "A"
+      }
+    },
+    "before": [
+      [
+        "E",
+        "G"
+      ],
+      [
+        "E",
+        "H"
+      ],
+      [
+        "E",
+        "T"
+      ]
+    ],
+    "conflicts": []
+  },
+  "KG05": {
+    "title": "壳体多层精加工与装夹约束",
+    "features": {
+      "F11": {
+        "kind": "底面",
+        "choices": [
+          "D"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      },
+      "F12": {
+        "kind": "轴承孔",
+        "choices": [
+          "G",
+          "H"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      },
+      "F13": {
+        "kind": "油槽",
+        "choices": [
+          "S",
+          "T"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      },
+      "F14": {
+        "kind": "密封面",
+        "choices": [
+          "P",
+          "Q",
+          "W"
+        ],
+        "grade": 2,
+        "material": "钢",
+        "surface": 2
+      }
+    },
+    "methods": {
+      "D": {
+        "name": "底面加工",
+        "kind": "底面",
+        "category": "平铣",
+        "times": {
+          "1": 9,
+          "2": 8
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "B0": {
+        "name": "钻底孔",
+        "kind": "轴承孔",
+        "category": "钻",
+        "times": {
+          "2": 7
+        },
+        "requires": [],
+        "grade": 3,
+        "material": "",
+        "surface": 2
+      },
+      "B1": {
+        "name": "半精镗",
+        "kind": "轴承孔",
+        "category": "镗",
+        "times": {
+          "3": 8
+        },
+        "requires": [
+          "B0"
+        ],
+        "grade": 3,
+        "material": "",
+        "surface": 2
+      },
+      "G": {
+        "name": "精磨轴承孔",
+        "kind": "轴承孔",
+        "category": "磨",
+        "times": {
+          "4": 14
+        },
+        "requires": [
+          "B1"
+        ],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "H": {
+        "name": "精镗轴承孔",
+        "kind": "轴承孔",
+        "category": "镗",
+        "times": {
+          "3": 16
+        },
+        "requires": [
+          "B0"
+        ],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "S": {
+        "name": "油槽铣削",
+        "kind": "油槽",
+        "category": "槽铣",
+        "times": {
+          "1": 7
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "T": {
+        "name": "油槽插削",
+        "kind": "油槽",
+        "category": "插",
+        "times": {
+          "5": 6
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "P": {
+        "name": "密封面磨削",
+        "kind": "密封面",
+        "category": "磨",
+        "times": {
+          "4": 10,
+          "6": 7
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "Q": {
+        "name": "密封面精铣",
+        "kind": "密封面",
+        "category": "平铣",
+        "times": {
+          "2": 9
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      },
+      "W": {
+        "name": "密封面研磨",
+        "kind": "密封面",
+        "category": "研",
+        "times": {
+          "6": 8
+        },
+        "requires": [],
+        "grade": 2,
+        "material": "",
+        "surface": 2
+      }
+    },
+    "machines": {
+      "1": {
+        "平铣": "A",
+        "槽铣": "A"
+      },
+      "2": {
+        "平铣": "H",
+        "钻": "A"
+      },
+      "3": {
+        "镗": "H"
+      },
+      "4": {
+        "磨": "A"
+      },
+      "5": {
+        "插": "H"
+      },
+      "6": {
+        "磨": "U",
+        "研": "U"
+      }
+    },
+    "before": [
+      [
+        "D",
+        "B0"
+      ],
+      [
+        "D",
+        "S"
+      ],
+      [
+        "D",
+        "T"
+      ],
+      [
+        "D",
+        "P"
+      ],
+      [
+        "D",
+        "Q"
+      ],
+      [
+        "D",
+        "W"
+      ],
+      [
+        "S",
+        "G"
+      ],
+      [
+        "G",
+        "Q"
+      ],
+      [
+        "Q",
+        "S"
+      ]
+    ],
+    "conflicts": [
+      [
+        "H",
+        "T"
+      ]
+    ]
+  }
+}
