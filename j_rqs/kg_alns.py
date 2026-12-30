@@ -87,8 +87,7 @@ class KGALNSConfig:
     repair_scope_mode: str = "global_resequence"
     adaptive_reward_mode: str = "legacy"
     # Keep association analysis enabled by default for exact V0/V3
-    # reproducibility.  Knowledge-off ablations may disable it only when
-    # their operator set is strictly random.
+    # reproducibility. Knowledge-off runs may use schedule-only operators.
     compute_associations: bool = True
     reward_recovery_only: float = 2.0
     reward_diversity: float = 0.25
@@ -133,9 +132,11 @@ class KGALNSConfig:
                 "adaptive_reward_mode must be 'legacy' or "
                 "'informative_reward'"
             )
-        if not self.compute_associations and set(self.enabled_operators) != {"random"}:
+        if not self.compute_associations and not set(self.enabled_operators) <= {
+            "random", "critical_path", "bottleneck_machine"
+        }:
             raise ValueError(
-                "compute_associations=False requires enabled_operators=('random',)"
+                "knowledge-off runs require schedule-only operators"
             )
         if self.reward_recovery_only < 0 or self.reward_diversity < 0:
             raise ValueError("informative rewards must be non-negative")

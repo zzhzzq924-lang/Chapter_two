@@ -6,7 +6,10 @@ import random
 from dataclasses import dataclass
 from typing import Mapping
 
-from .decision_associations import DecisionAssociations
+from .decision_associations import (
+    CriticalPathAnalysis, DecisionAssociations, MachineAssociation,
+    _critical_path, _machine_associations,
+)
 from .recovery_model import RecoveryInstance, RecoverySolution
 
 
@@ -207,6 +210,30 @@ def _association_scores(
     return weighted
 
 
+@dataclass(frozen=True)
+class _ScheduleView:
+    critical: CriticalPathAnalysis
+    machines: tuple[MachineAssociation, ...]
+
+
+def _schedule_only(instance, solution):
+    """Same two scheduling scores without qualification or fusion analysis."""
+    critical = _critical_path(instance, solution)
+    rows = _machine_associations(instance, solution, critical)
+    peak = max(1, max(row.processing_load for row in rows))
+    scores = []
+    for job in instance.jobs:
+        jid = job.job_id
+        count = sum(key[0] == jid for key in critical.critical_operations)
+        load = max((0.5 * row.processing_load / peak + 0.5 * row.critical_load_share
+                    for row in rows if jid in row.competing_jobs), default=0.0)
+        scores.append(JobAssociationScore(
+            jid, float(count + (jid in critical.critical_jobs)), load,
+            0.0, 0.0, 0.0, 0.0, (),
+        ))
+    return _ScheduleView(critical, rows), scores
+
+
 def select_neighborhood(
     neighborhood_type: str,
     instance: RecoveryInstance,
@@ -224,14 +251,8 @@ def select_neighborhood(
     n = instance.num_jobs
     size = max(1, min(int(size), n))
     rng = random.Random(seed)
-    # A genuine knowledge-off ablation may skip association construction
-    # entirely.  It is only valid for the uniform random neighbourhood;
-    # knowledge operators require the association object by definition.
-    if associations is None:
-        if neighborhood_type != "random":
-            raise ValueError(
-                "associations=None is only valid for the random neighbourhood"
-            )
+    schedule_only = associations is None
+    if schedule_only and neighborhood_type == "random":
         selected = tuple(sorted(rng.sample(
             [job.job_id for job in instance.jobs], size
         )))
@@ -239,8 +260,13 @@ def select_neighborhood(
             neighborhood_type, size, selected, tuple(),
             (f"uniform random sample of {size} jobs (knowledge analysis skipped)",),
         )
-    weights = weights or FusionWeights()
-    scores = _association_scores(instance, solution, associations, weights)
+    if schedule_only:
+        if neighborhood_type not in ("critical_path", "bottleneck_machine"):
+            raise ValueError("this operator requires knowledge associations")
+        associations, scores = _schedule_only(instance, solution)
+    else:
+        weights = weights or FusionWeights()
+        scores = _association_scores(instance, solution, associations, weights)
     score_by_id = {row.job_id: row for row in scores}
 
     if neighborhood_type == "random":
@@ -349,8 +375,13 @@ def select_neighborhood(
         for job_id in ranked("fusion"):
             add(job_id, "highest weighted multi-association score")
 
-    for job_id in ranked("fusion"):
-        add(job_id, "fill by multi-association score")
+    if schedule_only:
+        if len(selected) < size:
+            for job_id in ranked("critical_path"):
+                add(job_id, "fill by scheduling criticality")
+    else:
+        for job_id in ranked("fusion"):
+            add(job_id, "fill by multi-association score")
     return NeighborhoodSelection(
         neighborhood_type=neighborhood_type,
         requested_size=size,
