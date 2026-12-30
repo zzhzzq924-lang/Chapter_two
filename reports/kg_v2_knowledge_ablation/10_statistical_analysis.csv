@@ -1,0 +1,4 @@
+﻿reference,candidate,paired_tasks,lex_wins,lex_ties,lex_losses,cmax_wins,cmax_ties,cmax_losses,n_instances,nonzero_instances,p_two_sided,macro_improvement_pct,aggregate_improvement_pct,method
+ALNS-Base,Full,45,20,24,1,20,24,1,9,6,0.03125,0.7790813328210571,0.8334531073860438,exact Wilcoxon sign permutation; zeros excluded; average ties
+ALNS-Base,NoJoint,45,15,23,7,15,23,7,9,6,0.15625,0.42810025832320103,0.42288538777321816,exact Wilcoxon sign permutation; zeros excluded; average ties
+NoJoint,Full,45,9,33,3,9,33,3,9,3,0.25,0.35111155391310717,0.4123113239539613,exact Wilcoxon sign permutation; zeros excluded; average ties

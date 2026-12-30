@@ -197,6 +197,22 @@ def environment():
             "source_sha256": {str(p.relative_to(ROOT)): sha(p) for p in sorted((ROOT/"j_rqs").glob("*.py"))}}
 
 
+def resume_compatible(previous, current):
+    """Compare solver sources, inputs and parameters across report commits."""
+    def comparable(value):
+        value = json.loads(json.dumps(value))
+        env = value["environment"]
+        env.pop("git_commit", None)
+        env["source_sha256"] = {
+            k.replace("\\", "/"): v for k, v in env["source_sha256"].items()
+        }
+        # Driver/report fixes do not change the frozen search implementation.
+        for name in ("j_rqs/kg_v2_ablation.py", "j_rqs/kg_v2_summary.py"):
+            env["source_sha256"].pop(name, None)
+        return value
+    return comparable(previous) == comparable(current)
+
+
 def run():
     history = audit()
     RAW.mkdir(parents=True, exist_ok=True)
@@ -206,8 +222,9 @@ def run():
                 "inputs": {n: inputs(n) for n in SCENARIOS}, "concurrency": 1}
     if manifest_path.exists():
         old = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if old != manifest:
+        if not resume_compatible(old, manifest):
             raise ValueError("resume manifest differs; refusing to mix versions/config/inputs")
+        manifest = old
     else:
         dump(manifest_path, manifest, exclusive=True)
     file = OUT / "03_alns_base_runs.jsonl"
@@ -272,7 +289,7 @@ def run():
     dump(RAW/"status.json", {"status": "ALL_RUNS_VALIDATED", "completed": len(done), "planned": 45})
     from .kg_v2_summary import summarize
     summarize()
-    
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

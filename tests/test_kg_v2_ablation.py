@@ -66,6 +66,36 @@ class KGV2Tests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 dump(p, {"value": 2}, exclusive=True)
 
+    def test_signed_rank_exact_and_zero_handling(self):
+        from j_rqs.kg_v2_summary import wilcoxon
+        self.assertEqual(wilcoxon([1, 2], [1, 2]), (0, 1.0))
+        self.assertEqual(wilcoxon([2, 3], [1, 2]), (2, 0.5))
+        self.assertEqual(wilcoxon([2, 2], [1, 3]), (2, 1.0))
+
+    def test_missing_metrics_remain_unexposed(self):
+        result = behavior({})
+        self.assertIsNone(result["iterations"])
+        self.assertIsNone(result["average_released_q"])
+
+    def test_resume_json_roundtrip_and_report_commit(self):
+        import json
+        from j_rqs.kg_v2_ablation import resume_compatible
+        old = {"environment": {"git_commit": "frozen", "python": "3.12",
+               "source_sha256": {"j_rqs/kg_alns.py": "same", "j_rqs/kg_v2_ablation.py": "old"}},
+               "configurations": {"operators": ("random",)}, "inputs": {"Z1": "hash"}}
+        new = json.loads(json.dumps(old))
+        new["environment"]["git_commit"] = "report"
+        new["environment"]["source_sha256"]["j_rqs/kg_v2_ablation.py"] = "fixed"
+        self.assertTrue(resume_compatible(old, new))
+        new["environment"]["source_sha256"]["j_rqs/kg_alns.py"] = "changed"
+        self.assertFalse(resume_compatible(old, new))
+        new = json.loads(json.dumps(old))
+        new["configurations"]["operators"] = ["random", "fusion"]
+        self.assertFalse(resume_compatible(old, new))
+        new = json.loads(json.dumps(old))
+        new["inputs"]["Z1"] = "different"
+        self.assertFalse(resume_compatible(old, new))
+
 
 if __name__ == "__main__":
     unittest.main()

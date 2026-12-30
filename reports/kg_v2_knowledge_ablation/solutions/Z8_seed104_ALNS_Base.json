@@ -1,0 +1,1909 @@
+{
+  "route_of_job": {
+    "1": "R04",
+    "2": "R02",
+    "3": "R01",
+    "4": "R03",
+    "5": "R01",
+    "6": "R01",
+    "7": "R01",
+    "8": "R01",
+    "9": "R03",
+    "10": "R03",
+    "11": "R01",
+    "12": "R03",
+    "13": "R03",
+    "14": "R03",
+    "15": "R01",
+    "16": "R01",
+    "17": "R01",
+    "18": "R03",
+    "19": "R01",
+    "20": "R01"
+  },
+  "recovered": [
+    [
+      "DRILLING",
+      8
+    ]
+  ],
+  "assignment": [
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 4,
+      "machine_id": 1
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 5,
+      "machine_id": 8
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 7,
+      "machine_id": 4
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 8,
+      "machine_id": 8
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 9,
+      "machine_id": 8
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 5,
+      "machine_id": 3
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 6,
+      "machine_id": 3
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 7,
+      "machine_id": 4
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 8,
+      "machine_id": 8
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 9,
+      "machine_id": 8
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 1
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 8,
+      "machine_id": 8
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 9,
+      "machine_id": 8
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 4,
+      "machine_id": 1
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 5,
+      "machine_id": 8
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 8,
+      "machine_id": 7
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 9,
+      "machine_id": 8
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 1
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 1
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 8,
+      "machine_id": 2
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 8,
+      "machine_id": 2
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 8,
+      "machine_id": 2
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 8,
+      "machine_id": 2
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 5,
+      "machine_id": 5
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 6,
+      "machine_id": 1
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 7,
+      "machine_id": 5
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 5,
+      "machine_id": 5
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 7,
+      "machine_id": 5
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 1
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 4
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 5,
+      "machine_id": 5
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 7,
+      "machine_id": 4
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 5,
+      "machine_id": 5
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 8,
+      "machine_id": 7
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 5,
+      "machine_id": 5
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 6,
+      "machine_id": 2
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 8,
+      "machine_id": 7
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 1
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 1
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 1
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 1
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 8,
+      "machine_id": 7
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 7
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 1
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 8,
+      "machine_id": 7
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 1
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 7
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 1
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 1,
+      "machine_id": 5
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 2,
+      "machine_id": 5
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 3,
+      "machine_id": 5
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 4,
+      "machine_id": 5
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 5,
+      "machine_id": 5
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 6,
+      "machine_id": 7
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 7,
+      "machine_id": 2
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 1
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 1
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 7
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 1
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 1,
+      "machine_id": 2
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 2,
+      "machine_id": 2
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 3,
+      "machine_id": 2
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 4,
+      "machine_id": 2
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 5,
+      "machine_id": 2
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 6,
+      "machine_id": 7
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 7,
+      "machine_id": 1
+    }
+  ],
+  "starts": [
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 1,
+      "start": 214800
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 2,
+      "start": 380300
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 3,
+      "start": 423600
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 4,
+      "start": 439400
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 5,
+      "start": 560300
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 6,
+      "start": 810400
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 7,
+      "start": 863100
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 8,
+      "start": 867200
+    },
+    {
+      "job_id": 1,
+      "route_id": "R04",
+      "operation_index": 9,
+      "start": 870200
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 1,
+      "start": 446900
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 2,
+      "start": 477300
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 3,
+      "start": 793700
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 4,
+      "start": 804900
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 5,
+      "start": 810400
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 6,
+      "start": 842600
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 7,
+      "start": 904000
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 8,
+      "start": 908100
+    },
+    {
+      "job_id": 2,
+      "route_id": "R02",
+      "operation_index": 9,
+      "start": 911100
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 769100
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 793700
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 816000
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 831800
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 863100
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 887300
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 978200
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 8,
+      "start": 994200
+    },
+    {
+      "job_id": 3,
+      "route_id": "R01",
+      "operation_index": 9,
+      "start": 997200
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 1,
+      "start": 162100
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 2,
+      "start": 192500
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 3,
+      "start": 577900
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 4,
+      "start": 589100
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 5,
+      "start": 596600
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 6,
+      "start": 636200
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 7,
+      "start": 688900
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 8,
+      "start": 1605900
+    },
+    {
+      "job_id": 4,
+      "route_id": "R03",
+      "operation_index": 9,
+      "start": 704900
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 948200
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 961300
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 978200
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 994200
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 1000300
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 1002900
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 1003500
+    },
+    {
+      "job_id": 5,
+      "route_id": "R01",
+      "operation_index": 8,
+      "start": 1004000
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 131800
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 141600
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 566600
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 566900
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 573000
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 574900
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 575500
+    },
+    {
+      "job_id": 6,
+      "route_id": "R01",
+      "operation_index": 8,
+      "start": 575800
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 63000
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 538400
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 555300
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 555600
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 561700
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 563600
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 564200
+    },
+    {
+      "job_id": 7,
+      "route_id": "R01",
+      "operation_index": 8,
+      "start": 564500
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 53200
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 402600
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 423100
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 527400
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 533500
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 535400
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 536000
+    },
+    {
+      "job_id": 8,
+      "route_id": "R01",
+      "operation_index": 8,
+      "start": 536300
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 1,
+      "start": 724100
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 2,
+      "start": 730000
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 3,
+      "start": 1471700
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 4,
+      "start": 1472000
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 5,
+      "start": 1605900
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 6,
+      "start": 1645100
+    },
+    {
+      "job_id": 9,
+      "route_id": "R03",
+      "operation_index": 7,
+      "start": 1655200
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 1,
+      "start": 41300
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 2,
+      "start": 507500
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 3,
+      "start": 527400
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 4,
+      "start": 2058800
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 5,
+      "start": 2192700
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 6,
+      "start": 2231900
+    },
+    {
+      "job_id": 10,
+      "route_id": "R03",
+      "operation_index": 7,
+      "start": 2236900
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 314000
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 341900
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 635900
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 1338100
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 1472000
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 1482300
+    },
+    {
+      "job_id": 11,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 1492400
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 1,
+      "start": 29400
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 2,
+      "start": 293800
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 3,
+      "start": 313700
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 4,
+      "start": 1924900
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 5,
+      "start": 2058800
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 6,
+      "start": 2098000
+    },
+    {
+      "job_id": 12,
+      "route_id": "R03",
+      "operation_index": 7,
+      "start": 2103000
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 1,
+      "start": 749900
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 2,
+      "start": 759900
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 3,
+      "start": 769100
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 4,
+      "start": 2192700
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 5,
+      "start": 2273000
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 6,
+      "start": 2296500
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 7,
+      "start": 2301100
+    },
+    {
+      "job_id": 13,
+      "route_id": "R03",
+      "operation_index": 8,
+      "start": 2323000
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 1,
+      "start": 72800
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 2,
+      "start": 86500
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 3,
+      "start": 100800
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 4,
+      "start": 109700
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 5,
+      "start": 927800
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 6,
+      "start": 955100
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 7,
+      "start": 960500
+    },
+    {
+      "job_id": 14,
+      "route_id": "R03",
+      "operation_index": 8,
+      "start": 2273000
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 0
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 13700
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 28000
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 29400
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 109700
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 124100
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 920500
+    },
+    {
+      "job_id": 15,
+      "route_id": "R01",
+      "operation_index": 8,
+      "start": 921900
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 704900
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 714900
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 724100
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 841600
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 940000
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 948200
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 959700
+    },
+    {
+      "job_id": 16,
+      "route_id": "R01",
+      "operation_index": 8,
+      "start": 971900
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 245200
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 319900
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 382900
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 416300
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 463100
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 525400
+    },
+    {
+      "job_id": 17,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 841600
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 1,
+      "start": 0
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 2,
+      "start": 47400
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 3,
+      "start": 354800
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 4,
+      "start": 488800
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 5,
+      "start": 524200
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 6,
+      "start": 1021900
+    },
+    {
+      "job_id": 18,
+      "route_id": "R03",
+      "operation_index": 7,
+      "start": 1338100
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 209200
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 230800
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 293800
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 589100
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 635900
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 1608700
+    },
+    {
+      "job_id": 19,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 1924900
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 1,
+      "start": 0
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 2,
+      "start": 21600
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 3,
+      "start": 84600
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 4,
+      "start": 118000
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 5,
+      "start": 164800
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 6,
+      "start": 209200
+    },
+    {
+      "job_id": 20,
+      "route_id": "R01",
+      "operation_index": 7,
+      "start": 527900
+    }
+  ],
+  "reported_makespan": 2373000,
+  "reported_recovery_count": 1,
+  "source": "recovery_cpsat"
+}
